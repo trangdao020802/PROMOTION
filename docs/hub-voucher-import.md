@@ -22,7 +22,7 @@ Voucher dùng chung cầu nối 1.6.21 với lấy Input và gắn link CT/DEP, 
 - Mã không khớp, nhiều kết quả, học viên khác, dữ liệu mâu thuẫn, chưa đăng nhập hoặc chưa đọc đủ sẽ dừng tự điền và giữ bản nháp.
 - Hub Active/Being applied không tự trở thành duyệt ngoại lệ. Hồ sơ mới hoặc giá trị áp dụng thay đổi vẫn Chờ bổ sung/duyệt. Hồ sơ đã duyệt được giữ duyệt khi thông tin áp dụng không thay đổi. Hub không áp dụng thì ghi Không áp dụng.
 - Trạng thái CEO/RCM, ghi danh, sibling, loyalty và trả góp tiếp tục kiểm tra riêng.
-- Cầu nối dùng một lượt Hub tại một thời điểm; đóng hồ sơ hoặc bấm Dừng tìm sẽ hủy lượt đang đọc.
+- Cầu nối dùng một lượt Hub tại một thời điểm; đóng hồ sơ hoặc bấm Dừng tìm sẽ hủy lượt đang đọc. Từ 1.6.28, yêu cầu tới khi Hub đang đọc lượt khác sẽ chờ tối đa 45 giây thay vì bị từ chối. Lượt mà trang Promotion không còn chờ, hoặc tab Hub đã tải lại, được giải phóng ngay. Trong tác vụ lấy Input, Hub bận hay lỗi Voucher chỉ bỏ qua Giftcode của CT đó.
 
 Kiểm thử bao gồm đọc điều khiển có nhãn trên trang chi tiết, nhập mã và Apply date ở trang quản lý, ghép đúng full code, dữ liệu cố định/phần trăm, Student ID khác, phản hồi cũ/sai mã, origin/link không hợp lệ, lưu nguồn và tách trạng thái Hub khỏi phê duyệt hồ sơ.
 

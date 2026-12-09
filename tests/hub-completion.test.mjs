@@ -78,6 +78,14 @@ test('connection, login, save and cancellation failures still stop the batch ins
  const course=batch();course.fixtures[0].io.read=async()=>{throw Object.assign(Error('Course timeout'),{code:'timeout'});};assert.equal((await fillContractInputs(course.rows(),course.io)).length,3);
  const stopped=batch(),controller=new AbortController();stopped.fixtures[0].voucherIO.readVoucher=async()=>{controller.abort();throw Object.assign(Error('Đã dừng.'),{code:'timeout'});};assert.equal((await fillContractInputs(stopped.rows(),{...stopped.io,signal:controller.signal})).length,0);assert.equal(stopped.completed.length,0);
 });
+test('a busy Hub or a Hub frame failure skips only that Giftcode or CT and the batch continues',async()=>{
+ for(const code of ['hub_busy','hub_unavailable','hub_frame_unavailable','voucher_not_found']){
+  const b=batch();b.fixtures[0].voucherIO.readVoucher=async()=>{throw Object.assign(Error('Hub đang đọc Voucher khác'),{code});};
+  const results=await fillContractInputs(b.rows(),b.io);assert.deepEqual(results.map(r=>r.status),['check','saved','saved'],code);assert.match(results[0].message,/tiếp tục CT khác/);
+ }
+ const course=batch();course.fixtures[0].io.read=async()=>{throw Object.assign(Error('Hub đang đọc Voucher QA'),{code:'hub_busy'});};
+ assert.deepEqual((await fillContractInputs(course.rows(),course.io)).map(r=>r.status),['check','saved','saved']);
+});
 test('manual voucher values are preserved and a different Hub value requires review',async()=>{
  const f=fixture(),prior={...f.source,hubUrl:f.source.url,hubCheckedAt:'',studentId:expected.student,studentName:'DỮ LIỆU GIẢ',rate:.2,status:'PENDING',approvalNote:'QA manual'};
  f.vouchers.set(prior.code,prior);delete prior.hubUrl;

@@ -958,9 +958,9 @@ var PromotionHubCourse = (() => {
         io.saved?.(row, payload);
       } catch (e) {
         if (io.signal?.aborted) break;
-        const skippedVoucher = stage === "voucher" && (["timeout", "hub_timeout"].includes(e.code) || /^voucher_/.test(e.code ?? ""));
+        const skippedVoucher = stage === "voucher" && (["timeout", "hub_timeout", "hub_busy", "hub_unavailable", "hub_frame_unavailable"].includes(e.code) || /^voucher_/.test(e.code ?? ""));
         results.push({ ct: ct2, status: "check", message: String(e.message ?? e) + (skippedVoucher ? " B\u1ECF qua Voucher c\u1EE7a CT n\xE0y trong l\u01B0\u1EE3t hi\u1EC7n t\u1EA1i; ti\u1EBFp t\u1EE5c CT kh\xE1c. CT c\xF2n thi\u1EBFu s\u1EBD \u0111\u01B0\u1EE3c th\u1EED l\u1EA1i khi l\u1EA5y ti\u1EBFp." : ""), ...skippedVoucher ? { voucher: { state: "unavailable" } } : {} });
-        if (!skippedVoucher && !["index_unresolved", "not_found", "course_invalid", "course_empty", "course_unavailable", "timeout", "hub_timeout", "hub_frame_unavailable"].includes(e.code)) break;
+        if (!skippedVoucher && !["index_unresolved", "not_found", "course_invalid", "course_empty", "course_unavailable", "timeout", "hub_timeout", "hub_frame_unavailable", "hub_busy"].includes(e.code)) break;
       }
       io.update?.([...results]);
     }

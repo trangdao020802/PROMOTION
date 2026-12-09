@@ -14,6 +14,21 @@ async function existingAgent(sender){
  }
  return null;
 }
+const STARTS=['start','index-start','course-start','voucher-start','report-start'],QUEUE_MS=45_000,withdrawn=new Set();
+function jobLabel(job){
+ if(job.kind==='voucher')return 'Voucher '+job.voucher.code;
+ if(job.kind==='course')return 'Course info '+job.course.ct;
+ if(job.kind==='report')return 'báo cáo '+R.HUB_REPORTS[job.report].label+' · '+job.month;
+ return 'link CT / DEP '+(job.ct||job.codes?.[0]||'');
+}
+// A job is orphaned when the Promotion document no longer waits for its id
+// (closed, reloaded, cancelled without reaching us) or when the Hub tab now
+// hosts a different reader (reloaded). Such a job must not block new reads.
+async function orphaned(job){
+ try{const r=await chrome.tabs.sendMessage(job.sourceTab,{type:'hub-job-alive',id:job.id},job.sourceDocument?{documentId:job.sourceDocument}:{frameId:0});if(r?.alive!==true)return 'source';}catch{return 'source';}
+ try{const r=await chrome.tabs.sendMessage(job.hubTab,{type:'hub-agent-ping'},{frameId:0});if(r?.agentKey!==job.agentKey)return 'hub';}catch{return 'hub';}
+ return null;
+}
 async function navigate(job,url){
  if(!job.reused)return;
  await chrome.tabs.sendMessage(job.hubTab,{type:'hub-agent-navigate',id:job.id,agentKey:job.agentKey,url});
@@ -41,11 +56,13 @@ async function handle(m,sender){
  let job=await read();
  if(job&&!job.reused){await chrome.storage.session.remove('job');await emit(job,{type:'error',code:'bridge',message:'Cầu nối đã cập nhật; bấm lấy tiếp.'});job=null;}
  if(job&&job.expires<Date.now()){await finish(job,{type:'error',code:'hub_timeout',message:'Lượt đọc đã hết giờ; bấm lấy tiếp.'});job=null;}
- if(source&&m.type==='cancel'){if(job?.sourceTab===sender.tab.id&&m.id===job.id)await finish(job,{type:'error',code:'cancelled',message:'Đã dừng. Dữ liệu đã lưu được giữ.'});return {};}
+ if(source&&m.type==='cancel'){if(job?.sourceTab===sender.tab.id&&m.id===job.id)await finish(job,{type:'error',code:'cancelled',message:'Đã dừng. Dữ liệu đã lưu được giữ.'});else if(typeof m.id==='string'){if(withdrawn.size>200)withdrawn.clear();withdrawn.add(m.id);}return {};}
  if(source&&['start','index-start','course-start','voucher-start','report-start'].includes(m.type)){
   if(typeof m.id!=='string'||!/^\w[\w-]{0,79}$/.test(m.id))return {error:'Mã lượt đọc không hợp lệ.'};
   if(job?.sourceTab===sender.tab.id&&job.sourceDocument&&sender.documentId&&job.sourceDocument!==sender.documentId){await finish(job,{type:'error',code:'cancelled',message:'Promotion đã tải lại.'});job=null;}
-  if(job)return {error:'Đang có một lượt Hub. Hoàn tất hoặc dừng lượt đó trước.'};
+  if(withdrawn.has(m.id))return {error:'Đã dừng.',code:'cancelled'};
+  if(job){const lost=await orphaned(job);if(lost){await finish(job,lost==='hub'?{type:'error',code:'hub_frame_unavailable',message:'Tab Hub đã tải lại hoặc dừng lượt đọc; bấm lấy tiếp.'}:{type:'error',code:'cancelled',message:'Lượt Hub cũ không còn trang chờ; đã giải phóng.'});job=null;}}
+  if(job)return {error:'Hub đang đọc '+jobLabel(job)+'; lượt này chờ lượt đó xong.',code:'hub_busy'};
   let request;
   if(m.type==='course-start'){const course=C.courseRequest(m.course);if(!course)return {error:'Yêu cầu Course info không hợp lệ.'};request={id:m.id,kind:'course',course};}
   else if(m.type==='voucher-start'){
@@ -128,8 +145,19 @@ async function handle(m,sender){
 }
 // Serialize events touching the one active job, including tab removal/cancellation.
 let serial = Promise.resolve();
+const enqueue=(m,sender)=>{const run=serial.then(()=>handle(m,sender));serial=run.catch(()=>{});return run.catch(()=>({error:'Cầu nối gặp lỗi. Dừng lượt hiện tại rồi thử lại.'}));};
+// A read requested while another live read holds Hub waits its turn instead of
+// failing, so Voucher lookups and the Contract input task can run together.
 chrome.runtime.onMessage.addListener((m, sender, respond) => {
-  serial = serial.then(() => handle(m, sender)).then(respond, () => respond({error: 'Cầu nối gặp lỗi. Dừng lượt hiện tại rồi thử lại.'}));
+  void (async()=>{
+    const until=Date.now()+QUEUE_MS;let result=await enqueue(m,sender),told=false;
+    while(STARTS.includes(m.type)&&result?.code==='hub_busy'&&Date.now()<until&&!withdrawn.has(m.id)){
+      if(!told){told=true;try{await chrome.tabs.sendMessage(sender.tab.id,{id:m.id,type:'progress',phase:'queue',message:result.error},{frameId:0});}catch{}}
+      await new Promise(resolve=>setTimeout(resolve,500));result=await enqueue(m,sender);
+    }
+    if(STARTS.includes(m.type)&&withdrawn.delete(m.id)&&result?.code==='hub_busy')result={error:'Đã dừng.',code:'cancelled'};
+    respond(result);
+  })();
   return true;
 });
 chrome.tabs.onRemoved.addListener(tabId => {

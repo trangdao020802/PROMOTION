@@ -159,9 +159,12 @@ export async function fillContractInputs(rows,io){
    results.push({ct,status:checkpoint?.complete===false?'partial':'saved',fields:[...COURSE_FIELDS.filter(k=>payload[k]!==null),...(payload.hubContract?['hubContract']:[]),...(payload.hubPolicy?['hubPolicy']:[])],missing:checkpoint?.missing??[],hubPolicyError:payload.hubPolicyError??null,...(completion?{voucher:completion}:{})});io.saved?.(row,payload);
   }catch(e){
    if(io.signal?.aborted)break;
-   const skippedVoucher=stage==='voucher'&&(['timeout','hub_timeout'].includes(e.code)||/^voucher_/.test(e.code??''));
+   // The course inputs are already saved at the voucher stage. A busy Hub, a
+   // timeout, a Hub frame that could not read or a Voucher-specific error skips
+   // this Giftcode and the next CT continues; connection/login/save stop.
+   const skippedVoucher=stage==='voucher'&&(['timeout','hub_timeout','hub_busy','hub_unavailable','hub_frame_unavailable'].includes(e.code)||/^voucher_/.test(e.code??''));
    results.push({ct,status:'check',message:String(e.message??e)+(skippedVoucher?' Bỏ qua Voucher của CT này trong lượt hiện tại; tiếp tục CT khác. CT còn thiếu sẽ được thử lại khi lấy tiếp.':''),...(skippedVoucher?{voucher:{state:'unavailable'}}:{})});
-   if(!skippedVoucher&&!['index_unresolved','not_found','course_invalid','course_empty','course_unavailable','timeout','hub_timeout','hub_frame_unavailable'].includes(e.code))break;
+   if(!skippedVoucher&&!['index_unresolved','not_found','course_invalid','course_empty','course_unavailable','timeout','hub_timeout','hub_frame_unavailable','hub_busy'].includes(e.code))break;
   }
   io.update?.([...results]);
  }

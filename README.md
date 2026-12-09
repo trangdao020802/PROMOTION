@@ -1,3 +1,15 @@
+## Không còn lượt Hub treo chặn lấy Giftcode No · cầu nối 1.6.28
+
+Cầu nối chỉ chạy một lượt Hub mỗi lúc. Trước đây, lượt cũ không còn trang nào chờ (Promotion đã tải lại hoặc đóng, tab Hub đã tải lại, khung đọc bị Hub chuyển về trang chủ) vẫn giữ chỗ tới 5 phút. Yêu cầu mới bị từ chối ngay với lỗi *Đang có một lượt Hub*, và tác vụ Tự lấy Input / Giftcode No hiểu nhầm là lỗi cầu nối nên dừng hẳn.
+
+Từ 1.6.28:
+- Trước khi báo bận, cầu nối hỏi trang Promotion còn chờ lượt đó không và tab Hub có còn đúng bộ đọc không. Lượt bỏ dở được giải phóng ngay.
+- Hai lượt còn sống, ví dụ ô Voucher trong chi tiết hồ sơ tự tra mã trong khi tác vụ lấy Input đang chạy, thì xếp hàng tối đa 45 giây. Web hiện *Hub đang đọc …; lượt này chờ lượt đó xong*.
+- Khung đọc bị chuyển về trang chủ Hub dừng ngay kèm hướng dẫn kiểm tra phiên đăng nhập.
+- Trong tác vụ lấy Input, Hub bận, hết giờ hoặc lỗi Voucher chỉ bỏ qua Giftcode/CT đó rồi đọc tiếp CT sau. Thiếu cầu nối, chưa đăng nhập Hub, thiếu tab Hub hoặc lỗi lưu vẫn dừng như trước.
+
+Cập nhật cầu nối 1.6.28, tải lại Promotion và tab Hub.
+
 ## Tra Giftcode nhanh · cầu nối 1.6.27
 
 Trang `/giftcode/manage` của Hub chỉ có ô **Voucher name** và nút Create, không có nút Search. Bản cũ chờ nút Search tới hết 90 giây nên tự điền Voucher rất lâu rồi báo lỗi. Cầu nối 1.6.27 nhập mã Giftcode No đầy đủ vào ô tìm và gửi Enter (bấm Search hoặc nút kính lúp nếu có), chờ danh sách đầu tiên hiển thị xong và không nhầm danh sách cũ chưa lọc là kết quả. Mã không có trên Hub báo *Không tìm thấy* sau vài giây; cấu trúc trang lạ hoặc List gift code thiếu mã dừng sớm thay vì chờ hết thời gian. Cập nhật cầu nối 1.6.27, tải lại Promotion và tab Hub. [Chi tiết](docs/hub-voucher-import.md).

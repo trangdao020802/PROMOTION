@@ -103,7 +103,9 @@
    j.observer.observe(root.documentElement||root,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value','selected','aria-busy','aria-hidden']});
   }
   if([...root.querySelectorAll('input[type="password"]')].some(visible)||/\/(?:login|signin|sign-in)(?:\/|$)/i.test(new URL(url).pathname)){failure(j,'hub_login','Đăng nhập trong tab Hub đang mở rồi bấm lấy tiếp. Tiến độ đã lưu được giữ.');return;}
-  if(j.special){if(expired)failure(j,'hub_timeout','Hub chưa trả đủ dữ liệu trong nền; bấm lấy tiếp.');return;}
+  // Hub sends the hidden frame to its home page when the session or the page
+  // permission is missing; the bound reader never starts there, so stop now.
+  if(j.special){if(j.loaded&&/^\/(?:home|dashboard)?(?:\/index)?\/?$/i.test(new URL(url).pathname)){failure(j,'hub_frame_unavailable','Hub chuyển khung đọc về trang chủ (hết phiên hoặc chưa có quyền xem trang này). Mở trang đó trên tab Hub đã đăng nhập để kiểm tra rồi thử lại.');return;}if(expired)failure(j,'hub_timeout','Hub chưa trả đủ dữ liệu trong nền; bấm lấy tiếp.');return;}
   if(j.course){
    if(url!==j.course.url){failure(j,'course_unavailable','Hub chuyển khỏi CT cần đọc; chưa lưu dữ liệu.');return;}
    if(j.activatedRoot!==root){j.activatedRoot=root;j.frame.contentWindow.postMessage({channel,type:'activate',id:j.id,course:j.course},P.HUB);}
