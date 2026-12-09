@@ -40,7 +40,7 @@ export default function HubInputAutofill({rows,datasetId,disabled,checkBridge,ma
     lookup,
     saveLink:async(link:any)=>{const data=await json('/api/hub-links',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(link),signal:task.signal});onLinkSaved?.(data.link);return data.link;},
     read:(expected:any)=>readInputs({...expected,readPolicy:policy},progress,task.signal),save:onSave,
-    afterSave:onVoucherSave?async(row:any,payload:any,saved:any)=>completeContractVoucher(row,payload,saved,{signal:task.signal,progress,loadVoucher:async(code:string,current:any)=>(await json('/api/vouchers?code='+encodeURIComponent(code)+'&student='+encodeURIComponent(current.cells.F)+'&name='+encodeURIComponent(current.cells.G))).voucher,readVoucher:(code:string,url?:string)=>readHubVoucher(code,{signal:task.signal,onProgress:progress,budgetMs:15000,url}),saveVoucher:onVoucherSave}):undefined,
+    afterSave:onVoucherSave?async(row:any,payload:any,saved:any)=>completeContractVoucher(row,payload,saved,{signal:task.signal,progress,loadVoucher:async(code:string,current:any)=>(await json('/api/vouchers?code='+encodeURIComponent(code)+'&student='+encodeURIComponent(current.cells.F)+'&name='+encodeURIComponent(current.cells.G))).voucher,readVoucher:(code:string,url?:string)=>readHubVoucher(code,{signal:task.signal,onProgress:progress,budgetMs:40000,url}),saveVoucher:onVoucherSave}):undefined,
     checkpoint:async(row:any,payload:any,saved:any)=>{
      // Finish the checkpoint for an already saved CT even if Stop was just pressed.
      return changeRun({operation:'complete',ct:payload.ct,student:payload.student,sourceVersion:saved?.source?.version});

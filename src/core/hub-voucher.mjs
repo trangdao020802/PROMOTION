@@ -180,9 +180,45 @@ export function withVoucherProfile(value,profile={}){
  if(!text(result.center))result.center=text(profile.center);
  return result;
 }
+export {SKIPPABLE_VOUCHER_ERRORS,skippableVoucherError} from './voucher-errors.mjs';
+export const INFERRED_NOTE='[Suy từ tên mã]';
+// The month a Contract is carried out in, from its code (YYMM-CT-…), else now.
+export function voucherMonth(ct,now=new Date()){
+ const match=/(\d{2})(\d{2})-(?:CT|DEP)-\d{4,20}\s*$/i.exec(text(ct)),month=match?Number(match[2]):0,fromCode=month>=1&&month<=12;
+ const year=fromCode?2000+Number(match[1]):now.getFullYear(),m=fromCode?month:now.getMonth()+1,mm=String(m).padStart(2,'0');
+ const last=String(new Date(Date.UTC(year,m,0)).getUTCDate()).padStart(2,'0');
+ return {start:`${year}-${mm}-01`,end:`${year}-${mm}-${last}`,label:`${mm}/${year}`,source:fromCode?'ct':'today'};
+}
+// A Giftcode No that names one percentage, e.g. 20%DACQUYEN… or CEO30%EC…,
+// gives the discount when Hub cannot confirm the code. Validity defaults to
+// the month of the Contract. The values stay PENDING with a visible note.
+export function inferVoucherFromCode(code,{ct='',now=new Date()}={}){
+ const values=[...giftcodeKey(code).matchAll(/(\d{1,3}(?:[.,]\d{1,2})?)\s*%/g)].map(m=>Number(m[1].replace(',','.')));
+ const rates=[...new Set(values)];
+ if(rates.length!==1||!(rates[0]>0&&rates[0]<=100))return null;
+ const month=voucherMonth(ct,now);
+ return {type:'percent',percent:rates[0],rate:Math.round(rates[0]*100)/10000,startDate:month.start,endDate:month.end,month:month.label,monthSource:month.source};
+}
+// Fill only missing discount, dates and name from an inference.
+export function withInferredVoucher(value,guess,{reason=''}={}){
+ if(!guess)return null;
+ const result={...value},filled=[];
+ const hasDiscount=result.type==='percent'?result.rate>0:result.type==='amount'?result.amount>0:false;
+ if(!hasDiscount){result.type='percent';result.rate=guess.rate;result.amount=null;filled.push('type','rate');}
+ if(!result.startDate&&!result.endDate){result.startDate=guess.startDate;result.endDate=guess.endDate;filled.push('startDate','endDate');}
+ if(!filled.length)return {voucher:value,filled};
+ if(!text(result.label)){result.label='Giảm '+guess.percent+'% (suy từ tên mã)';filled.push('label');}
+ const fmt=d=>d.split('-').reverse().join('/'),why=text(reason).replace(/[[\]]/g,'').slice(0,300);
+ const note=`${INFERRED_NOTE} Giảm ${guess.percent}% theo ký hiệu % trong Giftcode No; hiệu lực tạm ${fmt(result.startDate)} – ${fmt(result.endDate)} theo ${guess.monthSource==='ct'?'tháng của CT':'tháng hiện tại'}. Chưa xác minh trên Hub${why?' ('+why+')':''}. Cần đối chiếu trước khi duyệt.`;
+ result.approvalNote=[text(result.approvalNote).replace(/\s*\[Suy từ tên mã\][^[]*/g,''),note].filter(Boolean).join('\n').slice(0,2000);
+ result.status=result.status==='INACTIVE'||result.status==='REJECTED'?result.status:'PENDING';result.inferredFrom='code';
+ return {voucher:result,filled};
+}
 export function mergeHubVoucher(value,source,profile={}){
  const payload=voucherPayload(source,{code:value.code});if(!payload)throw Error('Kết quả Hub không xác nhận đúng Giftcode đầy đủ.');
- let result=withVoucherProfile(value,profile);
+ // Values guessed from the code name give way to what Hub confirms.
+ const base=value.inferredFrom==='code'?{...value,label:'',startDate:'',endDate:'',type:'',amount:null,rate:null}:value;
+ let result=withVoucherProfile(base,profile);result.inferredFrom='';
  for(const key of ['label','center','startDate','endDate','type'])if(payload[key])result[key]=payload[key];
  for(const key of ['amount','rate','minimum','maximum'])if(payload[key]!==null)result[key]=payload[key];
  if(!payload.type){result.type='';result.amount=null;result.rate=null;}
@@ -194,7 +230,7 @@ export function mergeHubVoucher(value,source,profile={}){
  const changed=['code','studentId','studentName','center','startDate','endDate','type','amount','rate','minimum','maximum'].some(k=>JSON.stringify(value[k]??null)!==JSON.stringify(result[k]??null));
  result.status=payload.status==='INACTIVE'?'INACTIVE':changed||!['APPROVED','CLOSED'].includes(value.status)?'PENDING':value.status;
  result.hubUrl=payload.url;result.hubCheckedAt=payload.checkedAt;result.hubStatus=payload.status;
- const note=text(value.approvalNote).replace(/\s*\[Hub voucher\][\s\S]*$/,'');
+ const note=text(value.approvalNote).replace(/\s*\[Hub voucher\][\s\S]*$/,'').replace(/\s*\[Suy từ tên mã\][^[]*/g,'');
  const evidence=`[Hub voucher] ${payload.code} · ${payload.url} · ${payload.checkedAt} · trạng thái: ${payload.status}${payload.creator?' · tạo bởi: '+payload.creator:''}${payload.description?' · '+payload.description:''}`;
  result.approvalNote=[note,evidence].filter(Boolean).join('\n').slice(0,2000);
  return result;

@@ -21,6 +21,8 @@ var PromotionHubVoucher = (() => {
   var hub_voucher_exports = {};
   __export(hub_voucher_exports, {
     HUB_VOUCHERS: () => HUB_VOUCHERS,
+    INFERRED_NOTE: () => INFERRED_NOTE,
+    SKIPPABLE_VOUCHER_ERRORS: () => SKIPPABLE_VOUCHER_ERRORS,
     VOUCHER_LABELS: () => VOUCHER_LABELS,
     giftcodeKey: () => giftcodeKey,
     hubDate: () => hubDate,
@@ -29,22 +31,32 @@ var PromotionHubVoucher = (() => {
     hubNumber: () => hubNumber,
     hubPercentNumber: () => hubPercentNumber,
     hubVoucherStatus: () => hubVoucherStatus,
+    inferVoucherFromCode: () => inferVoucherFromCode,
     mergeHubVoucher: () => mergeHubVoucher,
     observedVoucherSearch: () => observedVoucherSearch,
     parseVoucherDetail: () => parseVoucherDetail,
     profileForVoucherCode: () => profileForVoucherCode,
     readHubDiscountUnit: () => readHubDiscountUnit,
+    skippableVoucherError: () => skippableVoucherError,
     voucherCodesURL: () => voucherCodesURL,
     voucherDetailURL: () => voucherDetailURL,
     voucherLabel: () => voucherLabel,
     voucherListChoice: () => voucherListChoice,
+    voucherMonth: () => voucherMonth,
     voucherPayload: () => voucherPayload,
     voucherRecordProfile: () => voucherRecordProfile,
     voucherRequest: () => voucherRequest,
     voucherSearchFields: () => voucherSearchFields,
     voucherSearchURL: () => voucherSearchURL,
+    withInferredVoucher: () => withInferredVoucher,
     withVoucherProfile: () => withVoucherProfile
   });
+
+  // src/core/voucher-errors.mjs
+  var SKIPPABLE_VOUCHER_ERRORS = Object.freeze(["timeout", "hub_timeout", "hub_busy", "hub_unavailable", "hub_frame_unavailable"]);
+  var skippableVoucherError = (code) => SKIPPABLE_VOUCHER_ERRORS.includes(code) || /^voucher_/.test(code ?? "");
+
+  // src/core/hub-voucher.mjs
   var HUB_VOUCHERS = "https://hub24.apollo.vn:7777/giftcode/manage";
   var HUB = "https://hub24.apollo.vn:7777";
   var text = (value) => String(value ?? "").trim().replace(/\s+/g, " ");
@@ -292,10 +304,53 @@ var PromotionHubVoucher = (() => {
     if (!text(result.center)) result.center = text(profile.center);
     return result;
   }
+  var INFERRED_NOTE = "[Suy t\u1EEB t\xEAn m\xE3]";
+  function voucherMonth(ct, now = /* @__PURE__ */ new Date()) {
+    const match = /(\d{2})(\d{2})-(?:CT|DEP)-\d{4,20}\s*$/i.exec(text(ct)), month = match ? Number(match[2]) : 0, fromCode = month >= 1 && month <= 12;
+    const year = fromCode ? 2e3 + Number(match[1]) : now.getFullYear(), m = fromCode ? month : now.getMonth() + 1, mm = String(m).padStart(2, "0");
+    const last = String(new Date(Date.UTC(year, m, 0)).getUTCDate()).padStart(2, "0");
+    return { start: `${year}-${mm}-01`, end: `${year}-${mm}-${last}`, label: `${mm}/${year}`, source: fromCode ? "ct" : "today" };
+  }
+  function inferVoucherFromCode(code, { ct = "", now = /* @__PURE__ */ new Date() } = {}) {
+    const values = [...giftcodeKey(code).matchAll(/(\d{1,3}(?:[.,]\d{1,2})?)\s*%/g)].map((m) => Number(m[1].replace(",", ".")));
+    const rates = [...new Set(values)];
+    if (rates.length !== 1 || !(rates[0] > 0 && rates[0] <= 100)) return null;
+    const month = voucherMonth(ct, now);
+    return { type: "percent", percent: rates[0], rate: Math.round(rates[0] * 100) / 1e4, startDate: month.start, endDate: month.end, month: month.label, monthSource: month.source };
+  }
+  function withInferredVoucher(value, guess, { reason = "" } = {}) {
+    if (!guess) return null;
+    const result = { ...value }, filled = [];
+    const hasDiscount = result.type === "percent" ? result.rate > 0 : result.type === "amount" ? result.amount > 0 : false;
+    if (!hasDiscount) {
+      result.type = "percent";
+      result.rate = guess.rate;
+      result.amount = null;
+      filled.push("type", "rate");
+    }
+    if (!result.startDate && !result.endDate) {
+      result.startDate = guess.startDate;
+      result.endDate = guess.endDate;
+      filled.push("startDate", "endDate");
+    }
+    if (!filled.length) return { voucher: value, filled };
+    if (!text(result.label)) {
+      result.label = "Gi\u1EA3m " + guess.percent + "% (suy t\u1EEB t\xEAn m\xE3)";
+      filled.push("label");
+    }
+    const fmt = (d) => d.split("-").reverse().join("/"), why = text(reason).replace(/[[\]]/g, "").slice(0, 300);
+    const note = `${INFERRED_NOTE} Gi\u1EA3m ${guess.percent}% theo k\xFD hi\u1EC7u % trong Giftcode No; hi\u1EC7u l\u1EF1c t\u1EA1m ${fmt(result.startDate)} \u2013 ${fmt(result.endDate)} theo ${guess.monthSource === "ct" ? "th\xE1ng c\u1EE7a CT" : "th\xE1ng hi\u1EC7n t\u1EA1i"}. Ch\u01B0a x\xE1c minh tr\xEAn Hub${why ? " (" + why + ")" : ""}. C\u1EA7n \u0111\u1ED1i chi\u1EBFu tr\u01B0\u1EDBc khi duy\u1EC7t.`;
+    result.approvalNote = [text(result.approvalNote).replace(/\s*\[Suy từ tên mã\][^[]*/g, ""), note].filter(Boolean).join("\n").slice(0, 2e3);
+    result.status = result.status === "INACTIVE" || result.status === "REJECTED" ? result.status : "PENDING";
+    result.inferredFrom = "code";
+    return { voucher: result, filled };
+  }
   function mergeHubVoucher(value, source, profile = {}) {
     const payload = voucherPayload(source, { code: value.code });
     if (!payload) throw Error("K\u1EBFt qu\u1EA3 Hub kh\xF4ng x\xE1c nh\u1EADn \u0111\xFAng Giftcode \u0111\u1EA7y \u0111\u1EE7.");
-    let result = withVoucherProfile(value, profile);
+    const base = value.inferredFrom === "code" ? { ...value, label: "", startDate: "", endDate: "", type: "", amount: null, rate: null } : value;
+    let result = withVoucherProfile(base, profile);
+    result.inferredFrom = "";
     for (const key of ["label", "center", "startDate", "endDate", "type"]) if (payload[key]) result[key] = payload[key];
     for (const key of ["amount", "rate", "minimum", "maximum"]) if (payload[key] !== null) result[key] = payload[key];
     if (!payload.type) {
@@ -313,7 +368,7 @@ var PromotionHubVoucher = (() => {
     result.hubUrl = payload.url;
     result.hubCheckedAt = payload.checkedAt;
     result.hubStatus = payload.status;
-    const note = text(value.approvalNote).replace(/\s*\[Hub voucher\][\s\S]*$/, "");
+    const note = text(value.approvalNote).replace(/\s*\[Hub voucher\][\s\S]*$/, "").replace(/\s*\[Suy từ tên mã\][^[]*/g, "");
     const evidence = `[Hub voucher] ${payload.code} \xB7 ${payload.url} \xB7 ${payload.checkedAt} \xB7 tr\u1EA1ng th\xE1i: ${payload.status}${payload.creator ? " \xB7 t\u1EA1o b\u1EDFi: " + payload.creator : ""}${payload.description ? " \xB7 " + payload.description : ""}`;
     result.approvalNote = [note, evidence].filter(Boolean).join("\n").slice(0, 2e3);
     return result;

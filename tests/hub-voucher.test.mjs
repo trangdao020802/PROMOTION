@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {voucherRequest,voucherDetailURL,voucherCodesURL,voucherSearchURL,voucherSearchFields,observedVoucherSearch,parseVoucherDetail,voucherPayload,withVoucherProfile,mergeHubVoucher,voucherRecordProfile,profileForVoucherCode,hubDiscountUnit,hubPercentNumber,readHubDiscountUnit} from '../src/core/hub-voucher.mjs';
+import {inferVoucherFromCode,withInferredVoucher,voucherMonth,voucherRequest,voucherDetailURL,voucherCodesURL,voucherSearchURL,voucherSearchFields,observedVoucherSearch,parseVoucherDetail,voucherPayload,withVoucherProfile,mergeHubVoucher,voucherRecordProfile,profileForVoucherCode,hubDiscountUnit,hubPercentNumber,readHubDiscountUnit} from '../src/core/hub-voucher.mjs';
 import {EMPTY_VOUCHER,voucherInput,validateVoucher} from '../src/core/vouchers.mjs';
 import {readHubVoucher} from '../src/local/hub-voucher-bridge.mjs';
 import {HUB_BRIDGE_VERSION} from '../src/core/hub-bridge-version.mjs';
@@ -226,4 +226,27 @@ test('subsequent full codes reuse observed listing fields without loading the un
  const run=r.messages.find(message=>message.type==='hub-agent-run'&&message.id==='qa-next');
  const url=new URL(voucherSearchURL(run.voucher,run.searchFields));assert.equal(url.searchParams.get('s'),'QA-NEXT-20');
  assert.deepEqual(r.mutations,[]);
+});
+
+test('a Giftcode No that names one percentage gives the discount and the Contract month as a pending guess',()=>{
+ const now=new Date(2026,11,9);
+ const guess=inferVoucherFromCode('20%DACQUYENCUM9DAB7DA1F4E',{ct:'HN2612-CT-0001',now});
+ assert.equal(guess.type,'percent');assert.equal(guess.rate,.2);assert.equal(guess.startDate,'2026-12-01');assert.equal(guess.endDate,'2026-12-31');assert.equal(guess.monthSource,'ct');
+ assert.equal(inferVoucherFromCode('CEO30%EC9209BD55704A5FE27',{ct:'TM2610-CT-0049604',now}).rate,.3);
+ assert.equal(inferVoucherFromCode('ceo12.5%abc',{now}).rate,.125);
+ // Without a CT the month being processed is the current month; February of a leap year ends on the 29th.
+ const today=inferVoucherFromCode('15%QA',{now});assert.equal(today.startDate,'2026-12-01');assert.equal(today.endDate,'2026-12-31');assert.equal(today.monthSource,'today');
+ assert.equal(voucherMonth('HN2802-CT-000001').end,'2028-02-29');assert.equal(voucherMonth('HN2613-CT-000001',now).source,'today');
+ for(const code of ['QA-PRIVILEGE-FULL','10%QA20%','0%QA','150%QA'])assert.equal(inferVoucherFromCode(code,{now}),null,code);
+});
+test('an inferred guess fills only missing values, stays pending and is replaced when Hub confirms the code',()=>{
+ const code='20%DACQUYENCUM9DAB7DA1F4E',guess=inferVoucherFromCode(code,{ct:'HN2612-CT-0001'});
+ const base=withVoucherProfile(voucherInput({code,status:'APPROVED'}),profile),{voucher,filled}=withInferredVoucher(base,guess,{reason:'Không tìm thấy [x]'});
+ assert.deepEqual(filled,['type','rate','startDate','endDate','label']);assert.equal(voucher.status,'PENDING');assert.equal(voucher.inferredFrom,'code');
+ assert.equal(validateVoucher(voucherInput(voucher)),null);assert.match(voucher.approvalNote,/^\[Suy từ tên mã\] Giảm 20%.*01\/12\/2026 – 31\/12\/2026 theo tháng của CT.*Không tìm thấy x/);
+ // Explicit amount and dates already entered are kept.
+ const kept=withInferredVoucher({...base,type:'amount',amount:500000,startDate:'2026-11-05',endDate:'2026-11-20'},guess);assert.deepEqual(kept.filled,[]);assert.equal(kept.voucher.amount,500000);
+ const merged=mergeHubVoucher(voucher,{code,url,label:'Đặc quyền',center:'HN24.TC',startDate:'2026-11-01',endDate:'2026-11-30',type:'percent',amount:null,rate:.25,minimum:0,maximum:0,status:'ACTIVE',creator:'QA',description:'',studentId:'',studentName:'',checkedAt:'2026-12-09T00:00:00.000Z'},profile);
+ assert.equal(merged.rate,.25);assert.equal(merged.startDate,'2026-11-01');assert.equal(merged.label,'Đặc quyền');assert.equal(merged.inferredFrom,'');assert.doesNotMatch(merged.approvalNote,/Suy từ tên mã/);
+ assert.equal(validateVoucher({...voucherInput(voucher),inferredFrom:'guess'}),'Nguồn suy luận voucher không hợp lệ.');
 });

@@ -967,6 +967,9 @@ var PromotionHubCourseNetwork = (() => {
     return result;
   }
 
+  // src/core/voucher-errors.mjs
+  var SKIPPABLE_VOUCHER_ERRORS = Object.freeze(["timeout", "hub_timeout", "hub_busy", "hub_unavailable", "hub_frame_unavailable"]);
+
   // src/core/hub-course.mjs
   var HUB3 = "https://hub24.apollo.vn:7777";
   var text4 = (v) => String(v ?? "").trim().replace(/\s+/g, " ");

@@ -1,3 +1,15 @@
+## Điền tạm Voucher theo tên Giftcode · cầu nối 1.6.29
+
+Hub đôi khi tìm thấy mã khi gõ tay vào ô Voucher name, nhưng cầu nối lại báo *Không tìm thấy*. Nguyên nhân: lệnh tìm của Hub chậm, trong lúc tải bảng hiện *No data*, và bộ đọc cũ coi đó là kết quả sau khoảng 4 giây.
+
+Từ 1.6.29:
+- Khung đọc ẩn đếm các request Hub đang gửi. Bộ đọc chỉ kết luận *không tìm thấy* sau khi Hub đã trả kết quả tìm, và tìm lại thêm một lần trước khi báo. Thông báo lỗi kèm các cột bảng và số dòng Hub đã hiện, để dễ đối chiếu.
+- Khi Hub không xác nhận được mã, Promotion điền tạm theo tên Giftcode nếu tên có đúng một ký hiệu phần trăm. Ví dụ `20%DACQUYENCUM9DAB7DA1F4E` cho Loại giảm = Phần trăm, Tỷ lệ giảm = 20 %, và `CEO30%EC…` cho 30 %. Ngày hiệu lực tạm là ngày đầu đến ngày cuối của tháng thực hiện CT, lấy theo mã CT (`HN2612-CT-…` → 01/12/2026 – 31/12/2026). Nếu không có CT thì lấy tháng hiện tại.
+- Giá trị điền tạm luôn ở trạng thái Chờ duyệt, có ghi chú *[Suy từ tên mã]* và chỉ điền vào ô còn trống. Lần tra Hub sau thành công sẽ thay giá trị tạm bằng giá trị của Hub mà không bị coi là xung đột. Sửa tay Loại giảm, tỷ lệ hoặc ngày thì giá trị đó được giữ như nhập tay.
+- Tác vụ lấy Input / Giftcode No cũng lưu giá trị tạm khi Hub không xác nhận mã. CT đó vẫn được đánh dấu để tra lại lần sau. Thời gian chờ mỗi Voucher trong tác vụ tăng từ 15 lên 40 giây, để Hub chậm vẫn kịp trả kết quả.
+
+Cập nhật cầu nối 1.6.29, tải lại Promotion và tab Hub.
+
 ## Không còn lượt Hub treo chặn lấy Giftcode No · cầu nối 1.6.28
 
 Cầu nối chỉ chạy một lượt Hub mỗi lúc. Trước đây, lượt cũ không còn trang nào chờ (Promotion đã tải lại hoặc đóng, tab Hub đã tải lại, khung đọc bị Hub chuyển về trang chủ) vẫn giữ chỗ tới 5 phút. Yêu cầu mới bị từ chối ngay với lỗi *Đang có một lượt Hub*, và tác vụ Tự lấy Input / Giftcode No hiểu nhầm là lỗi cầu nối nên dừng hẳn.

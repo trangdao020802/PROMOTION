@@ -139,6 +139,48 @@ test('a finished search without a Voucher reports not found within seconds inste
  const head=noData.querySelectorAll;noData.querySelectorAll=selector=>selector==='tbody tr'?[{textContent:'No data available in table',querySelectorAll:()=>[node('No data available in table')]}]:head(selector);
  const {document}=manageDocument(k=>pressed(k)?noData:listed);
  const r=runtime(document,searchJob,{location:manage,send:applied,globals:{KeyboardEvent}});
- await r.settle();for(let i=0;i<14&&!r.messages.some(m=>m.type==='voucher-failure');i++){await r.advance(500);await r.settle();}
- const failure=r.messages.find(m=>m.type==='voucher-failure');assert.equal(failure?.reason,'not_found');assert.ok(r.now()<=7000,'not found took '+r.now()+' ms');
+ await r.settle();for(let i=0;i<24&&!r.messages.some(m=>m.type==='voucher-failure');i++){await r.advance(500);await r.settle();}
+ // Without the page-world request tracker an empty result is confirmed by a
+ // second search before it is reported, still well before the deadline.
+ const failure=r.messages.find(m=>m.type==='voucher-failure');assert.equal(failure?.reason,'not_found');assert.ok(r.now()<=10_000,'not found took '+r.now()+' ms');
+ assert.match(failure.detail,/Voucher name/);assert.match(failure.detail,/đã tìm 2 lần/);
+});
+// The page-world tracker of the hidden frame publishes Hub's pending requests.
+function tracked(document){
+ const attrs=new Map([['data-promotion-hub-net',''],['data-promotion-hub-net-start','0'],['data-promotion-hub-net-end','0']]),open=new Map();let id=0;
+ document.documentElement={getAttribute:k=>attrs.has(k)?attrs.get(k):null};
+ const publish=()=>attrs.set('data-promotion-hub-net',[...open.values()].join(','));
+ return {begin:at=>{const key=++id;open.set(key,at);attrs.set('data-promotion-hub-net-start',String(at));publish();return key;},end:(key,at)=>{open.delete(key);attrs.set('data-promotion-hub-net-end',String(at));publish();}};
+}
+test('a slow Hub search that shows No data while loading is not reported as not found before Hub answers',async()=>{
+ let r,request=null,answeredAt=null;
+ const noData=table(listHead,[]),found=table(listHead,[voucherRow('QA Voucher',url)]),listed=table(listHead,[voucherRow('Other A','https://hub24.apollo.vn:7777/giftcode/detail/1'),voucherRow('Other B','https://hub24.apollo.vn:7777/giftcode/detail/2')]);
+ const head=noData.querySelectorAll;noData.querySelectorAll=selector=>selector==='tbody tr'?[{textContent:'No data available in table',querySelectorAll:()=>[node('No data available in table')]}]:head(selector);
+ const {document}=manageDocument(k=>{
+  if(!pressed(k))return listed;
+  if(request===null&&answeredAt===null)request=net.begin(r.now());
+  return answeredAt===null?noData:found;
+ });
+ const net=tracked(document);
+ r=runtime(document,searchJob,{location:manage,send:applied,globals:{KeyboardEvent}});
+ // Hub answers 14 seconds after the start; until then the table says No data.
+ await r.settle();for(let i=0;i<40&&!r.messages.some(m=>['voucher-failure','voucher-detail'].includes(m.type));i++){await r.advance(500);if(request!==null&&r.now()>=14_000){net.end(request,r.now());request=null;answeredAt=r.now();}await r.settle();}
+ assert.ok(answeredAt>=14_000);
+ assert.equal(r.messages.some(m=>m.type==='voucher-failure'),false,JSON.stringify(r.messages.filter(m=>m.type==='voucher-failure')));
+ assert.equal(r.messages.find(m=>m.type==='voucher-detail')?.row.url,url);
+});
+test('with the request tracker an answered empty search is searched again, then reported as not found with what the page showed',async()=>{
+ let r,searches=0;
+ const noData=table(listHead,[]),listed=table(listHead,[voucherRow('Other A','https://hub24.apollo.vn:7777/giftcode/detail/1'),voucherRow('Other B','https://hub24.apollo.vn:7777/giftcode/detail/2')]);
+ const {keyword,document}=manageDocument(k=>pressed(k)?noData:listed);
+ const net=tracked(document);
+ // Each Enter sends one search request that Hub answers after 1 second.
+ const dispatch=keyword.dispatchEvent.bind(keyword);keyword.dispatchEvent=event=>{dispatch(event);if(event.type==='keydown'&&event.key==='Enter'){searches++;const key=net.begin(r.now());const at=r.now()+1000;pendingEnds.push([key,at]);}};
+ const pendingEnds=[];
+ r=runtime(document,searchJob,{location:manage,send:applied,globals:{KeyboardEvent}});
+ await r.settle();
+ for(let i=0;i<40&&!r.messages.some(m=>m.type==='voucher-failure');i++){await r.advance(500);for(const [key,at]of pendingEnds.splice(0))if(r.now()>=at)net.end(key,at);else pendingEnds.push([key,at]);await r.settle();}
+ const failure=r.messages.find(m=>m.type==='voucher-failure');
+ assert.equal(failure?.reason,'not_found');assert.equal(searches,2);assert.ok(r.now()<=8000,'not found took '+r.now()+' ms');
+ assert.match(failure.detail,/Hub đã trả kết quả tìm/);
 });

@@ -1,6 +1,6 @@
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {voucherInput,VOUCHER_POLICIES} from '../core/vouchers.mjs';
-import {HUB_VOUCHERS,giftcodeKey,voucherRequest,withVoucherProfile,mergeHubVoucher,voucherDetailURL} from '../core/hub-voucher.mjs';
+import {HUB_VOUCHERS,giftcodeKey,voucherRequest,withVoucherProfile,mergeHubVoucher,voucherDetailURL,inferVoucherFromCode,withInferredVoucher} from '../core/hub-voucher.mjs';
 import {readHubVoucher,VOUCHER_BRIDGE_VERSION} from './hub-voucher-bridge.mjs';
 import {assetPath} from './paths.mjs';
 
@@ -23,7 +23,18 @@ export default function VoucherEditor({initial={},profile={},disabled=false,onSa
    const payload=await readHubVoucher(code,{signal:task.signal,url:current.hubUrl,force,onProgress:message=>{if(active())setMessage(message);}});
    if(!active())return;
    setDraft(old=>giftcodeKey(old.code)===code?mergeHubVoucher(old,payload,profile):old);const number=(n:number)=>n.toLocaleString('vi-VN',{maximumSignificantDigits:15});setMessage(payload.type==='percent'?'Đã đọc Discount amount '+number(payload.rate*100)+' % → Tỷ lệ giảm (%) = '+number(payload.rate*100)+'. Bấm Lưu voucher & tính lại.':payload.type==='amount'?'Đã đọc Discount amount '+number(payload.amount)+' đ → Số tiền giảm (VND) = '+number(payload.amount)+'. Bấm Lưu voucher & tính lại.':'Hub chưa có Discount amount đủ rõ; cần bổ sung trước khi duyệt.');
-  }catch(e:any){if(active()&&e.code!=='cancelled'){setBridgeNeeded(e.code==='bridge');setMessage(e.message);if(e.code!=='bridge')setFailure(e.message);}}
+  }catch(e:any){if(active()&&e.code!=='cancelled'){
+   setBridgeNeeded(e.code==='bridge');
+   // Hub could not confirm the code: fill what its name says (20%… → 20 %),
+   // valid for the Contract's month, and keep it PENDING for review.
+   const guess=inferVoucherFromCode(code,{ct:profile.ct}),inferred=withInferredVoucher(ref.current,guess,{reason:e.message});
+   if(inferred?.filled.length){
+    setDraft((old:any)=>giftcodeKey(old.code)===code?withInferredVoucher(old,guess,{reason:e.message})?.voucher??old:old);
+    const v=inferred.voucher,day=(d:string)=>d.split('-').reverse().join('/');
+    setMessage('Hub chưa xác nhận được mã. Đã điền tạm theo tên mã: Loại giảm = '+guess!.percent+'%, hiệu lực '+day(v.startDate)+' – '+day(v.endDate)+' ('+(guess!.monthSource==='ct'?'tháng của CT':'tháng hiện tại')+'). Kiểm tra rồi bấm Lưu voucher & tính lại.');
+    if(e.code!=='bridge')setFailure(e.message);
+   }else{setMessage(e.message);if(e.code!=='bridge')setFailure(e.message);}
+  }}
   finally{if(controller.current===task){controller.current=null;setBusy(false);}}
  },[disabled,saving,profile.ct,profile.studentId,profile.studentName,profile.center,profile.centerName]);
  useEffect(()=>{
@@ -34,7 +45,7 @@ export default function VoucherEditor({initial={},profile={},disabled=false,onSa
  },[draft.code,draft.status,draft.hubUrl,draft.type,draft.amount,draft.rate,initial.version,disabled,saving,busy,lookup]);
  const change=(key:string,value:any)=>{
   if(key==='code'&&value!==ref.current.code){controller.current?.abort();controller.current=null;attempted.current='';setBusy(false);setMessage('');setFailure('');setBridgeNeeded(false);}
-  setDraft((old:any)=>key==='code'&&value!==old.code?old.hubUrl?withVoucherProfile(voucherInput({code:value}),profile):{...old,code:value,status:'PENDING',hubUrl:'',hubCheckedAt:'',hubStatus:''}:{...old,[key]:value});
+  setDraft((old:any)=>key==='code'&&value!==old.code?old.hubUrl?withVoucherProfile(voucherInput({code:value}),profile):{...old,code:value,status:'PENDING',hubUrl:'',hubCheckedAt:'',hubStatus:''}:{...old,[key]:value,...(old.inferredFrom==='code'&&['type','amount','rate','startDate','endDate'].includes(key)?{inferredFrom:''}:{})});
  };
  const save=async()=>{setSaving(true);setFailure('');setConflict(false);try{setDraft(voucherInput(await onSave(draft,initial.version??0)));setMessage('Đã lưu voucher và tính lại.');}catch(e:any){setFailure(e.message||'Chưa lưu được voucher.');setConflict(!!e.conflict);}finally{setSaving(false);}};
  const input=(key:string,label:string,extra:any={})=><label key={key}><span>{label}</span><input {...extra} value={draft[key]??''} readOnly={!!profile.studentId&&['studentId','studentName'].includes(key)} disabled={disabled||saving||(key==='code'?!!initial.code:busy)} onChange={e=>change(key,e.target.value)}/></label>;
@@ -50,6 +61,7 @@ export default function VoucherEditor({initial={},profile={},disabled=false,onSa
    <button type="button" className="quiet-button" disabled={!draft.code} onClick={()=>void navigator.clipboard.writeText(draft.code).then(()=>setMessage('Đã sao chép Giftcode đầy đủ.')).catch(()=>setFailure('Chưa sao chép được mã.'))}>Sao chép mã</button>
   </div>
   {message&&<p className="voucher-hub-message" role="status">{message}</p>}
+  {draft.inferredFrom==='code'&&<p className="evidence-caption voucher-inferred">Loại giảm và ngày hiệu lực đang được suy từ tên Giftcode, chưa xác minh trên Hub. Bấm “Tìm & tự điền từ Hub” để thử lại.</p>}
   {bridgeNeeded&&<details className="voucher-bridge-help"><summary>Kết nối cầu nối Hub để tìm Voucher</summary><p>Voucher dùng chung cầu nối {VOUCHER_BRIDGE_VERSION} với Tự lấy Input và Tự gắn link Hub. Nếu đã cài bản này, bật tiện ích cho trang Promotion và tải lại Promotion cùng tab Hub đang mở. Chỉ cài hoặc cập nhật nếu chưa có bản phù hợp.</p><a href={assetPath('downloads/promotion-hub-bridge.zip')+'?v='+VOUCHER_BRIDGE_VERSION} download>Tải cầu nối Hub {VOUCHER_BRIDGE_VERSION}</a></details>}
   {source&&<p className="evidence-caption">Nguồn Hub: <a href={source} target="_blank" rel="noopener noreferrer">{draft.code}</a> · {hubStatus[draft.hubStatus]||'Chưa rõ'}{draft.hubCheckedAt?' · đọc lúc '+new Date(draft.hubCheckedAt).toLocaleString('vi-VN'):''}. Dữ liệu tự điền cần được lưu; trạng thái duyệt của hồ sơ kiểm tra riêng.</p>}
   <div className="verification-grid">

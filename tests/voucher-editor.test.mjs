@@ -8,7 +8,7 @@ const compiled=build({entryPoints:[new URL('../src/local/VoucherEditor.tsx',impo
  builder.onResolve({filter:/hub-voucher-bridge\.mjs$/},()=>({path:'bridge',namespace:'qa'}));
  builder.onLoad({filter:/.*/,namespace:'qa'},file=>({contents:file.path==='react'
   ?'export const {useState,useRef,useEffect,useCallback}=globalThis.qa.react; export default globalThis.qa.react;'
-  :'export const VOUCHER_BRIDGE_VERSION="1.6.28"; export const readHubVoucher=(...args)=>globalThis.qa.read(...args);',loader:'js'}));
+  :'export const VOUCHER_BRIDGE_VERSION="1.6.29"; export const readHubVoucher=(...args)=>globalThis.qa.read(...args);',loader:'js'}));
 }}]});
 const profile={ct:'QA2611-CT-000001',studentId:'QA-EDITOR',studentName:'HỌC VIÊN KIỂM THỬ',center:'QA1'};
 const payload=(code,rate)=>({code,url:'https://hub24.apollo.vn:7777/giftcode/detail/12345',label:'QA voucher',center:'QA1',startDate:'2026-11-01',endDate:'2026-11-30',type:'percent',amount:null,rate,minimum:0,maximum:0,status:'ACTIVE',creator:'QA',description:'',studentId:'',studentName:'',checkedAt:'2026-11-18T07:00:00.000Z'});
@@ -71,4 +71,21 @@ test('an incomplete saved Voucher uses its detail URL and the refresh button for
  editor.requests[0].resolve(payload(code,.15));await editor.settle();
  await editor.clickLookup();assert.equal(editor.requests.length,2);assert.equal(editor.requests[1].options.force,true);
  editor.requests[1].resolve(payload(code,.2));await editor.settle();assert.ok(editor.rate(),editor.text());assert.equal(editor.rate().props.value,20);
+});
+
+test('when Hub cannot find the Giftcode the editor fills the percent from its name and the Contract month, and Hub can still replace it',async()=>{
+ const editor=await mountEditor(),code='20%DACQUYENCUM9DAB7DA1F4E';await editor.enter(code);await editor.advance(450);
+ editor.requests[0].reject(Object.assign(Error('Không tìm thấy Voucher có Giftcode này trên Hub.'),{code:'voucher_not_found'}));await editor.settle();
+ assert.equal(editor.rate().props.value,20);
+ assert.match(editor.text(),/Đã điền tạm theo tên mã: Loại giảm = 20%, hiệu lực 01\/11\/2026 – 30\/11\/2026 \(tháng của CT\)/);
+ assert.match(editor.text(),/2026-11-01/);assert.match(editor.text(),/2026-11-30/);assert.match(editor.text(),/suy từ tên Giftcode/);
+ await editor.advance(1000);assert.equal(editor.requests.length,1);
+ await editor.clickLookup();assert.equal(editor.requests.length,2);
+ editor.requests[1].resolve(payload(code,.25));await editor.settle();
+ assert.equal(editor.rate().props.value,25);assert.doesNotMatch(editor.text(),/suy từ tên Giftcode/);
+});
+test('a Giftcode without a percent in its name keeps the Hub error and fills nothing',async()=>{
+ const editor=await mountEditor();await editor.enter('QA-NO-PERCENT');await editor.advance(450);
+ editor.requests[0].reject(Object.assign(Error('Không tìm thấy Voucher có Giftcode này trên Hub.'),{code:'voucher_not_found'}));await editor.settle();
+ assert.equal(editor.rate(),undefined);assert.doesNotMatch(editor.text(),/Đã điền tạm/);assert.match(editor.text(),/Không tìm thấy Voucher/);
 });

@@ -92,6 +92,25 @@ test('manual voucher values are preserved and a different Hub value requires rev
  const result=await completeContractVoucher(f.row,f.payload,{row:{...f.row,cells:{...f.row.cells,K:prior.code}}},f.voucherIO);
  assert.equal(result.state,'review');assert.equal(f.vouchers.get(prior.code).rate,.2);assert.equal(f.vouchers.get(prior.code).status,'PENDING');
 });
+test('a Giftcode Hub cannot confirm is filled from its name for the Contract month, then Hub values replace the guess',async()=>{
+ const f=fixture(),code='20%DACQUYENQA9DAB7DA1F4E',saved={row:{...f.row,cells:{...f.row.cells,K:code}}};
+ f.voucherIO.readVoucher=async()=>{throw Object.assign(Error('Không tìm thấy Voucher có Giftcode này trên Hub.'),{code:'voucher_not_found'});};
+ await assert.rejects(completeContractVoucher(f.row,f.payload,saved,f.voucherIO),e=>e.code==='voucher_not_found'&&/Đã điền tạm theo tên mã: giảm 20%, hiệu lực tháng 10\/2026/.test(e.message));
+ const guessed=f.vouchers.get(code);
+ assert.equal(guessed.type,'percent');assert.equal(guessed.rate,.2);assert.equal(guessed.amount,null);
+ assert.equal(guessed.startDate,'2026-10-01');assert.equal(guessed.endDate,'2026-10-31');assert.equal(guessed.status,'PENDING');assert.equal(guessed.inferredFrom,'code');
+ assert.equal(guessed.studentId,expected.student);assert.match(guessed.approvalNote,/\[Suy từ tên mã\].*Chưa xác minh trên Hub/);
+ // A second failure keeps the same guess without saving again.
+ const saves=f.calls.filter(c=>c==='voucher-save').length;await assert.rejects(completeContractVoucher(f.row,f.payload,saved,f.voucherIO));assert.equal(f.calls.filter(c=>c==='voucher-save').length,saves);
+ // Hub later confirms 25 % for November: guessed values are not explicit inputs, so no review conflict.
+ f.voucherIO.readVoucher=async()=>({...f.source,code,rate:.25,startDate:'2026-11-01',endDate:'2026-11-30'});
+ const result=await completeContractVoucher(f.row,f.payload,saved,f.voucherIO),confirmed=f.vouchers.get(code);
+ assert.equal(result.state,'saved');assert.equal(confirmed.rate,.25);assert.equal(confirmed.startDate,'2026-11-01');assert.equal(confirmed.inferredFrom,'');
+ assert.doesNotMatch(confirmed.approvalNote,/Suy từ tên mã/);assert.match(confirmed.approvalNote,/\[Hub voucher\]/);
+ // Login, bridge and save failures are not guessed over.
+ const g=fixture();g.voucherIO.readVoucher=async()=>{throw Object.assign(Error('Cần đăng nhập Hub.'),{code:'hub_login'});};
+ await assert.rejects(completeContractVoucher(g.row,g.payload,saved,g.voucherIO),e=>e.code==='hub_login'&&!/Đã điền tạm/.test(e.message));assert.equal(g.vouchers.size,0);
+});
 test('Voucher student comes from the Contract profile, while a cash Giftcode amount never supplies its code',async()=>{
  const f=fixture();f.voucherIO.readVoucher=async()=>({...f.source,studentId:'QA-OTHER'});
  await completeContractVoucher(f.row,f.payload,{row:{...f.row,cells:{...f.row.cells,K:f.source.code}}},f.voucherIO);assert.equal(f.vouchers.get(f.source.code).studentId,expected.student);assert.equal(f.vouchers.get(f.source.code).studentName,'DỮ LIỆU GIẢ');

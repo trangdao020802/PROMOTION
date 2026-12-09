@@ -114,7 +114,8 @@ async function handle(m,sender){
     }
     if(m.type==='voucher-failure'){
       const messages={ambiguous:'Hub trả nhiều Voucher; chưa xác định duy nhất mã đang tìm.',code_unconfirmed:'Chưa thấy Giftcode đầy đủ trong List gift code. Không dùng Code prefix để tự điền.',conflict:'Thông tin Voucher trên Hub có dữ liệu mâu thuẫn.',unit:'Chưa xác định rõ đơn vị % hay VNĐ/đ cạnh Discount amount. Chưa tự điền mức giảm.',centers:'Chưa đọc đủ danh sách Center code trên Hub; chưa tự điền phạm vi.',filters:'Hub chưa giữ đúng mã Giftcode trong ô tìm kiếm.',not_found:'Không tìm thấy Voucher có Giftcode này trên Hub (đã tìm đúng mã đầy đủ). Kiểm tra lại mã.',unsupported:'Chưa đọc được cấu trúc trang Voucher của Hub.',timeout:'Hub chưa hiển thị đủ Voucher hoặc List gift code trong thời gian chờ.'};
-      await finish(job,{type:'error',code:'voucher_'+(Object.hasOwn(messages,m.reason)?m.reason:'unsupported'),message:messages[m.reason]||messages.unsupported},false);return {};
+      const detail=typeof m.detail==='string'?m.detail.replace(/[^\p{L}\p{N} ,;:.()%/-]/gu,'').trim().slice(0,300):'';
+      await finish(job,{type:'error',code:'voucher_'+(Object.hasOwn(messages,m.reason)?m.reason:'unsupported'),message:(messages[m.reason]||messages.unsupported)+(detail?' ['+detail+']':'')},false);return {};
     }
     return {};
   }

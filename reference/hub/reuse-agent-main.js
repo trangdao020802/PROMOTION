@@ -1,6 +1,19 @@
 // Read-only broker in an existing Hub tab. Never opens/navigates a browser tab.
 // Observed detail routes and source-known read services use Hub's own client;
 // only scoped, validated input and policy projections leave this world.
+// Hidden Voucher/report reader frames: count Hub's own pending XHR/fetch so the
+// reader waits for a search that is still loading. Only times leave this world.
+(() => {
+ if(window.top===window||!/^promotion-hub:[\w-]{1,80}:[\w-]{1,80}$/.test(window.name??''))return;
+ const pending=new Map();let next=0,lastStart=0,lastEnd=0;
+ const mark=()=>{const root=document.documentElement;if(!root)return;root.setAttribute('data-promotion-hub-net',[...pending.values()].slice(-20).join(','));root.setAttribute('data-promotion-hub-net-start',String(lastStart));root.setAttribute('data-promotion-hub-net-end',String(lastEnd));};
+ const begin=()=>{const id=++next;lastStart=Date.now();pending.set(id,lastStart);mark();let open=true;return ()=>{if(!open)return;open=false;pending.delete(id);lastEnd=Date.now();mark();};};
+ const proto=window.XMLHttpRequest?.prototype,send=proto?.send;
+ if(send)proto.send=function(...args){const end=begin();this.addEventListener('loadend',end,{once:true});try{return send.apply(this,args);}catch(e){end();throw e;}};
+ const fetch0=window.fetch;
+ if(typeof fetch0==='function')window.fetch=function(...args){const end=begin();try{return Promise.resolve(fetch0.apply(window,args)).finally(end);}catch(e){end();throw e;}};
+ if(document.documentElement)mark();else document.addEventListener('readystatechange',mark,{once:true});
+})();
 (() => {
  const P=globalThis.PromotionHub,I=globalThis.PromotionHubIndex,N=globalThis.PromotionHubCourseNetwork;
  if(!P||!I||!N||location.origin!==P.HUB)return;

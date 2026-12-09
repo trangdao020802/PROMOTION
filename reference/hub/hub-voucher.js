@@ -9,7 +9,7 @@
   // Hub pages that do not match the expected structure, or a finished search
   // without a Voucher, stop early instead of waiting for the full deadline.
   const started=Date.now(),deadline=started+45_000,code=job.voucher.code;
-  let lastChange=started,lastMutation=started,busySince=0,sawBusy=false,searchedAt=0,searchBefore=null,searchTries=0,formTried=false,filteredAt=0;
+  let lastChange=started,lastMutation=started,busySince=0,sawBusy=false,searchedAt=0,searchFrom=0,searchBefore=null,searchTries=0,formTried=false,filteredAt=0,confirming=false;
   const visible=e=>!e.hidden&&e.getAttribute('aria-hidden')!=='true'&&(!e.getClientRects||e.getClientRects().length>0);
   const text=e=>String(e?.textContent??'').trim().replace(/\s+/g,' ');
   const send=message=>bridge({id:job.id,...message});
@@ -17,7 +17,15 @@
   const setInput=(input,value)=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')?.set;if(!setter)throw Error('input');setter.call(input,value);for(const type of ['input','change','keyup'])input.dispatchEvent(new Event(type,{bubbles:true}));};
   // Loading indicators of Hub/AngularJS pages. A spinner left visible for more
   // than 10 seconds no longer blocks reading.
+  // Hub's own XHR/fetch, counted by the page-world tracker of this hidden
+  // frame. A request open for more than 20 seconds (long polling) is ignored.
+  const net=()=>{
+   const root=document.documentElement,get=k=>typeof root?.getAttribute==='function'?root.getAttribute(k):null,list=get('data-promotion-hub-net');
+   if(list===null||list===undefined)return null;const now=Date.now();
+   return {pending:String(list).split(',').map(Number).filter(t=>t>0&&now-t<20_000).length,start:Number(get('data-promotion-hub-net-start'))||0,end:Number(get('data-promotion-hub-net-end'))||0};
+  };
   const busy=()=>{
+   const n=net();if(n?.pending){if(searchedAt&&n.start>=searchFrom)sawBusy=true;return true;}
    const on=[...document.querySelectorAll('[aria-busy="true"],.dataTables_processing,#nprogress,#loading-bar,#loading-bar-spinner,.blockOverlay')].some(visible);
    if(!on){busySince=0;return false;}
    if(searchedAt)sawBusy=true;busySince||=Date.now();return Date.now()-busySince<10_000;
@@ -33,6 +41,11 @@
   };
   const listTables=()=>[...document.querySelectorAll('table')].filter(t=>headers(t).some(h=>/^voucher name$/i.test(h)));
   const listState=()=>{const tables=listTables(),rows=tables.flatMap(t=>[...t.querySelectorAll('tbody tr')]);return {tables:tables.length,raw:rows.filter(r=>r.querySelectorAll('td').length>1).length,empty:rows.some(r=>r.querySelectorAll('td').length<=1&&/no (?:data|matching|records?|results?|entries)|không (?:có|tìm thấy)/i.test(text(r))),signature:tables.length+':'+rows.length+':'+rows.map(text).join('\n')};};
+  // What the listing showed, for the failure message: headers and counts only.
+  const diagnose=(state,n)=>{
+   const head=[...new Set([...document.querySelectorAll('table')].flatMap(headers))].filter(h=>h&&h.length<=40).slice(0,8);
+   return ['bảng: '+(head.join(', ')||'không có'),state.raw+' dòng',state.empty?'Hub báo không có dữ liệu':'',n?(n.start>=searchFrom?'Hub đã trả kết quả tìm':'không thấy Hub gửi yêu cầu tìm'):'',searchTries>1?'đã tìm '+searchTries+' lần':''].filter(Boolean).join('; ').slice(0,300);
+  };
   const safeForm=form=>{try{const action=new URL(form.getAttribute('action')||location.href,location.href);return (form.getAttribute('method')||'get').toLowerCase()==='get'&&action.origin===P.HUB&&action.pathname.toLowerCase()==='/giftcode/manage'&&!action.username&&!action.password;}catch{return false;}};
   // A labelled Search button, else an icon-only search button attached to the
   // keyword field. Create/Update and links to other pages are never chosen.
@@ -49,7 +62,7 @@
   // on Enter. Previously the reader waited for a Search button until timeout.
   const trigger=async input=>{
    if(!searchTries){const fields=V.observedVoucherSearch(input,location.href);const result=await send({type:'voucher-search-applied',code,...(fields?{fields}:{})});if(!result?.apply||done)return;}
-   searched=true;searchTries++;searchBefore=listState().signature;sawBusy=false;
+   searched=true;searchTries++;searchFrom=Date.now();if(!confirming)searchBefore=listState().signature;sawBusy=false;
    setInput(input,code);
    // Apply-date filters are observed on this listing. Widen only those
    // recognized search controls; never inspect or submit record edit forms.
@@ -124,22 +137,29 @@
      }
      if(V.giftcodeKey(input.value)!==code&&!viaURL){
       // Hub can reset the field while binding it; type the code again.
-      if(searched&&searchTries<3&&now-searchedAt>=1500&&!busy()){await trigger(input);return;}
-      if(now>deadline||searchTries>=3&&now-searchedAt>=3000)await finish({type:'voucher-failure',reason:'filters'});return;
+      if(searched&&searchTries<4&&now-searchedAt>=1500&&!busy()){await trigger(input);return;}
+      if(now>deadline||searchTries>=4&&now-searchedAt>=3000)await finish({type:'voucher-failure',reason:'filters'});return;
      }
      if(busy()||now-lastChange<350){if(now>deadline)await finish({type:'voucher-failure',reason:'timeout'});return;}
      const state=listState(),since=now-(searchedAt||started),changed=!searchedAt||sawBusy||state.signature!==searchBefore;
      // Enter had no visible effect: submit the listing's own GET search form.
      if(searchedAt&&!changed&&!formTried&&since>=1500){const form=input.form||input.closest?.('form');formTried=true;if(form&&safeForm(form)&&typeof form.requestSubmit==='function'){form.requestSubmit();lastChange=Date.now();return;}}
-     const rows=listRows(),choice=V.voucherListChoice(rows),quiet=now-lastChange;
+     const rows=listRows(),choice=V.voucherListChoice(rows),n=net(),quiet=now-Math.max(lastChange,n?.end??0);
+     // A search request seen by the page-world tracker that has finished.
+     const answered=!!n&&n.start>=searchFrom&&!n.pending&&now-n.end>=1000;
      if(choice&&(changed||since>=4000)){await finish({type:'voucher-detail',row:choice.record});return;}
-     if(rows.length>1&&quiet>=1500&&since>=(changed?2500:8000)){await finish({type:'voucher-failure',reason:'ambiguous'});return;}
+     if(rows.length>1&&quiet>=1500&&since>=(changed?2500:8000)){await finish({type:'voucher-failure',reason:'ambiguous',detail:diagnose(state,n)});return;}
      // Rows without a recognized detail link, an explicit empty result, or a
      // listing that stays empty end the lookup instead of waiting 45 seconds.
      if(!rows.length){
-      if(state.raw&&quiet>=2500&&since>=4000){await finish({type:'voucher-failure',reason:'unsupported'});return;}
-      if(state.tables&&!state.raw&&(changed&&state.empty&&quiet>=2000&&since>=4000||quiet>=4000&&since>=10_000)){await finish({type:'voucher-failure',reason:'not_found'});return;}
-      if(!state.tables&&quiet>=2500&&since>=12_000){await finish({type:'voucher-failure',reason:'unsupported'});return;}
+      if(state.raw&&quiet>=2500&&since>=4000){await finish({type:'voucher-failure',reason:'unsupported',detail:diagnose(state,n)});return;}
+      // An empty list is a result only after Hub answered the search request
+      // (or, without the tracker, after a longer quiet period). Search once
+      // more before saying the code does not exist.
+      const empty=state.tables&&!state.raw&&(answered&&quiet>=1000&&since>=1500||!answered&&(changed&&state.empty&&quiet>=2500&&since>=(confirming?2500:5000)||quiet>=6000&&since>=(confirming?6000:15_000)));
+      if(empty&&!confirming){confirming=true;await trigger(input);return;}
+      if(empty){await finish({type:'voucher-failure',reason:'not_found',detail:diagnose(state,n)});return;}
+      if(!state.tables&&quiet>=2500&&since>=12_000){await finish({type:'voucher-failure',reason:'unsupported',detail:diagnose(state,n)});return;}
      }
     }else if(job.stage==='voucher-detail'||job.stage==='voucher-codes'){
      const inCodes=job.stage==='voucher-codes';

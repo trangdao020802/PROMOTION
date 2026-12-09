@@ -11,7 +11,7 @@ export function voucherForStudent(vouchers,code,studentId,studentName=''){
  return {...template,id:undefined,version:0,studentId:String(studentId??''),studentName:String(studentName??''),status:'PENDING'};
 }
 export const VOUCHER_POLICIES={'case-specific':'Phê duyệt riêng của mã / chưa phân loại chính sách',ceo:'CEO / RCM cứu Net Gain', 'four-centers':'Hỗ trợ 30% · RGI / TPU / LNQ / LBB','referral-points':'Điểm giới thiệu / Apo · trừ sau cùng','local-scholarship':'Học bổng Local / đặc quyền cụm',staff:'Học bổng nhân viên'};
-export const EMPTY_VOUCHER={code:'',label:'',studentId:'',studentName:'',center:'',startDate:'',endDate:'',type:'',amount:null,rate:null,minimum:null,maximum:null,status:'PENDING',approvalNote:'',hubUrl:'',hubCheckedAt:'',hubStatus:'',policyId:'case-specific',percentBasis:'policy-default'};
+export const EMPTY_VOUCHER={code:'',label:'',studentId:'',studentName:'',center:'',startDate:'',endDate:'',type:'',amount:null,rate:null,minimum:null,maximum:null,status:'PENDING',approvalNote:'',hubUrl:'',hubCheckedAt:'',hubStatus:'',policyId:'case-specific',percentBasis:'policy-default',inferredFrom:''};
 const fields=new Set(Object.keys(EMPTY_VOUCHER));
 export function validateVoucher(v){
  if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).some(k=>!fields.has(k)))return 'Thông tin voucher không hợp lệ.';
@@ -21,6 +21,7 @@ export function validateVoucher(v){
  for(const k of ['startDate','endDate'])if(v[k]!==''&&dateSerial(v[k])===null)return 'Ngày hiệu lực voucher không hợp lệ.';
  if(v.startDate&&v.endDate&&v.startDate>v.endDate)return 'Ngày bắt đầu phải trước hoặc bằng ngày kết thúc voucher.';
  if(!['','amount','percent'].includes(v.type)||!['PENDING','APPROVED','REJECTED','CLOSED','INACTIVE'].includes(v.status))return 'Loại giảm/trạng thái voucher không hợp lệ.';
+ if(v.inferredFrom!==undefined&&!['','code'].includes(v.inferredFrom))return 'Nguồn suy luận voucher không hợp lệ.';
  if(v.policyId!==undefined&&!Object.hasOwn(VOUCHER_POLICIES,v.policyId)||v.percentBasis!==undefined&&!['policy-default','gross','after-discount'].includes(v.percentBasis))return 'Chính sách hoặc cơ sở % voucher không hợp lệ.';
  for(const k of ['amount','rate','minimum','maximum'])if(v[k]!==null&&(typeof v[k]!=='number'||!Number.isFinite(v[k])||v[k]<0||v[k]>(k==='rate'?1:1e13)))return 'Số tiền không âm; tỷ lệ từ 0 đến 100%.';
  if(v.maximum>0&&v.minimum>v.maximum)return 'Mức sàn không được vượt mức trần voucher.';
