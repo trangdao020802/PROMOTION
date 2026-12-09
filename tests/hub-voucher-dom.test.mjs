@@ -8,21 +8,21 @@ function table(head,data){
  const rows=data.map(cells=>({querySelectorAll:()=>cells.map(c=>typeof c==='string'?node(c):c)}));
  return {querySelectorAll:selector=>selector==='thead th'?head.map(s=>node(s)):selector==='tbody tr'?rows:[],closest:()=>null};
 }
-function runtime(document,job,{send,location=url}={}){
+function runtime(document,job,{send,location=url,globals={}}={}){
  const messages=[],ticks=[];let clock=0;
  class Clock extends Date{static now(){return clock;}}
- const context=vm.createContext({URL,Date:Clock,console,Promise,Event:class{constructor(type){this.type=type;}},HTMLInputElement:Input,document,location:{origin:'https://hub24.apollo.vn:7777',pathname:new URL(location).pathname,href:location},setInterval:f=>(ticks.push(f),ticks.length),clearInterval:()=>{},MutationObserver:class{observe(){}disconnect(){}}});
+ const context=vm.createContext({URL,Date:Clock,console,Promise,Event:class{constructor(type){this.type=type;}},HTMLInputElement:Input,document,location:{origin:'https://hub24.apollo.vn:7777',pathname:new URL(location).pathname,href:location},setInterval:f=>(ticks.push(f),ticks.length),clearInterval:()=>{},MutationObserver:class{observe(){}disconnect(){}},...globals});
  context.window={};context.window.top=context.window;
  context.chrome={runtime:{sendMessage:async m=>{messages.push(m);if(m.type==='context')return job;return send?.(m)??{};}}};
  vm.runInContext(fs.readFileSync(new URL('../reference/hub/core.js',import.meta.url),'utf8'),context);
  vm.runInContext(fs.readFileSync(new URL('../reference/hub/voucher-core.js',import.meta.url),'utf8'),context);
  vm.runInContext(fs.readFileSync(new URL('../reference/hub/hub-voucher.js',import.meta.url),'utf8'),context);
- return {messages,advance:async ms=>{clock+=ms;for(const f of ticks)await f();},settle:async()=>{for(let i=0;i<12;i++)await Promise.resolve();}};
+ return {messages,now:()=>clock,advance:async ms=>{clock+=ms;for(const f of ticks)await f();},settle:async()=>{for(let i=0;i<12;i++)await Promise.resolve();}};
 }
 class Input{
  constructor(name,value,extra={}){this.name=name;this._value=value;this.id='';this.placeholder='';this.type='text';this.tagName='INPUT';Object.assign(this,extra);}
  get value(){return this._value;}set value(value){this._value=value;}
- dispatchEvent(){}getAttribute(){return null;}getClientRects(){return this.hidden?[]:[{}];}closest(){return null;}
+ dispatchEvent(event){(this.events??=[]).push(event);}getAttribute(){return null;}getClientRects(){return this.hidden?[]:[{}];}closest(){return null;}
 }
 test('the Hub reader fills the listing search and observed date range, then follows only the result link',async()=>{
  const keyword=new Input('s',''),dates=new Input('applyDate','01-10-2026 to 31-10-2026'),secret=new Input('password','',{type:'password',hidden:true});
@@ -32,7 +32,7 @@ test('the Hub reader fills the listing search and observed date range, then foll
  const results=table(['Voucher name','Conditions','Center','Start date','End date','Status','Created by'],[[node('QA Voucher',{querySelectorAll:()=>[node('QA Voucher',{href:url})]}),'Minimum: 0 đ Discount amount: 15% Maximum: 0 đ','North, South','2026-09-05 00:00','2026-12-31 23:59','Being applied','QA APPROVER']]);
  const document={documentElement:{},querySelectorAll:selector=>selector==='input'?[keyword,dates,secret]:selector==='input[type="password"]'?[secret]:selector.startsWith('button,')?[search,never]:selector==='table'&&clicked?[results]:[]};
  const r=runtime(document,{id:'job',kind:'voucher',voucher:{code},stage:'voucher-search'},{location:'https://hub24.apollo.vn:7777/giftcode/manage',send:m=>m.type==='voucher-search-applied'?{apply:true}:{}});
- await r.settle();assert.equal(keyword.value,code);assert.equal(dates.value,'01-01-2000 to 31-12-2099');assert.equal(clicked,1);
+ await r.settle();assert.equal(clicked,0);await r.advance(1500);await r.settle();assert.equal(keyword.value,code);assert.equal(dates.value,'01-01-2000 to 31-12-2099');assert.equal(clicked,1);
  await r.advance(1000);await r.settle();assert.equal(r.messages.at(-1).type,'voucher-detail');assert.equal(r.messages.at(-1).row.url,url);
 });
 test('the Hub reader extracts detail controls and the exact code row without clicking Update',async()=>{
@@ -93,4 +93,52 @@ test('Center code scope includes all observed pages and survives the separate Li
  const codes=table(['Giftcode No.','Center code','Status'],[['OTHER-CODE','HN99.OTHER','Used'],[code,'HN15.VP','Used']]);
  const codeDocument={documentElement:{},querySelectorAll:selector=>selector==='table'?[codes]:[]};
  const read=runtime(codeDocument,{id:'codes-center',kind:'voucher',voucher:{code},stage:'voucher-codes',url,codesUrl:separate,detailPairs:[{label:'Discount amount',value:'2.000.000',unit:'đ'},{label:'Center code',value:'HN15.VP, HN22.NVO'}],list:{center:'North, South'}},{location:separate});await read.settle();await read.advance(1000);await read.settle();assert.equal(read.messages.find(m=>m.type==='voucher-complete')?.payload.center,'HN15.VP');
+});
+// The live Giftcode listing (/giftcode/manage) has one "Voucher name" box and a
+// Create button, no Search button. The search runs on Enter.
+const manage='https://hub24.apollo.vn:7777/giftcode/manage',KeyboardEvent=class{constructor(type,init={}){this.type=type;Object.assign(this,init);}};
+const voucherRow=(name,href)=>[node(name,{querySelectorAll:()=>href?[node(name,{href})]:[]}),'Discount amount: 15%','North','2026-09-05','2026-12-31','Being applied','QA APPROVER'];
+const listHead=['Voucher name','Voucher type','Center','Start date','End date','Status','Created by'];
+function manageDocument(results,{create=()=>{throw Error('Create is forbidden');},buttons=[]}={}){
+ const keyword=new Input('','',{placeholder:'Voucher name'});
+ const document={documentElement:{},querySelectorAll:selector=>selector==='input'?[keyword]:selector.startsWith('button,')?[node('Create',{click:create}),...buttons]:selector==='table'?[results(keyword)]:[]};
+ return {keyword,document};
+}
+const searchJob={id:'enter',kind:'voucher',voucher:{code},stage:'voucher-search'},applied=m=>m.type==='voucher-search-applied'?{apply:true}:{};
+const pressed=keyword=>(keyword.events??[]).some(e=>e.type==='keydown'&&e.key==='Enter'&&e.keyCode===13);
+test('the Voucher name box without a Search button is searched with Enter and opens the single result quickly',async()=>{
+ const unfiltered=table(listHead,[voucherRow('Other A','https://hub24.apollo.vn:7777/giftcode/detail/1'),voucherRow('Other B','https://hub24.apollo.vn:7777/giftcode/detail/2'),voucherRow('Other C','https://hub24.apollo.vn:7777/giftcode/detail/3')]);
+ const filtered=table(listHead,[voucherRow('QA Voucher',url)]);
+ const {keyword,document}=manageDocument(k=>pressed(k)?filtered:unfiltered);
+ const r=runtime(document,searchJob,{location:manage,send:applied,globals:{KeyboardEvent}});
+ await r.settle();await r.advance(500);await r.settle();
+ assert.equal(keyword.value,code);assert.ok(pressed(keyword),'Enter was not sent to the Voucher name box');
+ await r.advance(500);await r.settle();
+ const detail=r.messages.find(m=>m.type==='voucher-detail');assert.ok(detail,JSON.stringify(r.messages));assert.equal(detail.row.url,url);assert.ok(r.now()<=1000);
+});
+test('an icon-only search button attached to the box is clicked instead of Create',async()=>{
+ let clicked=0;const icon=node('',{tagName:'BUTTON',click:()=>{clicked++;},querySelector:s=>/search/.test(s)?node(''):null});
+ const filtered=table(listHead,[voucherRow('QA Voucher',url)]),empty=table(listHead,[]);
+ const {keyword,document}=manageDocument(()=>clicked?filtered:empty,{buttons:[icon]});keyword.parentElement={contains:e=>e===icon,parentElement:null};
+ const r=runtime(document,searchJob,{location:manage,send:applied,globals:{KeyboardEvent}});
+ await r.settle();await r.advance(1500);await r.settle();assert.equal(clicked,1);assert.equal(pressed(keyword),false);
+ await r.advance(500);await r.settle();assert.equal(r.messages.find(m=>m.type==='voucher-detail')?.row.url,url);
+});
+test('a slow search keeps the stale unfiltered list without reporting ambiguous Vouchers',async()=>{
+ let at=null,r;
+ const unfiltered=table(listHead,[voucherRow('Other A','https://hub24.apollo.vn:7777/giftcode/detail/1'),voucherRow('Other B','https://hub24.apollo.vn:7777/giftcode/detail/2')]),filtered=table(listHead,[voucherRow('QA Voucher',url)]);
+ const {document}=manageDocument(k=>{if(pressed(k))at??=r.now();return at!==null&&r.now()-at>=3000?filtered:unfiltered;});
+ r=runtime(document,searchJob,{location:manage,send:applied,globals:{KeyboardEvent}});
+ await r.settle();for(let i=0;i<6;i++){await r.advance(500);await r.settle();}
+ assert.equal(r.messages.some(m=>m.type==='voucher-failure'),false,JSON.stringify(r.messages));
+ for(let i=0;i<4;i++){await r.advance(500);await r.settle();}
+ assert.equal(r.messages.find(m=>m.type==='voucher-detail')?.row.url,url);
+});
+test('a finished search without a Voucher reports not found within seconds instead of waiting for the deadline',async()=>{
+ const noData=table(listHead,[]),listed=table(listHead,[voucherRow('Other A','https://hub24.apollo.vn:7777/giftcode/detail/1'),voucherRow('Other B','https://hub24.apollo.vn:7777/giftcode/detail/2')]);
+ const head=noData.querySelectorAll;noData.querySelectorAll=selector=>selector==='tbody tr'?[{textContent:'No data available in table',querySelectorAll:()=>[node('No data available in table')]}]:head(selector);
+ const {document}=manageDocument(k=>pressed(k)?noData:listed);
+ const r=runtime(document,searchJob,{location:manage,send:applied,globals:{KeyboardEvent}});
+ await r.settle();for(let i=0;i<14&&!r.messages.some(m=>m.type==='voucher-failure');i++){await r.advance(500);await r.settle();}
+ const failure=r.messages.find(m=>m.type==='voucher-failure');assert.equal(failure?.reason,'not_found');assert.ok(r.now()<=7000,'not found took '+r.now()+' ms');
 });

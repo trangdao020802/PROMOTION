@@ -1,3 +1,7 @@
+## Tra Giftcode nhanh · cầu nối 1.6.27
+
+Trang `/giftcode/manage` của Hub chỉ có ô **Voucher name** và nút Create, không có nút Search. Bản cũ chờ nút Search tới hết 90 giây nên tự điền Voucher rất lâu rồi báo lỗi. Cầu nối 1.6.27 nhập mã Giftcode No đầy đủ vào ô tìm và gửi Enter (bấm Search hoặc nút kính lúp nếu có), chờ danh sách đầu tiên hiển thị xong và không nhầm danh sách cũ chưa lọc là kết quả. Mã không có trên Hub báo *Không tìm thấy* sau vài giây; cấu trúc trang lạ hoặc List gift code thiếu mã dừng sớm thay vì chờ hết thời gian. Cập nhật cầu nối 1.6.27, tải lại Promotion và tab Hub. [Chi tiết](docs/hub-voucher-import.md).
+
 ## Truy nguồn DEP qua CT Upgrade · v41 / cầu nối 1.6.23
 
 Upgrade được xem là chặng chuyển đã xác nhận, không đòi thêm Moving-in/out. Nếu thiếu ngày nhưng CT nhận thuộc bộ nguồn của kỳ và có hóa đơn Paid gốc, bộ tính phân bổ số dư tại kỳ đối chiếu. Ngày nâng cấp vẫn để chưa biết; không dùng ngày chốt kỳ làm ngày full hoặc duyệt điều kiện khuyến mãi. Chứng từ đã lưu đủ để tính lại, không bắt kết nối Hub chỉ để đọc lại Moving-out.

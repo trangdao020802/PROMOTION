@@ -5,18 +5,57 @@
  const bridge=m=>chrome.runtime.sendMessage({...m,...(binding?{frameJob:binding[1],frameKey:binding[2]}:{})});
  void bridge({type:'context'}).then(job=>{
   if(job?.kind!=='voucher'||!V.voucherRequest(job.voucher))return;
-  let done=false,inspecting=false,searched=false,filtering=false,lastChange=Date.now(),login=false;
-  const deadline=Date.now()+90_000,code=job.voucher.code;
+  let done=false,inspecting=false,searched=false,filtering=false,login=false;
+  // Hub pages that do not match the expected structure, or a finished search
+  // without a Voucher, stop early instead of waiting for the full deadline.
+  const started=Date.now(),deadline=started+45_000,code=job.voucher.code;
+  let lastChange=started,lastMutation=started,busySince=0,sawBusy=false,searchedAt=0,searchBefore=null,searchTries=0,formTried=false,filteredAt=0;
   const visible=e=>!e.hidden&&e.getAttribute('aria-hidden')!=='true'&&(!e.getClientRects||e.getClientRects().length>0);
   const text=e=>String(e?.textContent??'').trim().replace(/\s+/g,' ');
   const send=message=>bridge({id:job.id,...message});
   const finish=async message=>{if(done)return;done=true;clearInterval(timer);observer.disconnect();const result=await send(message);if(result?.error)await send({type:'voucher-failure',reason:'unsupported'});};
   const setInput=(input,value)=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value')?.set;if(!setter)throw Error('input');setter.call(input,value);for(const type of ['input','change','keyup'])input.dispatchEvent(new Event(type,{bubbles:true}));};
-  const busy=()=>[...document.querySelectorAll('[aria-busy="true"],.dataTables_processing,#nprogress')].some(visible);
+  // Loading indicators of Hub/AngularJS pages. A spinner left visible for more
+  // than 10 seconds no longer blocks reading.
+  const busy=()=>{
+   const on=[...document.querySelectorAll('[aria-busy="true"],.dataTables_processing,#nprogress,#loading-bar,#loading-bar-spinner,.blockOverlay')].some(visible);
+   if(!on){busySince=0;return false;}
+   if(searchedAt)sawBusy=true;busySince||=Date.now();return Date.now()-busySince<10_000;
+  };
   const keyword=()=>{
-   const all=[...document.querySelectorAll('input')].filter(e=>visible(e)&&['text','search'].includes(e.type)&&!e.closest('.dataTables_filter')&&!/token|session|pass|auth|secret|credential/i.test(e.name));
-   const named=all.filter(e=>[e.name,e.id,e.placeholder].some(value=>/^s$|search|keyword|giftcode|voucher/i.test(value||'')));
-   return named.length===1?named[0]:all.length===1?all[0]:null;
+   const all=[...document.querySelectorAll('input')].filter(e=>visible(e)&&['text','search'].includes(e.type)&&!e.closest('.dataTables_filter')&&!/token|session|pass|auth|secret|credential/i.test(e.name)&&!/^\s*\d{2}[-\/]\d{2}[-\/]\d{4}/.test(e.value||''));
+   // The Giftcode listing labels its single search box "Voucher name".
+   for(const pattern of [/gift\s*code|voucher\s*(?:name|code|no)|keyword|search|^s$|^q$/i,/voucher/i]){
+    const named=all.filter(e=>[e.name,e.id,e.placeholder].some(value=>pattern.test(value||'')));
+    if(named.length)return named.length===1?named[0]:null;
+   }
+   return all.length===1?all[0]:null;
+  };
+  const listTables=()=>[...document.querySelectorAll('table')].filter(t=>headers(t).some(h=>/^voucher name$/i.test(h)));
+  const listState=()=>{const tables=listTables(),rows=tables.flatMap(t=>[...t.querySelectorAll('tbody tr')]);return {tables:tables.length,raw:rows.filter(r=>r.querySelectorAll('td').length>1).length,empty:rows.some(r=>r.querySelectorAll('td').length<=1&&/no (?:data|matching|records?|results?|entries)|không (?:có|tìm thấy)/i.test(text(r))),signature:tables.length+':'+rows.length+':'+rows.map(text).join('\n')};};
+  const safeForm=form=>{try{const action=new URL(form.getAttribute('action')||location.href,location.href);return (form.getAttribute('method')||'get').toLowerCase()==='get'&&action.origin===P.HUB&&action.pathname.toLowerCase()==='/giftcode/manage'&&!action.username&&!action.password;}catch{return false;}};
+  // A labelled Search button, else an icon-only search button attached to the
+  // keyword field. Create/Update and links to other pages are never chosen.
+  const searchButton=input=>{
+   const controls=[...document.querySelectorAll('button,input[type="submit"],input[type="button"],a')].filter(visible);
+   const labelled=controls.filter(e=>/^(?:search|tìm kiếm|tìm)$/i.test(text(e)||e.value||''));
+   if(labelled.length)return labelled.length===1?labelled[0]:null;
+   const icon=e=>!text(e)&&!String(e.value??'').trim()&&(e.tagName!=='A'||/^(?:#.*|javascript:.*)?$/i.test(e.getAttribute('href')||''))&&(/search|magnif|tìm/i.test((e.getAttribute('title')||'')+' '+(e.getAttribute('aria-label')||''))||!!e.querySelector?.('[class*="search"],[class*="magnif"]'));
+   for(let node=input.parentElement,depth=0;node&&depth<3;node=node.parentElement,depth++){const found=controls.filter(e=>node.contains?.(e)&&icon(e));if(found.length)return found.length===1?found[0]:null;}
+   return null;
+  };
+  const press=input=>{if(typeof KeyboardEvent!=='function')return;for(const type of ['keydown','keypress','keyup'])input.dispatchEvent(new KeyboardEvent(type,{key:'Enter',code:'Enter',keyCode:13,which:13,charCode:type==='keypress'?13:0,bubbles:true,cancelable:true}));};
+  // The Hub listing has only the "Voucher name" box and Create: the search runs
+  // on Enter. Previously the reader waited for a Search button until timeout.
+  const trigger=async input=>{
+   if(!searchTries){const fields=V.observedVoucherSearch(input,location.href);const result=await send({type:'voucher-search-applied',code,...(fields?{fields}:{})});if(!result?.apply||done)return;}
+   searched=true;searchTries++;searchBefore=listState().signature;sawBusy=false;
+   setInput(input,code);
+   // Apply-date filters are observed on this listing. Widen only those
+   // recognized search controls; never inspect or submit record edit forms.
+   if(searchTries===1)for(const e of document.querySelectorAll('input')){if(e===input||!visible(e)||!['text','date'].includes(e.type))continue;const m=e.value.match(/^\d{2}([-\/])\d{2}\1\d{4}( to | - )\d{2}\1\d{2}\1\d{4}$/);if(m)setInput(e,'01'+m[1]+'01'+m[1]+'2000'+m[2]+'31'+m[1]+'12'+m[1]+'2099');}
+   const button=searchButton(input);if(button)button.click();else press(input);
+   searchedAt=lastChange=Date.now();
   };
   const headers=table=>[...table.querySelectorAll('thead th')].map(text);
   const cellText=(cells,head,pattern)=>text(cells[head.findIndex(h=>pattern.test(h))]);
@@ -73,21 +112,35 @@
     if(/^\/(?:home|dashboard)?(?:\/index)?\/?$/i.test(path)){await finish({type:'resume'});return;}
     if(job.stage==='voucher-search'){
      if(path!=='/giftcode/manage'){await finish({type:'voucher-failure',reason:'unsupported'});return;}
-     const input=keyword();
-     if(!input){if(Date.now()>deadline)await finish({type:'voucher-failure',reason:'unsupported'});return;}
-     if(!searched&&(!job.searchApplied||V.giftcodeKey(input.value)!==code)){
-      const root=document,buttons=[...root.querySelectorAll('button,input[type="submit"],input[type="button"],a')].filter(e=>visible(e)&&/^(?:search|tìm kiếm)$/i.test(text(e)||e.value||''));
-      if(buttons.length!==1){if(Date.now()>deadline)await finish({type:'voucher-failure',reason:'unsupported'});return;}
-      const fields=V.observedVoucherSearch(input,location.href);
-      const result=await send({type:'voucher-search-applied',code,...(fields?{fields}:{})});if(!result?.apply)return;
-      searched=true;setInput(input,code);
-      // Apply-date filters are observed on this listing. Widen only those
-      // recognized search controls; never inspect or submit record edit forms.
-      for(const e of root.querySelectorAll('input')){if(e===input||!visible(e)||!['text','date'].includes(e.type))continue;const m=e.value.match(/^\d{2}([-\/])\d{2}\1\d{4}( to | - )\d{2}\1\d{2}\1\d{4}$/);if(m)setInput(e,'01'+m[1]+'01'+m[1]+'2000'+m[2]+'31'+m[1]+'12'+m[1]+'2099');}
-      buttons[0].click();lastChange=Date.now();return;
+     const input=keyword(),now=Date.now();
+     if(!input){if(now>deadline||now-started>=20_000)await finish({type:'voucher-failure',reason:'unsupported'});return;}
+     // A submitted GET search reloads this page with the code in its URL.
+     const viaURL=[...new URL(location.href).searchParams.values()].some(v=>V.giftcodeKey(v)===code);
+     if(!searched&&!viaURL&&(!job.searchApplied||V.giftcodeKey(input.value)!==code)){
+      // Let Hub bind and render the initial list first, so a late unfiltered
+      // list is not mistaken for the search result.
+      if(busy()||now-lastChange<300||!listTables().length&&now-started<1500){if(now>deadline)await finish({type:'voucher-failure',reason:'unsupported'});return;}
+      await trigger(input);return;
      }
-     if(V.giftcodeKey(input.value)!==code){if(Date.now()>deadline)await finish({type:'voucher-failure',reason:'filters'});return;}
-     if(!busy()&&Date.now()-lastChange>250){const rows=listRows(),choice=V.voucherListChoice(rows);if(choice){await finish({type:'voucher-detail',row:choice.record});return;}if(rows.length>1){await finish({type:'voucher-failure',reason:'ambiguous'});return;}}
+     if(V.giftcodeKey(input.value)!==code&&!viaURL){
+      // Hub can reset the field while binding it; type the code again.
+      if(searched&&searchTries<3&&now-searchedAt>=1500&&!busy()){await trigger(input);return;}
+      if(now>deadline||searchTries>=3&&now-searchedAt>=3000)await finish({type:'voucher-failure',reason:'filters'});return;
+     }
+     if(busy()||now-lastChange<350){if(now>deadline)await finish({type:'voucher-failure',reason:'timeout'});return;}
+     const state=listState(),since=now-(searchedAt||started),changed=!searchedAt||sawBusy||state.signature!==searchBefore;
+     // Enter had no visible effect: submit the listing's own GET search form.
+     if(searchedAt&&!changed&&!formTried&&since>=1500){const form=input.form||input.closest?.('form');formTried=true;if(form&&safeForm(form)&&typeof form.requestSubmit==='function'){form.requestSubmit();lastChange=Date.now();return;}}
+     const rows=listRows(),choice=V.voucherListChoice(rows),quiet=now-lastChange;
+     if(choice&&(changed||since>=4000)){await finish({type:'voucher-detail',row:choice.record});return;}
+     if(rows.length>1&&quiet>=1500&&since>=(changed?2500:8000)){await finish({type:'voucher-failure',reason:'ambiguous'});return;}
+     // Rows without a recognized detail link, an explicit empty result, or a
+     // listing that stays empty end the lookup instead of waiting 45 seconds.
+     if(!rows.length){
+      if(state.raw&&quiet>=2500&&since>=4000){await finish({type:'voucher-failure',reason:'unsupported'});return;}
+      if(state.tables&&!state.raw&&(changed&&state.empty&&quiet>=2000&&since>=4000||quiet>=4000&&since>=10_000)){await finish({type:'voucher-failure',reason:'not_found'});return;}
+      if(!state.tables&&quiet>=2500&&since>=12_000){await finish({type:'voucher-failure',reason:'unsupported'});return;}
+     }
     }else if(job.stage==='voucher-detail'||job.stage==='voucher-codes'){
      const inCodes=job.stage==='voucher-codes';
      if(inCodes?V.voucherCodesURL(location.href,job.url)!==job.codesUrl:V.voucherDetailURL(location.href)!==job.url){await finish({type:'voucher-failure',reason:'unsupported'});return;}
@@ -96,18 +149,21 @@
      const page={url:job.url,pairs:[...(inCodes?job.detailPairs:pairs()),...centers.pairs],giftcodes:giftcodeRows(),list:job.list},result=V.parseVoucherDetail(page,job.voucher);
      if(result.payload&&!busy()){await finish({type:'voucher-complete',payload:result.payload});return;}
      if(['conflict','amount','unit'].includes(result.error)){await finish({type:'voucher-failure',reason:result.error==='unit'?'unit':'conflict'});return;}
+     const now=Date.now(),quiet=now-lastMutation;
      if(!filtering&&result.error==='code_unconfirmed'){
       if(!inCodes){const links=[...document.querySelectorAll('a[href]')].filter(a=>visible(a)&&/^list gift\s*code$/i.test(text(a))&&V.voucherCodesURL(a.href,job.url));if(links.length===1){await finish({type:'voucher-codes',url:links[0].href,pairs:page.pairs});return;}}
       const toggles=[...document.querySelectorAll('a,button')].filter(e=>visible(e)&&/^list gift\s*code$/i.test(text(e))&&(/^#/.test(e.getAttribute('href')||'')||e.hasAttribute('data-toggle')||e.hasAttribute('aria-expanded')));
-      for(const toggle of toggles)if(toggle.getAttribute('aria-expanded')==='false'||toggle.classList.contains('collapsed'))toggle.click();
+      for(const toggle of toggles)if(toggle.getAttribute('aria-expanded')==='false'||toggle.classList.contains('collapsed')){toggle.click();lastMutation=now;}
       const filters=[...document.querySelectorAll('table')].filter(t=>headers(t).some(h=>/^(?:gift\s*code|code)(?:\s*(?:no\.?|number))?$/i.test(h))).flatMap(t=>[...(t.closest('.dataTables_wrapper')?.querySelectorAll('.dataTables_filter input')||[])]).filter(visible);
-      if(filters.length===1){filtering=true;setInput(filters[0],code);}
-     }
+      if(filters.length===1){filtering=true;filteredAt=lastMutation=now;setInput(filters[0],code);}
+      else if(now-started>=15_000&&quiet>=4000){await finish({type:'voucher-failure',reason:'code_unconfirmed'});return;}
+     }else if(filtering&&result.error==='code_unconfirmed'&&now-filteredAt>=5000&&quiet>=2500){await finish({type:'voucher-failure',reason:'code_unconfirmed'});return;}
+     if(result.error==='invalid'&&now-started>=10_000&&quiet>=4000){await finish({type:'voucher-failure',reason:'unsupported'});return;}
      if(Date.now()>deadline){await finish({type:'voucher-failure',reason:result.error==='code_unconfirmed'?'code_unconfirmed':'timeout'});return;}
     }
     if(Date.now()>deadline)await finish({type:'voucher-failure',reason:'timeout'});
    }catch{await finish({type:'voucher-failure',reason:'unsupported'});}finally{inspecting=false;}
   };
-  const timer=setInterval(inspect,250),observer=new MutationObserver(records=>{if(records.some(r=>r.target.closest?.('table')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('table')||n.querySelector?.('table')))))lastChange=Date.now();void inspect();});observer.observe(document.documentElement,{childList:true,subtree:true});void inspect();
+  const timer=setInterval(inspect,250),observer=new MutationObserver(records=>{lastMutation=Date.now();if(records.some(r=>r.target.closest?.('table')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('table')||n.querySelector?.('table')))))lastChange=Date.now();void inspect();});observer.observe(document.documentElement,{childList:true,subtree:true});void inspect();
  }).catch(()=>{});
 })();
