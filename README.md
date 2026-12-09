@@ -1,3 +1,15 @@
+## Số tiền đã đóng theo Hub · cầu nối 1.6.30
+
+Ô mới **Đã đóng theo Hub · Contract list** nằm ngay dưới *Tự lấy Input theo Contract*. Bấm **Đọc số đã đóng từ Hub** để đọc số tiền đã đóng của các hồ sơ đang lọc từ trang danh sách CT của Hub (`/contract/list`).
+
+- Cầu nối mở trang danh sách CT trong khung ẩn của tab Hub đang đăng nhập, mỗi lượt một tháng theo mã CT (`HN2610-CT-…` → tháng 10/2026), tối đa 2.000 CT mỗi lượt. Chỉ đọc, không sửa dữ liệu Hub và không mở tab mới.
+- Số tiền lấy từ dữ liệu danh sách mà trang Hub tải về. Cầu nối nhận ra cột đã đóng theo tên, ví dụ `PaidAmount`. Nếu Hub chỉ có giá trị CT và số còn lại thì lấy *giá trị − còn lại*. Nếu dữ liệu không có cột phù hợp thì đọc bảng đang hiển thị, theo tiêu đề như *Paid* hoặc *Đã đóng*. Tên cột Hub đã dùng luôn hiện kèm kết quả.
+- Không nhận ra cột đã đóng thì Promotion không đoán. Thay vào đó, web liệt kê tên các trường số và cột bảng của Hub để chỉnh đúng cột.
+- Kết quả gồm: tổng theo từng học viên, tổng *Đã đóng theo Hub*, tổng *Tổng thu / phân bổ CT* của Promotion và chênh lệch giữa hai bên. CT không thấy trên danh sách Hub được đếm riêng, không cộng vào tổng. Hồ sơ DEP không thuộc danh sách CT. **Tải CSV theo CT** xuất từng CT kèm giá trị CT, số còn lại và tên cột Hub.
+- Kết quả được lưu trên trình duyệt theo bộ dữ liệu. Bấm *Đọc lại từ Hub* để cập nhật.
+
+Cập nhật cầu nối 1.6.30, tải lại Promotion và tab Hub.
+
 ## Điền tạm Voucher theo tên Giftcode · cầu nối 1.6.29
 
 Hub đôi khi tìm thấy mã khi gõ tay vào ô Voucher name, nhưng cầu nối lại báo *Không tìm thấy*. Nguyên nhân: lệnh tìm của Hub chậm, trong lúc tải bảng hiện *No data*, và bộ đọc cũ coi đó là kết quả sau khoảng 4 giây.

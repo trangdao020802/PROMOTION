@@ -126,7 +126,23 @@
     const url=pair?I.contractPairURL(pair):match.status==='found'?match.url:null;if(url)links.push({ct,url});
    }
    if(!I.indexLinks(links,j.codes)){failure(j,'index_invalid','Dữ liệu mã / link không hợp lệ; chưa lưu.');return;}
-   if(tables.length&&!j.firstTable)j.firstTable=Date.now();
+   if(tables.length&&j.firstTable==null)j.firstTable=Date.now();
+   if(j.amounts){
+    // Paid amounts come from the list response; the rendered table is the
+    // fallback when that response has no recognisable paid field.
+    const network=j.network?.amounts??null;
+    if(C.contractAmountsReadable(network)){finish(j,{links,amounts:network});return;}
+    // Wait for the table to render the response (or, without a captured
+    // response, for a table that already lists a requested CT).
+    const now=Date.now(),settled=j.networkAt!=null?now-j.networkAt>=2000:j.firstTable!=null&&now-j.firstTable>=2500;
+    if(settled||expired){
+     const table=tables.length===1?C.filterContractAmounts(C.amountsFromTable({headers:[...tables[0].querySelectorAll('thead th')].map(e=>e.textContent.trim()),rows:[...tables[0].querySelectorAll('tbody tr')].slice(0,10000).map(tr=>[...tr.querySelectorAll('td')].map(td=>td.textContent.trim()))}),j.codes):null;
+     if(C.contractAmountsReadable(table)&&(j.network||table.rows.length||expired)){finish(j,{links,amounts:{...table,numericKeys:network?.numericKeys??[]}});return;}
+     if(j.network||expired&&table){finish(j,{links,amounts:network?{...network,headers:table?.headers??[]}:table});return;}
+     if(expired){failure(j,'hub_frame_unavailable','Chưa đọc được danh sách CT trên Hub trong nền. Kiểm tra tab Hub đang mở rồi thử lại; không tạo tab mới.');return;}
+    }
+    return;
+   }
    if(j.network||links.length===j.codes.length||j.firstTable&&Date.now()-j.firstTable>=1500){finish(j,{links});return;}
    if(expired){failure(j,'hub_frame_unavailable','Chưa đọc được danh sách Hub trong nền. Kiểm tra tab Hub đang mở rồi thử lại; không tạo tab mới.');return;}
   }
@@ -157,7 +173,8 @@
   }
   if(m.type==='index'&&child&&!j.course&&Array.isArray(m.pairs)&&m.pairs.length<=I.INDEX_LIMIT&&Array.isArray(m.conflicts)&&m.conflicts.length<=I.INDEX_LIMIT){
    const p=I.projectContractPairs(m.pairs.map(v=>({ContractNo:v.ct,ContractId:v.id})));if(!p||m.pairs.some(v=>!I.contractPairURL(v))||m.conflicts.some(v=>!P.code(v)))return;
-   j.network={pairs:p.pairs.filter(v=>j.codes.includes(v.ct)),conflicts:[...new Set([...p.conflicts,...m.conflicts])].filter(v=>j.codes.includes(v))};inspect(j);
+   const amounts=j.amounts&&m.amounts?C.filterContractAmounts(m.amounts,j.codes):null;
+   j.network={pairs:p.pairs.filter(v=>j.codes.includes(v.ct)),conflicts:[...new Set([...p.conflicts,...m.conflicts])].filter(v=>j.codes.includes(v)),...(amounts?{amounts}:{})};j.networkAt??=Date.now();inspect(j);
   }
  });
  chrome.runtime.onMessage.addListener((m,sender,respond)=>{
@@ -174,10 +191,12 @@
   if(m.type!=='hub-agent-run'||job||typeof m.id!=='string'||!/^\w[\w-]{0,79}$/.test(m.id)){respond({error:'Tab Hub đang bận hoặc yêu cầu không hợp lệ.'});return;}
   const course=m.kind==='course'&&C.courseRequest(m.course),special=['voucher','report'].includes(m.kind);let codes,targetURL;
   try{if(special){if(m.kind==='voucher'){const voucher=V.voucherRequest(m.voucher);if(!voucher)throw Error();targetURL=voucher.url||V.voucherSearchURL(voucher,m.searchFields)||V.HUB_VOUCHERS;}else {if(!Object.hasOwn(R.HUB_REPORTS,m.report)||!R.reportPeriod(m.month))throw Error();targetURL=R.reportURL(m.report,m.month,50);}}else if(!course){const groups=I.indexGroups(m.codes);if(groups.length!==1)throw Error();codes=groups[0].codes;}}catch{respond({error:'Yêu cầu đọc Hub không hợp lệ.'});return;}
-  const duration=special?Math.min(Number(m.duration)||300000,m.kind==='report'?R.reportRenderMs(m.report)+120000:300000):course?14_000:30_000;
-  job={id:m.id,kind:m.kind,special,targetURL,report:m.report,month:m.month,course:course||null,codes,duration,deadline:Date.now()+duration};const j=job;
+  const amounts=m.kind==='index'&&m.amounts===true&&codes.every(ct=>ct.includes('-CT-'));
+  const duration=special?Math.min(Number(m.duration)||300000,m.kind==='report'?R.reportRenderMs(m.report)+120000:300000):course?14_000:amounts?90_000:30_000;
+  job={id:m.id,kind:m.kind,special,targetURL,report:m.report,month:m.month,course:course||null,codes,amounts,duration,deadline:Date.now()+duration};const j=job;
   j.timer=setInterval(()=>inspect(j),1000);respond({accepted:true});
-  if(special)frame(j);else if(course){post(j,'read-course',{course});j.routeTimer=setTimeout(()=>readPage(j),150);}else readPage(j);
+  // Paid amounts need the list response of the running page, not inert HTML.
+  if(special||amounts)frame(j);else if(course){post(j,'read-course',{course});j.routeTimer=setTimeout(()=>readPage(j),150);}else readPage(j);
  });
  window.addEventListener('pagehide',()=>{if(job)stop(job);});
 })();

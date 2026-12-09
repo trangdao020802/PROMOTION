@@ -148,3 +148,6 @@
 .hub-report-choice>span{grid-column:2}
 .reuse-source-batch:disabled .reuse-sheet,.reuse-source-batch:disabled .reuse-history{cursor:default}
 @media(max-width:650px){.saved-source-picker{padding:.9rem}.reuse-source-controls>label{flex-basis:100%}.reuse-source-controls>.secondary-button{width:100%}.hub-report-mapping{grid-template-columns:1fr}}
+
+/* Paid amounts read from Hub's Contract list. */
+.hub-paid-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hub-paid-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.hub-paid-summary>div{background:#fff;border:1px solid #d6e5e0;border-radius:10px;padding:10px 12px;min-width:0}.hub-paid-summary span{display:block;font-size:11px;color:#5b6e64;margin-bottom:4px}.hub-paid-summary strong{font-size:16px;color:#22392f;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.hub-paid-warning{font-size:12px;line-height:1.6;color:#7a4b12;background:#fff7e8;border:1px solid #f0d9ad;border-radius:8px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}.hub-paid-details{margin:8px 0 12px}.hub-paid-details>summary{cursor:pointer;font-size:13px;font-weight:650;color:#2c493c;margin-bottom:8px}.hub-paid-details .payment-table td small{color:#7a4b12}.hub-paid-details tfoot td{border-top:2px solid #cdded9}

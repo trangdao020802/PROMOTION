@@ -19,7 +19,7 @@ function jobLabel(job){
  if(job.kind==='voucher')return 'Voucher '+job.voucher.code;
  if(job.kind==='course')return 'Course info '+job.course.ct;
  if(job.kind==='report')return 'báo cáo '+R.HUB_REPORTS[job.report].label+' · '+job.month;
- return 'link CT / DEP '+(job.ct||job.codes?.[0]||'');
+ return (job.amounts?'số tiền đã đóng · danh sách CT ':'link CT / DEP ')+(job.ct||job.codes?.[0]||'');
 }
 // A job is orphaned when the Promotion document no longer waits for its id
 // (closed, reloaded, cancelled without reaching us) or when the Hub tab now
@@ -36,7 +36,7 @@ async function navigate(job,url){
 async function startAgent(request,sender){
  const agent=await existingAgent(sender);
  if(!agent)return {error:'Mở hoặc tải lại tab Hub đã đăng nhập rồi bấm lấy tiếp. Cầu nối không tạo tab mới.',code:'hub_tab_missing'};
- const duration=request.kind==='report'?R.reportRenderMs(request.report)+120000:request.kind==='voucher'?300000:60000;
+ const duration=request.kind==='report'?R.reportRenderMs(request.report)+120000:request.kind==='voucher'?300000:request.amounts?120000:60000;
  const job={...request,reused:true,silent:true,sourceTab:sender.tab.id,sourceDocument:sender.documentId,hubTab:agent.tab.id,agentKey:agent.agentKey,expires:Date.now()+duration};
  await chrome.storage.session.set({job});
  try{const reply=await chrome.tabs.sendMessage(job.hubTab,{...request,type:'hub-agent-run',agentKey:job.agentKey,duration});if(!reply?.accepted)throw Error();}
@@ -71,7 +71,9 @@ async function handle(m,sender){
    request={id:m.id,kind:'voucher',voucher,stage:voucher.url?'voucher-detail':'voucher-search',...(voucher.url?{detailUrl:voucher.url}:fields?{searchFields:fields,searchApplied:true}:{})};
   }
   else if(m.type==='report-start'){if(!Object.hasOwn(R.HUB_REPORTS,m.report)||!R.reportPeriod(m.month))return {error:'Báo cáo hoặc tháng không hợp lệ.'};request={id:m.id,kind:'report',report:m.report,month:m.month,pageSize:50,stage:'report-probe'};}
-  else {let groups;try{groups=I.indexGroups(m.type==='start'?[m.ct]:m.codes);}catch{return {error:'Danh sách CT / DEP không hợp lệ.'};}if(groups.length!==1)return {error:'Mỗi lượt cần cùng loại hồ sơ và tháng.'};request={id:m.id,kind:m.type==='start'?'lookup':'index',codes:groups[0].codes,ct:m.type==='start'?P.code(m.ct):undefined};}
+  else {let groups;try{groups=I.indexGroups(m.type==='start'?[m.ct]:m.codes);}catch{return {error:'Danh sách CT / DEP không hợp lệ.'};}if(groups.length!==1)return {error:'Mỗi lượt cần cùng loại hồ sơ và tháng.'};
+   const amounts=m.type==='index-start'&&m.amounts===true;if(amounts&&groups[0].kind!=='contract')return {error:'Số tiền đã đóng chỉ đọc được từ danh sách CT (Contract list).'};
+   request={id:m.id,kind:m.type==='start'?'lookup':'index',codes:groups[0].codes,ct:m.type==='start'?P.code(m.ct):undefined,...(amounts?{amounts:true}:{})};}
   return startAgent(request,sender);
  }
  if(!hub||!job||sender.tab.id!==job.hubTab)return {};
@@ -80,7 +82,9 @@ async function handle(m,sender){
   if(m.type!=='agent-complete'||m.id!==job.id||m.agentKey!==job.agentKey)return {};
   if(m.error||m.code){await finish(job,{type:'error',code:m.code==='course_unavailable'?'course_unavailable':['hub_login','hub_frame_unavailable','hub_timeout','index_navigation','index_invalid','mismatch'].includes(m.code)?m.code:'hub_unavailable',message:typeof m.message==='string'?m.message.slice(0,600):'Hub chưa trả đủ dữ liệu.',...(m.code==='course_unavailable'?{diagnostic:C.courseFailure(m.diagnostic?.reason,Array.isArray(m.diagnostic?.fields)?m.diagnostic.fields:[]).diagnostic}:{})});return {};}
   if(job.kind==='course'){const payload=C.coursePayload(m.payload,job.course);if(!payload)return {error:'Course info sai CT / học viên.'};await finish(job,{type:'course-result',payload});}
-  else if(['index','lookup'].includes(job.kind)){const links=I.indexLinks(m.links,job.codes);if(!links)return {error:'Cặp mã / link không hợp lệ.'};const link=links.find(l=>l.ct===job.ct);await finish(job,job.kind==='index'?{type:'index-result',links}:link?{type:'result',...link}:{type:'error',code:'not_found',message:'Chưa có mã trong danh sách Hub đã đọc.'});}
+  else if(['index','lookup'].includes(job.kind)){const links=I.indexLinks(m.links,job.codes);if(!links)return {error:'Cặp mã / link không hợp lệ.'};const link=links.find(l=>l.ct===job.ct);
+   const amounts=job.amounts?C.filterContractAmounts(m.amounts,job.codes):null;if(job.amounts&&m.amounts&&!amounts)return {error:'Số tiền trong danh sách CT không hợp lệ.'};
+   await finish(job,job.kind==='index'?{type:'index-result',links,...(job.amounts?{amounts:amounts??{source:'network',fields:{paid:null,total:null,remaining:null,student:null,studentName:null},derived:false,rows:[],numericKeys:[],headers:[],count:0}}:{})}:link?{type:'result',...link}:{type:'error',code:'not_found',message:'Chưa có mã trong danh sách Hub đã đọc.'});}
   return {};
  }
  // Only the broker's named child, bound to its frame/document and exact stage URL,

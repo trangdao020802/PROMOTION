@@ -5,6 +5,8 @@ import {validateHubContract,projectHubContract,mergeDisplayedHubContract,hubDisp
 import {hubDocumentCode,hubDocumentId} from './hub-document.mjs';
 import {upgradeLinksFromDocument,validUpgradeLinks,mergeUpgradeLinks} from './hub-upgrade.mjs';
 import {skippableVoucherError} from './voucher-errors.mjs';
+// Contract list amounts travel in course-core.js, which every bridge context loads.
+export {projectContractAmounts,mergeContractAmounts,amountsFromTable,filterContractAmounts,contractAmountsReadable,hubMoney} from './hub-contract-amounts.mjs';
 const HUB='https://hub24.apollo.vn:7777';
 const text=v=>String(v??'').trim().replace(/\s+/g,' ');
 const label=v=>text(v).replace(/[\s:*]+$/,'').replace(/\s*\/\s*/g,'/').toLowerCase();

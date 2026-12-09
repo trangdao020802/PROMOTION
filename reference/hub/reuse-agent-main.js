@@ -174,7 +174,9 @@
    const projection=I.projectContractPairs(value);if(projection){
     const old=buffer?.type==='index'?buffer:{pairs:[],conflicts:[]};
     const merged=I.projectContractPairs([...old.pairs,...projection.pairs].map(p=>({ContractNo:p.ct,ContractId:p.id})));
-    if(merged){buffer={type:'index',pairs:merged.pairs,conflicts:[...new Set([...old.conflicts,...projection.conflicts,...merged.conflicts])]};if(active)publish({id:active.id,...buffer});}
+    // Money columns of the same rows (paid / total / remaining) for a paid-amount read.
+    const C=globalThis.PromotionHubCourse,amounts=C?.mergeContractAmounts?C.mergeContractAmounts(old.amounts??null,C.projectContractAmounts(value)):null;
+    if(merged){buffer={type:'index',pairs:merged.pairs,conflicts:[...new Set([...old.conflicts,...projection.conflicts,...merged.conflicts])],...(amounts?{amounts}:{})};if(active)publish({id:active.id,...buffer});}
    }
   }
  }
