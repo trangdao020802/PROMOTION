@@ -128,13 +128,14 @@ export function paymentLedger(row,data=paymentAllocations(row)){
   complete:!data.pending.length&&data.invoices.every(i=>i.amount!==null)&&!rows.some(r=>r.allocation.state==='unverified')};
 }
 
-// Rows to light up while one ledger row is hovered: a row that names a related
-// Contract/Deposit lights that contract's rows; a paid document lights the
-// rows that moved its contract onward. Display only.
+// Rows to light up while one ledger row is hovered, as on Hub: only the
+// related contract lights up. A row that names a related Contract/Deposit
+// lights that contract's rows; a paid document lights the rows that moved its
+// contract onward. The hovered row and the Contract tổng are never lit.
 export function ledgerHighlight(ledger,rowKey){
  const rows=ledger.groups.flatMap(g=>g.rows),row=rows.find(r=>r.key===rowKey),hot=new Set();
  if(!row)return hot;
- hot.add(row.key);
- for(const r of rows)if(row.related?r.contract===row.related:r.related===row.contract)hot.add(r.key);
+ const master=new Set(ledger.groups.filter(g=>g.master).flatMap(g=>g.rows.map(r=>r.key)));
+ for(const r of rows)if(r!==row&&!master.has(r.key)&&(row.related?r.contract===row.related:r.related===row.contract))hot.add(r.key);
  return hot;
 }

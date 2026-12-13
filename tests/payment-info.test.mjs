@@ -89,14 +89,18 @@ test('ledger marks unverified direct receipts and pending moves without counting
  assert.equal(ledger.total,0);assert.equal(ledger.complete,false);
 });
 
-test('hovering a ledger row lights that row and the related contract only',()=>{
+test('hovering a ledger row lights only the related contract, never the hovered row or the Contract tổng',()=>{
  const ledger=paymentLedger(samplePaymentRow()),rows=ledger.groups.flatMap(g=>g.rows);
+ const master=new Set(ledger.groups.find(g=>g.master).rows.map(r=>r.key));
  const into=rows.find(r=>r.kind==='move'&&r.contract===ct&&r.related===old);
  const hot=ledgerHighlight(ledger,into.key);
- assert.deepEqual([...hot].sort(),[into.key,...rows.filter(r=>r.contract===old).map(r=>r.key)].sort());
- const paid=rows.find(r=>r.key==='receipt:0000551'),back=ledgerHighlight(ledger,paid.key);
- assert.deepEqual([...back].sort(),[paid.key,...rows.filter(r=>r.related==='HN2610-DEP-007778').map(r=>r.key)].sort());
- assert.equal(back.size,2);assert.equal(ledgerHighlight(ledger,'missing').size,0);
+ assert.deepEqual([...hot].sort(),rows.filter(r=>r.contract===old).map(r=>r.key).sort());
+ assert.equal(hot.has(into.key),false);
+ const deposit=rows.find(r=>r.key==='receipt:0000460'),onward=ledgerHighlight(ledger,deposit.key);
+ assert.deepEqual([...onward],rows.filter(r=>r.related===dep&&r.contract===old).map(r=>r.key));
+ const paid=rows.find(r=>r.key==='receipt:0000551');assert.equal(ledgerHighlight(ledger,paid.key).size,0);
+ for(const r of rows)for(const k of ledgerHighlight(ledger,r.key))assert.equal(master.has(k),false);
+ assert.equal(ledgerHighlight(ledger,'missing').size,0);
 });
 test('a transfer from another learner is labelled, names the other learner and keeps the total rule',()=>{
  const row=samplePaymentRow();row.cells.F='QA-STUDENT';row.cells.G='KIỂM THỬ';
