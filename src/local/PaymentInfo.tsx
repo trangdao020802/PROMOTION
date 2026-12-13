@@ -1,5 +1,5 @@
-import React from 'react';
-import {paymentAllocations,paymentLedger} from '../core/payment-allocations.mjs';
+import React,{useState} from 'react';
+import {paymentAllocations,paymentLedger,ledgerHighlight} from '../core/payment-allocations.mjs';
 import HubContractEvidence from './HubContractEvidence';
 import InvoiceEvidence from './InvoiceEvidence.tsx';
 import {invoiceLabel} from '../core/hub-invoice.mjs';
@@ -21,6 +21,8 @@ function TraceEvidence({refs=[]}:{refs?:any[]}){
 }
 export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
  const data=paymentAllocations(row),ledger=paymentLedger(row,data),total=String(row.cells.contractTotal??'');
+ const [hover,setHover]=useState<string|null>(null),hot=hover?ledgerHighlight(ledger,hover):new Set<string>();
+ const who=(p:any)=>p?[p.student,p.name].filter(Boolean).join(' · '):'';
  const originalCells=(r:any)=><><td>{date(r.date)}</td><td><InvoiceEvidence payment={r}/></td><td><strong>{r.payment}</strong><small>{r.method??'Chưa rõ phương thức'}{r.term?` · ${r.term}`:''}</small></td><td>{doc(r.contract)}<small>{r.contract===total?'Thu trực tiếp · Contract tổng':'Hóa đơn gốc'}</small>{!r.verified&&<small className="invoice-pending">Thiếu VAT / trạng thái Paid hoặc dữ liệu mâu thuẫn · chưa gộp CT</small>}</td><td className="numeric">{r.amount==null?'Chưa tính':money(r.amount)}</td></>;
  const path=(invoice:any,steps:any[],index:number)=>{
   const nodes=[{code:invoice.receipt.contract,date:invoice.receipt.date,refs:invoice.receipt.refs,label:'Nguồn thu ban đầu',kind:'source'},...steps.map((step:any)=>({code:step.to,date:step.date,dateBasis:step.dateBasis,refs:step.refs,label:step.to===data.ct?'Vào hợp đồng nhận tiền':'Qua hợp đồng trung gian',kind:step.to===data.ct?'done':'in'}))];
@@ -42,32 +44,29 @@ export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
    <section className="payment-ledger" aria-label="Moving-in · Phân bổ vào hợp đồng">
     <header className="payment-ledger-head"><h4>Phân bổ vào hợp đồng</h4><span>{ledger.count} dòng · CT nhận tiền {doc(data.ct,true)}</span></header>
     {ledger.count>0?<div className="payment-ledger-scroll"><table className="payment-ledger-table">
-     <thead><tr><th rowSpan={2}>Center</th><th rowSpan={2}>Contract/Deposit No</th><th colSpan={7}>Payment Details</th><th rowSpan={2}>Group KOC</th><th rowSpan={2}>Final Price</th><th rowSpan={2}>Total</th><th rowSpan={2}>Phân bổ vào CT</th></tr>
+     <thead><tr><th rowSpan={2}>Contract/Deposit No</th><th colSpan={7}>Payment Details</th><th rowSpan={2}>Phân bổ vào CT</th></tr>
       <tr><th>Payment Code</th><th>Related Contract/Deposit</th><th>Payment Date</th><th>Payment Type</th><th>Invoice No</th><th>Amount</th><th>Status</th></tr></thead>
-     <tbody>{ledger.groups.flatMap((g:any,gi:number)=>g.rows.map((r:any,i:number)=>{const span=g.rows.length,allocation=(r:any)=>{const a=r.allocation;
+     <tbody onMouseLeave={()=>setHover(null)} onBlur={()=>setHover(null)}>{ledger.groups.flatMap((g:any,gi:number)=>g.rows.map((r:any,i:number)=>{const span=g.rows.length,allocation=(r:any)=>{const a=r.allocation;
      if(a.state==='counted')return a.amount==null?<span className="ledger-note" title="Nguồn tiền trộn nhiều hóa đơn; tổng vẫn tính theo phân bổ đã xác nhận">Chưa tách</span>:<strong>{money(a.amount)}</strong>;
      if(a.state==='unverified')return <span className="ledger-warning">Chưa xác minh</span>;
      if(a.state==='pending')return <span className="ledger-warning">Chờ hóa đơn gốc</span>;
      if(a.state==='internal')return <span className="ledger-note">Chuyển nội bộ</span>;
+     if(a.state==='other-person')return <span className="ledger-other">Transfer từ người khác{a.pending&&<small className="ledger-warning">Chưa cộng · chờ hóa đơn gốc</small>}</span>;
      return <span className="ledger-note" title="Không phân bổ vào CT này">—</span>;};
-      return <tr key={r.key} className={[gi%2?'ledger-alt':'',g.master?'ledger-master':'',i===0?'ledger-first':''].filter(Boolean).join(' ')} data-invoice={r.receipt?.id}>
-       {i===0&&<td rowSpan={span}>{g.center??'—'}</td>}
-       {i===0&&<td rowSpan={span} className="ledger-doc">{doc(g.contract,true)}{g.master&&<small>Contract tổng</small>}</td>}
+      return <tr key={r.key} className={[gi%2?'ledger-alt':'',g.master?'ledger-master':'',i===0?'ledger-first':'',hot.has(r.key)?'ledger-hot':'',g.otherPerson?'ledger-other-person':''].filter(Boolean).join(' ')} data-invoice={r.receipt?.id} data-contract={r.contract} onMouseEnter={()=>setHover(r.key)} onFocus={()=>setHover(r.key)}>
+       {i===0&&<td rowSpan={span} className={'ledger-doc'+(g.rows.some((x:any)=>hot.has(x.key))?' ledger-hot-cell':'')}>{doc(g.contract,true)}{g.master&&<small>Contract tổng</small>}{g.otherPerson&&<small className="ledger-other">Học viên khác{g.owner?`: ${who(g.owner)}`:''}</small>}</td>}
        <td className="ledger-code"><span>{r.payment??'—'}</span>{r.kind==='move'?<TraceEvidence refs={r.refs}/>:r.refs.length?<SourceRefs refs={r.refs}/>:null}</td>
-       <td className="ledger-doc">{r.related?doc(r.related,true):''}</td>
+       <td className="ledger-doc">{r.related?doc(r.related,true):''}{r.from&&<small className="ledger-other">Từ {who(r.from)}</small>}</td>
        <td className="ledger-date">{r.periodEnd?'Upgrade theo kỳ · chưa có ngày':r.date==null?'—':date(r.date)}</td>
        <td>{r.type}{r.receipt?.method&&<small>{r.receipt.method}{r.receipt.term?` · ${r.receipt.term}`:''}</small>}</td>
-       <td>{r.kind==='move'?'':<InvoiceEvidence payment={r.receipt}/>}</td>
+       <td className="ledger-invoice">{r.kind==='move'?'':<InvoiceEvidence payment={r.receipt}/>}</td>
        <td className="numeric">{r.amount==null?'Chưa tính':money(r.amount)}</td>
        <td>{r.status??<span className="ledger-warning">{r.kind==='move'?'Chưa đủ hóa đơn':'Chưa xác minh'}</span>}</td>
-       {i===0&&<td rowSpan={span}>{g.groupKoc??''}</td>}
-       {i===0&&<td rowSpan={span} className="numeric">{g.finalPrice==null?'':money(g.finalPrice)}</td>}
-       {i===0&&<td rowSpan={span} className="numeric">{g.totalHours??''}</td>}
        <td className="numeric ledger-allocation">{allocation(r)}</td>
       </tr>;}))}</tbody>
-     <tfoot><tr><td colSpan={12}><span>Total · Tổng tiền Contract theo hóa đơn đã đóng: {money(ledger.total)} ₫{!ledger.complete&&<small> · chưa tính đủ, còn dòng chờ hóa đơn / chưa xác minh</small>}</span></td><td className="numeric">{money(ledger.total)}</td></tr></tfoot>
+     <tfoot><tr><td colSpan={8}><span>Total · Tổng tiền Contract theo hóa đơn đã đóng: {money(ledger.total)} ₫{!ledger.complete&&<small> · chưa tính đủ, còn dòng chờ hóa đơn / chưa xác minh</small>}</span></td><td className="numeric">{money(ledger.total)}</td></tr></tfoot>
     </table></div>:<p className="payment-ledger-empty">Chưa có hóa đơn hoặc dòng chuyển vào trong nguồn đang dùng.</p>}
-    <p className="evidence-caption payment-ledger-note">Thu trực tiếp {money(ledger.direct)} + phân bổ vào {money(ledger.allocated)} = <strong>{money(ledger.total)}</strong>. Mỗi hóa đơn đã đóng chỉ cộng một lần; dòng Deposit to contract / Transfer / Upgrade là chuyển nội bộ để truy vết, không cộng lại vào tổng thu.</p>
+    <p className="evidence-caption payment-ledger-note">Thu trực tiếp {money(ledger.direct)} + phân bổ vào {money(ledger.allocated)} = <strong>{money(ledger.total)}</strong>. Mỗi hóa đơn đã đóng chỉ cộng một lần; dòng Deposit to contract / Transfer / Upgrade là chuyển nội bộ để truy vết, không cộng lại vào tổng thu. Di chuột vào một dòng để tô sáng hợp đồng liên quan.</p>
     {data.invoices.length>0&&<details className="payment-ledger-flows"><summary>Luồng phân bổ theo hóa đơn ({data.invoices.length})</summary>{data.invoices.map((invoice:any)=>{const r=invoice.receipt;
      return <div className="payment-ledger-flow" key={invoice.id} data-invoice={invoice.id}>
       <p className="moving-history-title"><strong>Hóa đơn {invoiceLabel(r)||r.payment}</strong><span> · {r.contract} · {invoice.amount==null?'Chưa tách':money(invoice.amount)+' ₫'}</span></p>

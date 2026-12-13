@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {paymentAllocations,paymentLedger} from '../src/core/payment-allocations.mjs';
+import {paymentAllocations,paymentLedger,ledgerHighlight} from '../src/core/payment-allocations.mjs';
 import {buildModel} from '../src/local/model.mjs';
 import {AuditEngine} from '../src/local/calculation.mjs';
 import {policyData} from '../scripts/policy-data.mjs';
@@ -66,12 +66,13 @@ test('real model funding and contract grouping carry the three original invoices
 
 test('Hub-style payment ledger groups rows by contract and keeps the paid-invoice total unchanged',()=>{
  const row=samplePaymentRow(),before=paymentAllocations(structuredClone(row));
- row.receipts.push({...receipt('0000999',ct,1000000,'2026-10-25'),center:'Pho Quang',paymentType:'Payment',status:'Paid',groupKoc:'ATLS'});
+ row.receipts.push({...receipt('0000999',ct,1000000,'2026-10-25'),paymentType:'Payment',status:'Paid'});
  row.reconciliation.events.push({payment:'QA-PAY-0000999',amount:1000000,date:day('2026-10-25'),invoiceBacked:true,refs:[]});
  const data=paymentAllocations(row),ledger=paymentLedger(row,data);
  assert.equal(data.total,before.total);
  assert.equal(ledger.allocated,before.total);assert.equal(ledger.direct,1000000);assert.equal(ledger.total,1000000+before.total);
- assert.equal(ledger.groups[0].contract,ct);assert.equal(ledger.groups[0].master,true);assert.equal(ledger.groups[0].center,'Pho Quang');assert.equal(ledger.groups[0].groupKoc,'ATLS');
+ assert.equal(ledger.groups[0].contract,ct);assert.equal(ledger.groups[0].master,true);assert.equal(ledger.groups[0].otherPerson,false);
+ for(const g of ledger.groups)for(const k of ['center','groupKoc','finalPrice','totalHours'])assert.equal(k in g,false);
  const all=ledger.groups.flatMap(g=>g.rows);assert.equal(ledger.count,all.length);
  const direct=all.find(r=>r.key==='receipt:0000999');assert.deepEqual(direct.allocation,{state:'counted',amount:1000000});assert.equal(direct.type,'Payment');
  const dep7=all.find(r=>r.key==='receipt:0000460');assert.equal(dep7.type,'Deposit');assert.deepEqual(dep7.allocation,{state:'counted',amount:7200000});
@@ -86,4 +87,44 @@ test('ledger marks unverified direct receipts and pending moves without counting
  assert.equal(all.find(r=>r.key==='receipt:u').allocation.state,'unverified');
  assert.ok(all.filter(r=>r.kind==='move'&&r.contract===ct).every(r=>r.allocation.state==='pending'));
  assert.equal(ledger.total,0);assert.equal(ledger.complete,false);
+});
+
+test('hovering a ledger row lights that row and the related contract only',()=>{
+ const ledger=paymentLedger(samplePaymentRow()),rows=ledger.groups.flatMap(g=>g.rows);
+ const into=rows.find(r=>r.kind==='move'&&r.contract===ct&&r.related===old);
+ const hot=ledgerHighlight(ledger,into.key);
+ assert.deepEqual([...hot].sort(),[into.key,...rows.filter(r=>r.contract===old).map(r=>r.key)].sort());
+ const paid=rows.find(r=>r.key==='receipt:0000551'),back=ledgerHighlight(ledger,paid.key);
+ assert.deepEqual([...back].sort(),[paid.key,...rows.filter(r=>r.related==='HN2610-DEP-007778').map(r=>r.key)].sort());
+ assert.equal(back.size,2);assert.equal(ledgerHighlight(ledger,'missing').size,0);
+});
+test('a transfer from another learner is labelled, names the other learner and keeps the total rule',()=>{
+ const row=samplePaymentRow();row.cells.F='QA-STUDENT';row.cells.G='KIỂM THỬ';
+ const before=paymentLedger(structuredClone(row));
+ const d=row.reconciliation.movementHistory.find(e=>e.payment==='d');Object.assign(d,{fromStudent:'QA-OTHER',fromStudentName:'HỌC VIÊN KHÁC',toStudent:'QA-STUDENT'});
+ row.receipts[2].student='QA-OTHER';row.receipts[2].studentName='HỌC VIÊN KHÁC';
+ const ledger=paymentLedger(row),rows=ledger.groups.flatMap(g=>g.rows),move=rows.find(r=>r.move?.payment==='d');
+ assert.equal(move.allocation.state,'other-person');assert.equal(move.allocation.pending,false);
+ assert.deepEqual(move.from,{student:'QA-OTHER',name:'HỌC VIÊN KHÁC'});assert.deepEqual(move.to,{student:'QA-STUDENT',name:'KIỂM THỬ'});
+ const group=ledger.groups.find(g=>g.contract==='HN2610-DEP-007779');assert.equal(group.otherPerson,true);assert.deepEqual(group.owner,{student:'QA-OTHER',name:'HỌC VIÊN KHÁC'});
+ assert.equal(rows.find(r=>r.key==='receipt:0000550').allocation.state,'counted');
+ assert.equal(ledger.total,before.total);assert.equal(ledger.complete,before.complete);
+ const same=rows.filter(r=>r.kind==='move'&&r.move.payment!=='d');assert.ok(same.every(r=>r.allocation.state!=='other-person'));
+ const pendingRow=samplePaymentRow();pendingRow.cells.F='QA-STUDENT';pendingRow.receipts=[];
+ Object.assign(pendingRow.reconciliation.movementHistory.find(e=>e.payment==='d'),{fromStudent:'QA-OTHER',toStudent:'QA-STUDENT'});
+ const waiting=paymentLedger(pendingRow).groups.flatMap(g=>g.rows).find(r=>r.move?.payment==='d');
+ assert.deepEqual(waiting.allocation,{state:'other-person',pending:true,from:{student:'QA-OTHER',name:null}});
+});
+test('real model carries Transfer student IDs and PaymentList names into the ledger',()=>{
+ const row=samplePaymentRow(),sources=[['p','payment'],['e','export'],['t','transfer']].map(([key,role],fileIndex)=>({key,role,fileIndex,fileName:'QA-'+key+'.csv',sheetName:'Report',rowCount:3,headerRow:1}));
+ const other=r=>r.contract==='HN2610-DEP-007779';
+ const cash=row.receipts.map((r,i)=>({sourceKey:'p',sourceRow:i+2,cells:{B:'Hà Nội',C:'HN1',D:r.payment,E:r.contract,R:other(r)?'QA-OTHER':'QA-STUDENT',S:other(r)?'HỌC VIÊN KHÁC':'KIỂM THỬ PAYMENT INFO',O:r.date,P:r.vat,I:'Paid',F:'Deposit',G:'New',X:'ATLS',Z:'ATLS - New Price 2026 - Layer 1',AA:'4 hrs/week',AB:'24 months',AH:r.method,AJ:r.term,AF:r.amount,AC:103200000,AD:27864000,AE:0,AQ:'Q4 2026 Promotion Discount'}}));
+ const transfers=row.reconciliation.movementHistory.map((e,i)=>({sourceKey:'t',sourceRow:i+2,type:'Transfer',fromStudent:e.from==='HN2610-DEP-007779'?'QA-OTHER':'QA-STUDENT',toStudent:'QA-STUDENT',from:e.from,to:e.to,date:e.date,out:e.amount,amount:e.amount}));
+ const bundle={kind:'source-bundle-v1',scope:{from:'2026-10-01',to:'2026-10-31',center:'HN1'},cutoff:day('2026-10-31'),records:cash.slice(1,2),cash,transfers,exports:[{sourceKey:'e',sourceRow:2,ct,student:'QA-STUDENT',target:75336000,paid:75336000,courseFee:cash[0].cells.Z,hoursPerWeek:'4 hrs/week',package:'24 months',totalHours:400,contractType:'New',center:'HN1'}],sources};
+ const result=new AuditEngine(buildModel(bundle,policyData())).calculate({id:'CT::'+ct});
+ const ledger=paymentLedger(result),rows=ledger.groups.flatMap(g=>g.rows),move=rows.find(r=>r.kind==='move'&&r.related==='HN2610-DEP-007779');
+ assert.equal(move.allocation.state,'other-person');assert.deepEqual(move.from,{student:'QA-OTHER',name:'HỌC VIÊN KHÁC'});
+ assert.equal(rows.find(r=>r.receipt?.contract==='HN2610-DEP-007779').student,'QA-OTHER');
+ assert.ok(rows.filter(r=>r.kind==='move'&&r!==move).every(r=>r.allocation.state==='internal'));
+ assert.equal(ledger.total,paymentAllocations(result).total+ledger.direct);
 });

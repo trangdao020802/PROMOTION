@@ -84,35 +84,57 @@ export function paymentAllocations(row){
 // document or internal move, grouped by Contract/Deposit, newest first. It is
 // presentation only. The total is the same invoice-backed funding as before:
 // paid receipts of this CT plus the confirmed allocation in. Internal moves are
-// listed for tracing and never added again.
+// listed for tracing and never added again. A move between two different
+// learners (Transfer report From/To Student ID) is labelled as such.
 const isoSerial=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v??''))?(Date.parse(v+'T00:00:00Z')-Date.UTC(1899,11,30))/86400000:null;
 const filled=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
 const amountOf=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
+const id=v=>filled(v)?String(v).trim():null;
 export function paymentLedger(row,data=paymentAllocations(row)){
  const ct=data.ct,invoices=new Map(data.invoices.map(i=>[i.id,i])),pending=new Set(data.pending.map(key)),rows=[];
+ const owner=id(row.cells?.F),names=new Map();
+ const learn=(student,name)=>{if(id(student)&&id(name)&&!names.has(id(student)))names.set(id(student),id(name));};
+ learn(owner,row.cells?.G);
+ for(const r of row.receipts??[])learn(r.student,r.studentName);
+ for(const e of data.movements??[]){learn(e.fromStudent,e.fromStudentName);learn(e.toStudent,e.toStudentName);}
+ const person=student=>id(student)?{student:id(student),name:names.get(id(student))??null}:null;
  for(const r of row.receipts??[]){
   const direct=r.contract===ct,invoice=invoices.get(r.id);
   rows.push({key:'receipt:'+r.id,kind:'receipt',receipt:r,contract:r.contract,payment:r.payment,related:null,date:r.date,
    type:filled(r.paymentType)?String(r.paymentType):/-DEP-/i.test(r.contract)?'Deposit':'Payment',
-   amount:amountOf(r.amount),status:filled(r.status)?String(r.status):r.verified?'Paid':null,verified:!!r.verified,refs:r.refs??[],
+   amount:amountOf(r.amount),status:filled(r.status)?String(r.status):r.verified?'Paid':null,verified:!!r.verified,refs:r.refs??[],student:id(r.student),
    allocation:direct?(r.verified?{state:'counted',amount:amountOf(r.amount)}:{state:'unverified'}):invoice?{state:'counted',amount:invoice.amount}:{state:'none'}});
  }
  for(const h of data.hubReceipts??[])rows.push({key:'hub:'+h.origin+'|'+h.paymentCode,kind:'hub',receipt:h,contract:h.origin,payment:h.paymentCode,related:null,date:isoSerial(h.completeDate),
-  type:'Payment',amount:amountOf(h.allocated),status:'Paid',verified:true,refs:[],allocation:{state:'counted',amount:amountOf(h.allocated)}});
- for(const e of data.movements??[])rows.push({key:'move:'+key(e),kind:'move',move:e,contract:e.to,payment:(e.transferPayments??[]).join(', ')||null,related:e.from,date:e.date,periodEnd:e.dateBasis==='period-end',
-  type:e.kind||'Transfer',amount:amountOf(e.amount),status:e.invoiceBacked?'Paid':null,verified:!!e.invoiceBacked,refs:e.refs??[],
-  allocation:{state:e.to===ct&&pending.has(key(e))?'pending':'internal'}});
+  type:'Payment',amount:amountOf(h.allocated),status:'Paid',verified:true,refs:[],student:null,allocation:{state:'counted',amount:amountOf(h.allocated)}});
+ for(const e of data.movements??[]){
+  const from=id(e.fromStudent),to=id(e.toStudent)??(e.to===ct?owner:null),waiting=e.to===ct&&pending.has(key(e));
+  const other=!!(from&&to&&from!==to);
+  rows.push({key:'move:'+key(e),kind:'move',move:e,contract:e.to,payment:(e.transferPayments??[]).join(', ')||null,related:e.from,date:e.date,periodEnd:e.dateBasis==='period-end',
+   type:e.kind||'Transfer',amount:amountOf(e.amount),status:e.invoiceBacked?'Paid':null,verified:!!e.invoiceBacked,refs:e.refs??[],student:to,
+   ...(other?{from:person(from),to:person(to)}:{}),
+   allocation:other?{state:'other-person',pending:waiting,from:person(from)}:{state:waiting?'pending':'internal'}});
+ }
  const groups=new Map();
  for(const r of rows){const g=groups.get(r.contract)??{contract:r.contract,rows:[]};g.rows.push(r);groups.set(r.contract,g);}
  const latest=g=>Math.max(...g.rows.map(r=>r.date??-Infinity));
  const list=[...groups.values()].map(g=>{
   g.rows.sort((a,b)=>(b.date??-Infinity)-(a.date??-Infinity)||String(a.payment??'').localeCompare(String(b.payment??'')));
-  const first=k=>g.rows.map(r=>r.receipt?.[k]).find(filled)??null,master=g.contract===ct;
-  const target=[row.reconciliation?.target,row.reconciliation?.paid?.target].find(v=>typeof v==='number'&&v>0)??null;
-  return {...g,master,center:first('center')??(master&&filled(row.cells?.A)?String(row.cells.A):null),groupKoc:first('groupKoc')??(master&&filled(row.context?.group)?String(row.context.group):null),
-   finalPrice:master&&target!==null?target:amountOf(first('finalPrice')),totalHours:amountOf(first('totalHours'))};
+  const master=g.contract===ct,student=master?owner:g.rows.map(r=>r.student).find(Boolean)??null;
+  return {...g,master,owner:person(student),otherPerson:!!(student&&owner&&student!==owner)};
  }).sort((a,b)=>Number(b.master)-Number(a.master)||latest(b)-latest(a)||String(a.contract).localeCompare(String(b.contract)));
  const direct=(row.reconciliation?.events??[]).filter(e=>e.invoiceBacked&&!e.from).reduce((n,e)=>n+e.amount,0);
- return {ct,groups:list,count:rows.length,total:direct+data.total,direct,allocated:data.total,
+ return {ct,owner:person(owner),groups:list,count:rows.length,total:direct+data.total,direct,allocated:data.total,
   complete:!data.pending.length&&data.invoices.every(i=>i.amount!==null)&&!rows.some(r=>r.allocation.state==='unverified')};
+}
+
+// Rows to light up while one ledger row is hovered: a row that names a related
+// Contract/Deposit lights that contract's rows; a paid document lights the
+// rows that moved its contract onward. Display only.
+export function ledgerHighlight(ledger,rowKey){
+ const rows=ledger.groups.flatMap(g=>g.rows),row=rows.find(r=>r.key===rowKey),hot=new Set();
+ if(!row)return hot;
+ hot.add(row.key);
+ for(const r of rows)if(row.related?r.contract===row.related:r.related===row.contract)hot.add(r.key);
+ return hot;
 }

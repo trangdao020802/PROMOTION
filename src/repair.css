@@ -155,16 +155,23 @@
 .payment-ledger{margin:20px 0;font-size:12px;line-height:1.5;color:#2b2b2b}
 .payment-ledger-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px}.payment-info .payment-ledger-head h4{margin:0;padding:0;border:0;background:none;font-size:15px;font-weight:700;color:#1f2a24}.payment-ledger-head>span{display:inline-flex;align-items:baseline;gap:5px;font-size:12px;color:#6b6b6b}.payment-ledger-head .hub-contract-cell{display:inline}
 .payment-ledger-scroll{overflow-x:auto;max-width:100%;border:1px solid #dcdcdc;border-radius:4px;background:#fff}
-.payment-ledger-table{width:100%;min-width:1080px;border-collapse:collapse;font-size:12px;color:#333;background:#fff}
-.payment-ledger-table th{padding:8px 9px;background:#fffbe3;color:#3a3a3a;font-weight:500;text-align:center;vertical-align:middle;border:1px solid #ebe5c5;line-height:1.35;white-space:nowrap}
+.payment-ledger-table{width:100%;min-width:880px;border-collapse:collapse;font-size:12px;color:#333;background:#fff}
+.payment-ledger-table th{padding:8px 9px;background:#fffbe3;color:#3a3a3a;font-weight:500;text-align:center;vertical-align:middle;border:1px solid #ebe5c5;line-height:1.35}
 .payment-ledger-table td{padding:8px 9px;border:1px solid #e6e6e6;vertical-align:middle;line-height:1.45;overflow-wrap:anywhere}
 .payment-ledger-table tbody tr.ledger-alt>td{background:#f3f3f3}.payment-ledger-table tbody tr.ledger-master>td{background:#fbfdff}
 .payment-ledger-table td small{display:block;margin-top:2px;font-size:10px;color:#7a7a7a}
 .payment-ledger-table .numeric{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .payment-ledger-table .ledger-date{white-space:nowrap}.payment-ledger-table .ledger-code>span{display:block;white-space:nowrap}.payment-ledger-table .ledger-code .evidence-refs,.payment-ledger-table .ledger-code .moving-evidence{margin-top:2px;font-size:10px;color:#7a7a7a}
 .payment-ledger .hub-contract-cell{display:block;min-width:0}.payment-ledger .hub-contract-cell>a,.payment-ledger .hub-contract-cell>a:visited{color:#2b7bd6;font-weight:700;text-decoration:none;white-space:nowrap}.payment-ledger .hub-contract-cell>a:hover{text-decoration:underline}.payment-ledger .hub-contract-cell>span{font-weight:700;white-space:nowrap}
-.payment-ledger-table .ledger-allocation strong{font-weight:700;color:#1c4f2a}.ledger-note{color:#8a8a8a;font-size:11px}.ledger-warning{color:#a5620a;font-size:11px}
+.payment-ledger-table td.ledger-invoice{overflow-wrap:normal;white-space:nowrap}.payment-ledger-table td.ledger-allocation{white-space:normal;min-width:104px}.payment-ledger-table .ledger-allocation strong{font-weight:700;color:#1c4f2a;white-space:nowrap}.ledger-note{color:#8a8a8a;font-size:11px}.ledger-warning{color:#a5620a;font-size:11px}
 .payment-ledger-table tfoot td{padding:10px;background:#7ba6e3;color:#10233f;font-weight:700;text-align:right;border:1px solid #6f99d6}.payment-ledger-table tfoot td:first-child{text-align:left}.payment-ledger-table tfoot td:first-child>span{position:sticky;left:10px}.payment-ledger-table tfoot td small{display:inline;color:#1d3a63;font-weight:500}
+.payment-ledger-table tbody td{transition:background-color .12s ease}
+.payment-ledger-table tbody tr.ledger-hot>td,.payment-ledger-table tbody tr>td.ledger-hot-cell{background:#f8cb7b;color:#3d2b00}
+.payment-ledger-table tbody tr.ledger-hot>td small,.payment-ledger-table tbody tr>td.ledger-hot-cell small{color:#5b4310}
+.payment-ledger-table tbody tr.ledger-hot .hub-contract-cell>a,.payment-ledger-table tbody tr>td.ledger-hot-cell .hub-contract-cell>a{color:#16467f}
+.payment-ledger-table tbody tr.ledger-hot .ledger-allocation strong{color:#14361d}.payment-ledger-table tbody tr.ledger-hot .ledger-note{color:#6b5320}
+.payment-ledger-table .ledger-other{display:block;color:#6b3fa0;font-weight:600}.payment-ledger-table .ledger-other small{font-weight:400}
+.payment-ledger-table tbody tr.ledger-other-person>td.ledger-doc:first-child{box-shadow:inset 3px 0 0 #a77fd6}
 .payment-ledger-empty{margin:0;padding:14px;border:1px dashed #d6d6d6;border-radius:4px;color:#777;background:#fafafa}
 .payment-ledger-note{margin:8px 0 0}
 .payment-ledger-flows{--moving-line:#e3e3e3;--moving-text:#1f2a24;--moving-muted:#6f7772;--moving-accent:#2b7bd6;margin-top:10px;padding:10px 14px;border:1px solid #e3e3e3;border-radius:4px;background:#fafafa}.payment-ledger-flows>summary{cursor:pointer;font-weight:600;color:#2b7bd6}.payment-ledger-flow{padding:12px 0 4px}.payment-ledger-flow+.payment-ledger-flow{border-top:1px solid #e3e3e3}

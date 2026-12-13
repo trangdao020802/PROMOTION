@@ -15,6 +15,7 @@ const uniq=values=>[...new Set(values.filter(v=>v!==null&&v!==undefined&&v!=='')
 const sum=rows=>rows.reduce((n,r)=>n+r.amount,0);
 const isCT=value=>/-CT-/i.test(value??'');
 const own=(obj,key)=>Object.hasOwn(obj,key);
+const text=v=>v==null?null:String(v).trim()||null;
 
 // Package is the course bought by this CT. A promotion name containing 36/36
 // does not change a plain "36 months" course into half a course.
@@ -29,6 +30,12 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
  const cash=unionReceipts(input.cashSources).rows.filter(r=>!r.cancelled&&r.date<input.cutoff+1);
  const transfers=unionTransfers(input.transferSources).rows.filter(r=>r.date<input.cutoff+1);
  const funded=invoiceFunding(cash,transfers,input.links);
+ // Display-only owner labels for Transfer rows (Transfer has IDs, not names).
+ const studentNames=new Map();
+ for(const r of rawRows){const id=text(raw['R'+r]),name=text(raw['S'+r]);if(id&&name&&!studentNames.has(id))studentNames.set(id,name);}
+ for(const e of data.bundle?.exports??[]){const id=text(e.student),name=text(e.studentName);if(id&&name&&!studentNames.has(id))studentNames.set(id,name);}
+ const owner=id=>id?{student:id,...(studentNames.has(id)?{studentName:studentNames.get(id)}:{})}:{};
+ const people=t=>{const out={};for(const [k,v]of [['fromStudent',t.fromStudent],['toStudent',t.toStudent]]){const id=text(v);if(id){out[k]=id;const name=studentNames.get(id);if(name)out[k+'Name']=name;}}return out;};
  const aliases=data.contractSettlements??contractSettlements(input,data.extensions.accounts,{cash,transfers,funded});
  data.contractSettlements=aliases;
  const atContract=(record,ct)=>{const a=data.extensions.accounts.records[record.id];return a.ct===ct||a.candidates?.length===1&&a.candidates[0]===ct;};
@@ -65,13 +72,14 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
    unallocatedDeposit:0}:sourceAccount;
   if(ct)account.cashBefore=sum(cash.filter(r=>invoiceEligible(r)&&r.student===student&&r.date<Math.floor(cells.D)));
   const events=account.events;
-  if(sourceContracts.length){account.sourceContracts=sourceContracts;account.movementHistory=transfers.filter(t=>[ct,...sourceContracts].includes(t.from)||[ct,...sourceContracts].includes(t.to)).map(t=>({kind:t.type,amount:t.amount,date:t.date,...(t.dateBasis?{dateBasis:t.dateBasis}:{}),payment:t.id,...(t.paymentCodes.length?{transferPayments:t.paymentCodes}:{}),from:t.from,to:t.to,refs:t.refs,invoiceBacked:funded.has(t.id),invoiceIds:funded.get(t.id)??[]}));}
+  const history=t=>({kind:t.type,amount:t.amount,date:t.date,...(t.dateBasis?{dateBasis:t.dateBasis}:{}),payment:t.id,...(t.paymentCodes.length?{transferPayments:t.paymentCodes}:{}),from:t.from,to:t.to,refs:t.refs,invoiceBacked:funded.has(t.id),invoiceIds:funded.get(t.id)??[],...people(t)});
+  if(sourceContracts.length){account.sourceContracts=sourceContracts;account.movementHistory=transfers.filter(t=>[ct,...sourceContracts].includes(t.from)||[ct,...sourceContracts].includes(t.to)).map(history);}
   // A wider read-only lineage must not widen the course-input candidates.
   // In particular, a pending invoice behind an old CT is history for review.
   const courseDepositOrigins=uniq([...(account.movementHistory??[]),...events].filter(e=>e.from&&!isCT(e.from)).map(e=>e.from));
   const courseDocument=d=>ct?(d.contract===ct||sourceContracts.includes(d.contract)||courseDepositOrigins.includes(d.contract)||events.some(e=>e.invoiceIds?.includes(d.id)||e.payment===d.payment&&e.vat===d.vat)):members.some(m=>m.id===d.payment);
   if(ct&&paymentTrace){
-   account.movementHistory=upstreamTransfers(ct,transfers).map(t=>({kind:t.type,amount:t.amount,date:t.date,...(t.dateBasis?{dateBasis:t.dateBasis}:{}),payment:t.id,...(t.paymentCodes.length?{transferPayments:t.paymentCodes}:{}),from:t.from,to:t.to,refs:t.refs,invoiceBacked:funded.has(t.id),invoiceIds:funded.get(t.id)??[]}));
+   account.movementHistory=upstreamTransfers(ct,transfers).map(history);
    account.transferIn=events.filter(e=>e.to===ct&&e.from&&e.invoiceBacked).reduce((total,event)=>total+event.amount,0);
   }
   const depositOrigins=uniq([...(account.movementHistory??[]),...events].filter(e=>e.from&&!isCT(e.from)).map(e=>e.from));
@@ -94,7 +102,7 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
    return {id:d.id,payment:d.payment,contract:d.contract,ct,date:d.date,vat:d.vat,amount:d.amount,allocated,
     ...Object.fromEntries(['invoiceNumber','invoiceDate','invoiceAmount','eInvoiceKey','invoiceSource','hubURL'].filter(k=>data.receiptMeta?.[d.payment]?.[k]!=null).map(k=>[k,data.receiptMeta[d.payment][k]])),
     method:r?raw['AH'+r]??null:data.receiptMeta?.[d.payment]?.method??null,term:r?raw['AJ'+r]??null:data.receiptMeta?.[d.payment]?.term??null,refs:d.refs,
-    cells:{H:null,I:null,J:null},verified:invoiceEligible(d),...ledgerFields(raw,r)};
+    cells:{H:null,I:null,J:null},verified:invoiceEligible(d),...ledgerFields(raw,r),...owner(text(d.student)??(r!=null?text(raw['R'+r]):null))};
   });
   for(const member of members)if(!receipts.some(d=>d.payment===member.id)){
    const r=member.rawRow;
@@ -130,9 +138,7 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
 // funding still comes from invoice eligibility and the transfer evidence.
 function ledgerFields(raw,r){
  if(r==null)return {};
- const n=v=>typeof v==='number'&&Number.isFinite(v)?v:null,t=v=>v==null?null:String(v).trim()||null;
- const before=n(raw['AC'+r]),finalPrice=before!==null&&before>0?before-(n(raw['AD'+r])??0)-(n(raw['AE'+r])??0):null;
- return {center:t(raw['B'+r]),paymentType:t(raw['F'+r]),status:t(raw['I'+r]),groupKoc:t(raw['X'+r]),finalPrice,totalHours:n(raw['AG'+r])};
+ return {paymentType:text(raw['F'+r]),status:text(raw['I'+r]),student:text(raw['R'+r]),studentName:text(raw['S'+r])};
 }
 export class ContractEngine{
  constructor(data){this.data=data;this.groups=new Map(data.contractGroups.map(g=>[g.id,g]));this.engine=new WorkbookEngine(data);this.patches=new Map();}
