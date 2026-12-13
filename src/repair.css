@@ -117,7 +117,7 @@
 .hub-origin-link button{padding:8px 12px;border:1px solid #9fbaae;border-radius:6px;background:#fff;color:#245344;cursor:pointer;font-size:11px;font-weight:600}
 .hub-origin-link button:disabled{opacity:.5;cursor:not-allowed}
 
-.invoice-evidence{display:inline-flex;flex-direction:column;gap:4px;max-width:100%;vertical-align:top}.invoice-evidence small,.invoice-key{overflow-wrap:anywhere;white-space:normal;font-size:11px;line-height:1.45}.invoice-evidence strong{overflow-wrap:anywhere}.hub-origin-node .invoice-evidence{display:flex;margin-top:6px}
+.invoice-evidence{display:inline-flex;flex-direction:column;gap:4px;max-width:100%;vertical-align:top}.invoice-evidence small,.invoice-key{overflow-wrap:anywhere;white-space:normal;font-size:11px;line-height:1.45}.invoice-evidence strong{overflow-wrap:anywhere}.invoice-evidence a.invoice-pdf,.invoice-evidence a.invoice-pdf:visited{color:#2b7bd6;text-decoration:underline;text-decoration-color:rgba(43,123,214,.35);text-underline-offset:2px}.invoice-evidence a.invoice-pdf:hover,.invoice-evidence a.invoice-pdf:focus-visible{color:#1d5fae;text-decoration-color:currentColor}.hub-origin-node .invoice-evidence{display:flex;margin-top:6px}
 .term-help{border-bottom:1px dotted currentColor;cursor:help;text-underline-offset:3px;outline-offset:3px}
 .term-help:focus-visible{outline:2px solid #39644b;border-radius:2px}
 .term-tooltip{position:fixed;z-index:10000;display:flex;flex-direction:column;gap:6px;padding:13px 15px;box-sizing:border-box;background:#20372b;color:#fff;border:1px solid #3b5847;border-radius:9px;box-shadow:0 6px 22px #15271c35;font-family:inherit;font-size:.875rem;font-weight:400;line-height:1.55;text-align:left;white-space:normal;overflow-wrap:anywhere;pointer-events:none}
