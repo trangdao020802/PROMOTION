@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {paymentAllocations} from '../src/core/payment-allocations.mjs';
+import {paymentAllocations,paymentLedger} from '../src/core/payment-allocations.mjs';
 import {buildModel} from '../src/local/model.mjs';
 import {AuditEngine} from '../src/local/calculation.mjs';
 import {policyData} from '../scripts/policy-data.mjs';
@@ -62,4 +62,28 @@ test('real model funding and contract grouping carry the three original invoices
  const approved=engine.calculate({id:'CT::'+ct},{reviews});
  assert.equal(approved.cells.AF,'OK');assert.deepEqual(approved.resultReasons,[]);assert.equal(approved.cells.Z,null);
  const revoked=engine.calculate({id:'CT::'+ct},{reviews:{...reviews,'source-comparison':{...reviews['source-comparison'],approved:false}}});assert.equal(revoked.cells.AF,'CHECK');
+});
+
+test('Hub-style payment ledger groups rows by contract and keeps the paid-invoice total unchanged',()=>{
+ const row=samplePaymentRow(),before=paymentAllocations(structuredClone(row));
+ row.receipts.push({...receipt('0000999',ct,1000000,'2026-10-25'),center:'Pho Quang',paymentType:'Payment',status:'Paid',groupKoc:'ATLS'});
+ row.reconciliation.events.push({payment:'QA-PAY-0000999',amount:1000000,date:day('2026-10-25'),invoiceBacked:true,refs:[]});
+ const data=paymentAllocations(row),ledger=paymentLedger(row,data);
+ assert.equal(data.total,before.total);
+ assert.equal(ledger.allocated,before.total);assert.equal(ledger.direct,1000000);assert.equal(ledger.total,1000000+before.total);
+ assert.equal(ledger.groups[0].contract,ct);assert.equal(ledger.groups[0].master,true);assert.equal(ledger.groups[0].center,'Pho Quang');assert.equal(ledger.groups[0].groupKoc,'ATLS');
+ const all=ledger.groups.flatMap(g=>g.rows);assert.equal(ledger.count,all.length);
+ const direct=all.find(r=>r.key==='receipt:0000999');assert.deepEqual(direct.allocation,{state:'counted',amount:1000000});assert.equal(direct.type,'Payment');
+ const dep7=all.find(r=>r.key==='receipt:0000460');assert.equal(dep7.type,'Deposit');assert.deepEqual(dep7.allocation,{state:'counted',amount:7200000});
+ const moves=all.filter(r=>r.kind==='move');assert.equal(moves.length,4);assert.ok(moves.every(r=>r.allocation.state==='internal'));
+ assert.equal(all.filter(r=>r.allocation.state==='counted').reduce((n,r)=>n+r.allocation.amount,0),ledger.total);
+ for(const g of ledger.groups)for(let i=1;i<g.rows.length;i++)assert.ok((g.rows[i-1].date??-Infinity)>=(g.rows[i].date??-Infinity));
+ assert.equal(ledger.complete,true);
+});
+test('ledger marks unverified direct receipts and pending moves without counting them',()=>{
+ const row=samplePaymentRow();row.receipts=[];row.receipts.push({...receipt('u',ct,500000),verified:false});
+ const ledger=paymentLedger(row),all=ledger.groups.flatMap(g=>g.rows);
+ assert.equal(all.find(r=>r.key==='receipt:u').allocation.state,'unverified');
+ assert.ok(all.filter(r=>r.kind==='move'&&r.contract===ct).every(r=>r.allocation.state==='pending'));
+ assert.equal(ledger.total,0);assert.equal(ledger.complete,false);
 });

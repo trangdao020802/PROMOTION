@@ -76,5 +76,43 @@ export function paymentAllocations(row){
   dates:unique(incoming.filter(e=>e.dateBasis!=='period-end').map(e=>Math.floor(e.date))).sort((a,b)=>a-b),periodAllocated:incoming.some(e=>e.dateBasis==='period-end'),
   pending:incoming.filter(e=>!confirmed.includes(e)&&!hubCovered.includes(e)),
   outgoing:events.filter(e=>e.from===ct&&e.to!==ct),
+  movements:events.filter(e=>e.from!==ct),
   warnings:unique(invoices.flatMap(r=>r.warnings))};
+}
+
+// Hub-style payment ledger (the learner Payments tab): one row per paid
+// document or internal move, grouped by Contract/Deposit, newest first. It is
+// presentation only. The total is the same invoice-backed funding as before:
+// paid receipts of this CT plus the confirmed allocation in. Internal moves are
+// listed for tracing and never added again.
+const isoSerial=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v??''))?(Date.parse(v+'T00:00:00Z')-Date.UTC(1899,11,30))/86400000:null;
+const filled=v=>v!==null&&v!==undefined&&String(v).trim()!=='';
+const amountOf=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
+export function paymentLedger(row,data=paymentAllocations(row)){
+ const ct=data.ct,invoices=new Map(data.invoices.map(i=>[i.id,i])),pending=new Set(data.pending.map(key)),rows=[];
+ for(const r of row.receipts??[]){
+  const direct=r.contract===ct,invoice=invoices.get(r.id);
+  rows.push({key:'receipt:'+r.id,kind:'receipt',receipt:r,contract:r.contract,payment:r.payment,related:null,date:r.date,
+   type:filled(r.paymentType)?String(r.paymentType):/-DEP-/i.test(r.contract)?'Deposit':'Payment',
+   amount:amountOf(r.amount),status:filled(r.status)?String(r.status):r.verified?'Paid':null,verified:!!r.verified,refs:r.refs??[],
+   allocation:direct?(r.verified?{state:'counted',amount:amountOf(r.amount)}:{state:'unverified'}):invoice?{state:'counted',amount:invoice.amount}:{state:'none'}});
+ }
+ for(const h of data.hubReceipts??[])rows.push({key:'hub:'+h.origin+'|'+h.paymentCode,kind:'hub',receipt:h,contract:h.origin,payment:h.paymentCode,related:null,date:isoSerial(h.completeDate),
+  type:'Payment',amount:amountOf(h.allocated),status:'Paid',verified:true,refs:[],allocation:{state:'counted',amount:amountOf(h.allocated)}});
+ for(const e of data.movements??[])rows.push({key:'move:'+key(e),kind:'move',move:e,contract:e.to,payment:(e.transferPayments??[]).join(', ')||null,related:e.from,date:e.date,periodEnd:e.dateBasis==='period-end',
+  type:e.kind||'Transfer',amount:amountOf(e.amount),status:e.invoiceBacked?'Paid':null,verified:!!e.invoiceBacked,refs:e.refs??[],
+  allocation:{state:e.to===ct&&pending.has(key(e))?'pending':'internal'}});
+ const groups=new Map();
+ for(const r of rows){const g=groups.get(r.contract)??{contract:r.contract,rows:[]};g.rows.push(r);groups.set(r.contract,g);}
+ const latest=g=>Math.max(...g.rows.map(r=>r.date??-Infinity));
+ const list=[...groups.values()].map(g=>{
+  g.rows.sort((a,b)=>(b.date??-Infinity)-(a.date??-Infinity)||String(a.payment??'').localeCompare(String(b.payment??'')));
+  const first=k=>g.rows.map(r=>r.receipt?.[k]).find(filled)??null,master=g.contract===ct;
+  const target=[row.reconciliation?.target,row.reconciliation?.paid?.target].find(v=>typeof v==='number'&&v>0)??null;
+  return {...g,master,center:first('center')??(master&&filled(row.cells?.A)?String(row.cells.A):null),groupKoc:first('groupKoc')??(master&&filled(row.context?.group)?String(row.context.group):null),
+   finalPrice:master&&target!==null?target:amountOf(first('finalPrice')),totalHours:amountOf(first('totalHours'))};
+ }).sort((a,b)=>Number(b.master)-Number(a.master)||latest(b)-latest(a)||String(a.contract).localeCompare(String(b.contract)));
+ const direct=(row.reconciliation?.events??[]).filter(e=>e.invoiceBacked&&!e.from).reduce((n,e)=>n+e.amount,0);
+ return {ct,groups:list,count:rows.length,total:direct+data.total,direct,allocated:data.total,
+  complete:!data.pending.length&&data.invoices.every(i=>i.amount!==null)&&!rows.some(r=>r.allocation.state==='unverified')};
 }

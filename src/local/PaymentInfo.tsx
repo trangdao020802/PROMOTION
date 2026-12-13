@@ -1,5 +1,5 @@
-import React,{useId,useState} from 'react';
-import {paymentAllocations} from '../core/payment-allocations.mjs';
+import React from 'react';
+import {paymentAllocations,paymentLedger} from '../core/payment-allocations.mjs';
 import HubContractEvidence from './HubContractEvidence';
 import InvoiceEvidence from './InvoiceEvidence.tsx';
 import {invoiceLabel} from '../core/hub-invoice.mjs';
@@ -20,8 +20,7 @@ function TraceEvidence({refs=[]}:{refs?:any[]}){
  return <details className="moving-evidence"><summary>{refs.length} căn cứ nguồn</summary>{refs.map((ref,i)=><p key={i}><strong>{ref.file}</strong><br/>{ref.sheet} · dòng {ref.rows?.join(', ')??ref.row}</p>)}</details>;
 }
 export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
- const [expanded,setExpanded]=useState<Record<string,boolean>>({}),prefix=useId().replace(/[^a-z0-9]/gi,'');
- const data=paymentAllocations(row),total=String(row.cells.contractTotal??'');
+ const data=paymentAllocations(row),ledger=paymentLedger(row,data),total=String(row.cells.contractTotal??'');
  const originalCells=(r:any)=><><td>{date(r.date)}</td><td><InvoiceEvidence payment={r}/></td><td><strong>{r.payment}</strong><small>{r.method??'Chưa rõ phương thức'}{r.term?` · ${r.term}`:''}</small></td><td>{doc(r.contract)}<small>{r.contract===total?'Thu trực tiếp · Contract tổng':'Hóa đơn gốc'}</small>{!r.verified&&<small className="invoice-pending">Thiếu VAT / trạng thái Paid hoặc dữ liệu mâu thuẫn · chưa gộp CT</small>}</td><td className="numeric">{r.amount==null?'Chưa tính':money(r.amount)}</td></>;
  const path=(invoice:any,steps:any[],index:number)=>{
   const nodes=[{code:invoice.receipt.contract,date:invoice.receipt.date,refs:invoice.receipt.refs,label:'Nguồn thu ban đầu',kind:'source'},...steps.map((step:any)=>({code:step.to,date:step.date,dateBasis:step.dateBasis,refs:step.refs,label:step.to===data.ct?'Vào hợp đồng nhận tiền':'Qua hợp đồng trung gian',kind:step.to===data.ct?'done':'in'}))];
@@ -36,43 +35,46 @@ export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
  };
  return <section className="payment-info" aria-label="Payment info"><h3>Payment info</h3>
   <HubContractEvidence facts={row.hubContract}/>
-  {(data.hubReceipts?.length??0)>0&&<div className="hub-backed-payment" aria-label="Hóa đơn gốc đã truy ngược từ Hub">
-   <h4>Hóa đơn gốc từ Hub · đã kiểm chứng đường chuyển</h4>
-   <p className="evidence-caption">Chỉ tính một lần số tiền Paid từ CT phát sinh hóa đơn, đã xác minh E-Invoice và từng chặng tới CT tổng. Số tiền dưới đây được cộng bổ sung riêng với PaymentList đã nhập.</p>
-   <div className="ledger-scroll"><table className="payment-table"><thead><tr><th>CT phát sinh</th><th>Payment code</th><th>E-Invoice ID / Số hóa đơn</th><th>Số tiền phân bổ</th><th>Đường Transfer đã đối chiếu</th></tr></thead>
-   <tbody>{data.hubReceipts.map((r:any)=><tr key={r.origin+'|'+r.paymentCode}>
-    <td>{doc(r.origin,true)}</td><td><strong>{r.paymentCode}</strong><small>Paid · {r.completeDate}</small></td>
-    <td><InvoiceEvidence payment={r}/></td><td className="numeric"><strong>{money(r.allocated)}</strong></td>
-    <td>{r.path.map((step:any)=>step.from+' → '+step.to).join(' · ')}</td>
-   </tr>)}</tbody></table></div>
-   <p className="evidence-caption"><strong>Tổng bổ sung có căn cứ từ Hub: {money(row.reconciliation?.hubSupplement?.amount??0)} ₫</strong>. Không tự coi E-Invoice ID là số VAT; xem chứng từ gốc trên Hub để xác nhận khi cần.</p>
-  </div>}
-  {data.originals.length>0&&<div className="payment-invoices"><h4>Hóa đơn gốc · PaymentList / Hub</h4><div className="ledger-scroll"><table className="payment-table"><thead><tr><th>Ngày thu gốc</th><th>Số hóa đơn / E-Invoice</th><th>Payment code / Thanh toán</th><th>Nguồn tiền · CT / DEP</th><th>Số tiền hóa đơn</th><th>Truy vết / căn cứ</th></tr></thead><tbody>{data.originals.map((r:any)=><tr className="payment-original" key={r.id} data-invoice={r.id}>{originalCells(r)}<td><SourceRefs refs={r.refs??[]}/></td></tr>)}</tbody></table></div></div>}
+  {(data.hubReceipts?.length??0)>0&&<p className="evidence-caption hub-backed-payment">Có {data.hubReceipts.length} hóa đơn gốc truy ngược từ Hub (đã xác minh E-Invoice và từng chặng Transfer tới CT tổng), cộng bổ sung một lần: <strong>{money(row.reconciliation?.hubSupplement?.amount??0)} ₫</strong>. Không tự coi E-Invoice ID là số VAT.</p>}
+  {row.kind!=='contract'&&data.originals.length>0&&<div className="payment-invoices"><h4>Hóa đơn gốc · PaymentList / Hub</h4><div className="ledger-scroll"><table className="payment-table"><thead><tr><th>Ngày thu gốc</th><th>Số hóa đơn / E-Invoice</th><th>Payment code / Thanh toán</th><th>Nguồn tiền · CT / DEP</th><th>Số tiền hóa đơn</th><th>Truy vết / căn cứ</th></tr></thead><tbody>{data.originals.map((r:any)=><tr className="payment-original" key={r.id} data-invoice={r.id}>{originalCells(r)}<td><SourceRefs refs={r.refs??[]}/></td></tr>)}</tbody></table></div></div>}
   {!row.receipts?.length&&<p className="evidence-caption">Chưa tìm thấy hóa đơn thu gốc trong bộ nguồn.</p>}
   {row.kind==='contract'?<>
-   <section className="moving-card moving-in" aria-label="Moving-in · Phân bổ vào hợp đồng">
-    <header className="moving-header"><span className="moving-header-icon"><FlowIcon/></span><h4>Phân bổ vào hợp đồng</h4><span className="moving-count">{data.invoices.length} hóa đơn</span></header>
-    <div className="moving-summary">
-     <div><span>Hợp đồng nhận tiền</span>{doc(data.ct,true)}<small>Ngày nhận: {data.dates.length?data.dates.map((d:number)=>date(d)).join(' · '):data.periodAllocated?'Upgrade theo kỳ · chưa có ngày cụ thể':'Chưa có phân bổ'}{data.periodAllocated&&data.dates.length?' · có Upgrade chưa rõ ngày':''}</small></div>
-     <div className="moving-summary-total"><span>Tổng tiền phân bổ</span><strong>{money(data.total)} <span>₫</span></strong>{data.pending.length>0&&<small>Chưa tính đủ · {data.pending.length} phân bổ chờ nguồn</small>}</div>
-    </div>
-    {data.invoices.length>0&&<div className="moving-scroll"><table className="moving-table"><colgroup><col className="moving-col-invoice"/><col className="moving-col-source"/><col className="moving-col-amount"/><col className="moving-col-trace"/></colgroup><thead><tr><th>Hóa đơn gốc</th><th>Nguồn tiền / Thanh toán</th><th className="moving-amount">Số tiền (₫)</th><th className="moving-trace-heading">Truy vết</th></tr></thead>{data.invoices.map((invoice:any,index:number)=>{
-     const r=invoice.receipt,isOpen=expanded[invoice.id]??index===0,pathId=`moving-${prefix}-${index}`;
-     return <tbody className={isOpen?'moving-invoice is-open':'moving-invoice'} key={invoice.id}>
-      <tr data-invoice={invoice.id}><td><InvoiceEvidence payment={r}/><time>Ngày thu: {date(r.date)}</time></td><td>{doc(r.contract,true)}<small>{r.payment}</small><small>{r.method||'Chưa rõ phương thức'}{r.term?` · ${r.term}`:''}</small>{!r.verified&&<small className="moving-warning">Hóa đơn chưa xác minh</small>}</td><td className="moving-amount"><strong>{invoice.amount==null?'Chưa tính':money(invoice.amount)}</strong></td><td className="moving-trace-cell"><button type="button" className="moving-toggle" aria-label={`Luồng phân bổ hóa đơn ${invoiceLabel(r)||r.payment}`} aria-expanded={isOpen} aria-controls={pathId} onClick={()=>setExpanded(value=>({...value,[invoice.id]:!isOpen}))}>Luồng<FlowIcon kind="chevron"/></button></td></tr>
-      <tr className="moving-history-row" hidden={!isOpen}><td colSpan={4}>
-       <div className="moving-history" id={pathId}>
-        <p className="moving-history-title"><strong>Lịch sử phân bổ</strong><span> · Hóa đơn {invoiceLabel(r)||r.payment}</span></p>
-        {invoice.amount!==null&&Math.abs(invoice.amount-r.amount)>1&&<p className="moving-partial">Giá trị hóa đơn gốc: {money(r.amount)} ₫ · Phân bổ vào CT này: {money(invoice.amount)} ₫</p>}
-        {invoice.paths.map((steps:any[],i:number)=>path(invoice,steps,i))}
-        {invoice.warnings.map((warning:string)=><p className="moving-warning" key={warning}>{warning}</p>)}
-       </div>
-      </td></tr>
-     </tbody>;
-    })}</table></div>}
-    {data.pending.length>0&&<div className="moving-pending"><h5>Phân bổ chờ xác minh</h5><p>Chưa đủ hóa đơn gốc · chưa cộng vào tổng có căn cứ.</p><div className="moving-scroll"><table className="moving-table moving-pending-table"><thead><tr><th>Ngày chuyển</th><th>Từ mã CT / DEP</th><th>CT nhận tiền</th><th className="moving-amount">Tiền Transfer</th><th>Căn cứ</th></tr></thead><tbody>{data.pending.map((e:any)=><tr key={JSON.stringify([e.payment,e.from,e.to])}><td>{e.dateBasis==='period-end'?'Upgrade theo kỳ · chưa có ngày':date(e.date)}</td><td>{doc(e.from,true)}</td><td>{doc(e.to,true)}</td><td className="moving-amount">{money(e.amount)}</td><td><TraceEvidence refs={e.refs}/></td></tr>)}</tbody></table></div></div>}
-    {!data.incoming.length&&<p className="moving-empty">Chưa có dòng chuyển vào trong nguồn đang dùng.</p>}
-    <footer className="moving-footer"><FlowIcon kind="swap"/><span>Chuyển nội bộ · <strong>Không cộng lại vào tổng thu</strong></span></footer>
+   <section className="payment-ledger" aria-label="Moving-in · Phân bổ vào hợp đồng">
+    <header className="payment-ledger-head"><h4>Phân bổ vào hợp đồng</h4><span>{ledger.count} dòng · CT nhận tiền {doc(data.ct,true)}</span></header>
+    {ledger.count>0?<div className="payment-ledger-scroll"><table className="payment-ledger-table">
+     <thead><tr><th rowSpan={2}>Center</th><th rowSpan={2}>Contract/Deposit No</th><th colSpan={7}>Payment Details</th><th rowSpan={2}>Group KOC</th><th rowSpan={2}>Final Price</th><th rowSpan={2}>Total</th><th rowSpan={2}>Phân bổ vào CT</th></tr>
+      <tr><th>Payment Code</th><th>Related Contract/Deposit</th><th>Payment Date</th><th>Payment Type</th><th>Invoice No</th><th>Amount</th><th>Status</th></tr></thead>
+     <tbody>{ledger.groups.flatMap((g:any,gi:number)=>g.rows.map((r:any,i:number)=>{const span=g.rows.length,allocation=(r:any)=>{const a=r.allocation;
+     if(a.state==='counted')return a.amount==null?<span className="ledger-note" title="Nguồn tiền trộn nhiều hóa đơn; tổng vẫn tính theo phân bổ đã xác nhận">Chưa tách</span>:<strong>{money(a.amount)}</strong>;
+     if(a.state==='unverified')return <span className="ledger-warning">Chưa xác minh</span>;
+     if(a.state==='pending')return <span className="ledger-warning">Chờ hóa đơn gốc</span>;
+     if(a.state==='internal')return <span className="ledger-note">Chuyển nội bộ</span>;
+     return <span className="ledger-note" title="Không phân bổ vào CT này">—</span>;};
+      return <tr key={r.key} className={[gi%2?'ledger-alt':'',g.master?'ledger-master':'',i===0?'ledger-first':''].filter(Boolean).join(' ')} data-invoice={r.receipt?.id}>
+       {i===0&&<td rowSpan={span}>{g.center??'—'}</td>}
+       {i===0&&<td rowSpan={span} className="ledger-doc">{doc(g.contract,true)}{g.master&&<small>Contract tổng</small>}</td>}
+       <td className="ledger-code"><span>{r.payment??'—'}</span>{r.kind==='move'?<TraceEvidence refs={r.refs}/>:r.refs.length?<SourceRefs refs={r.refs}/>:null}</td>
+       <td className="ledger-doc">{r.related?doc(r.related,true):''}</td>
+       <td className="ledger-date">{r.periodEnd?'Upgrade theo kỳ · chưa có ngày':r.date==null?'—':date(r.date)}</td>
+       <td>{r.type}{r.receipt?.method&&<small>{r.receipt.method}{r.receipt.term?` · ${r.receipt.term}`:''}</small>}</td>
+       <td>{r.kind==='move'?'':<InvoiceEvidence payment={r.receipt}/>}</td>
+       <td className="numeric">{r.amount==null?'Chưa tính':money(r.amount)}</td>
+       <td>{r.status??<span className="ledger-warning">{r.kind==='move'?'Chưa đủ hóa đơn':'Chưa xác minh'}</span>}</td>
+       {i===0&&<td rowSpan={span}>{g.groupKoc??''}</td>}
+       {i===0&&<td rowSpan={span} className="numeric">{g.finalPrice==null?'':money(g.finalPrice)}</td>}
+       {i===0&&<td rowSpan={span} className="numeric">{g.totalHours??''}</td>}
+       <td className="numeric ledger-allocation">{allocation(r)}</td>
+      </tr>;}))}</tbody>
+     <tfoot><tr><td colSpan={12}><span>Total · Tổng tiền Contract theo hóa đơn đã đóng: {money(ledger.total)} ₫{!ledger.complete&&<small> · chưa tính đủ, còn dòng chờ hóa đơn / chưa xác minh</small>}</span></td><td className="numeric">{money(ledger.total)}</td></tr></tfoot>
+    </table></div>:<p className="payment-ledger-empty">Chưa có hóa đơn hoặc dòng chuyển vào trong nguồn đang dùng.</p>}
+    <p className="evidence-caption payment-ledger-note">Thu trực tiếp {money(ledger.direct)} + phân bổ vào {money(ledger.allocated)} = <strong>{money(ledger.total)}</strong>. Mỗi hóa đơn đã đóng chỉ cộng một lần; dòng Deposit to contract / Transfer / Upgrade là chuyển nội bộ để truy vết, không cộng lại vào tổng thu.</p>
+    {data.invoices.length>0&&<details className="payment-ledger-flows"><summary>Luồng phân bổ theo hóa đơn ({data.invoices.length})</summary>{data.invoices.map((invoice:any)=>{const r=invoice.receipt;
+     return <div className="payment-ledger-flow" key={invoice.id} data-invoice={invoice.id}>
+      <p className="moving-history-title"><strong>Hóa đơn {invoiceLabel(r)||r.payment}</strong><span> · {r.contract} · {invoice.amount==null?'Chưa tách':money(invoice.amount)+' ₫'}</span></p>
+      {invoice.amount!==null&&Math.abs(invoice.amount-r.amount)>1&&<p className="moving-partial">Giá trị hóa đơn gốc: {money(r.amount)} ₫ · Phân bổ vào CT này: {money(invoice.amount)} ₫</p>}
+      {invoice.paths.map((steps:any[],i:number)=>path(invoice,steps,i))}
+      {invoice.warnings.map((warning:string)=><p className="moving-warning" key={warning}>{warning}</p>)}
+     </div>;})}</details>}
    </section>
    <section className="moving-card moving-out" aria-label="Moving-out · Chuyển ra khỏi CT">
     <header className="moving-header"><span className="moving-header-icon"><FlowIcon kind="out"/></span><h4>Chuyển ra khỏi hợp đồng</h4><span className="moving-count">{data.outgoing.length} lần chuyển</span></header>

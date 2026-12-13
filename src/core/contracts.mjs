@@ -94,12 +94,12 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
    return {id:d.id,payment:d.payment,contract:d.contract,ct,date:d.date,vat:d.vat,amount:d.amount,allocated,
     ...Object.fromEntries(['invoiceNumber','invoiceDate','invoiceAmount','eInvoiceKey','invoiceSource','hubURL'].filter(k=>data.receiptMeta?.[d.payment]?.[k]!=null).map(k=>[k,data.receiptMeta[d.payment][k]])),
     method:r?raw['AH'+r]??null:data.receiptMeta?.[d.payment]?.method??null,term:r?raw['AJ'+r]??null:data.receiptMeta?.[d.payment]?.term??null,refs:d.refs,
-    cells:{H:null,I:null,J:null},verified:invoiceEligible(d)};
+    cells:{H:null,I:null,J:null},verified:invoiceEligible(d),...ledgerFields(raw,r)};
   });
   for(const member of members)if(!receipts.some(d=>d.payment===member.id)){
    const r=member.rawRow;
    receipts.push({id:`raw:${member.id}`,payment:member.id,contract:raw['E'+r],ct,date:raw['O'+r],vat:raw['P'+r],amount:raw['AF'+r]??null,allocated:null,
-    method:raw['AH'+r]??null,term:raw['AJ'+r]??null,refs:[{file:data.source,sheet:data.importInfo?.sheetName??'RAW_REPORT',row:data.sourceRows?.[r]??r}],cells:{H:null,I:null,J:null},verified:false});
+    method:raw['AH'+r]??null,term:raw['AJ'+r]??null,refs:[{file:data.source,sheet:data.importInfo?.sheetName??'RAW_REPORT',row:data.sourceRows?.[r]??r}],cells:{H:null,I:null,J:null},verified:false,...ledgerFields(raw,r)});
    if(ct)warnings.push(`Chưa xác minh chứng từ thu ${member.id} trong nguồn tiền`);
   }
   receipts.sort((a,b)=>a.date-b.date||a.payment.localeCompare(b.payment));
@@ -126,6 +126,14 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
  });
 }
 
+// PaymentList columns shown in the Hub-style payment ledger. Display only:
+// funding still comes from invoice eligibility and the transfer evidence.
+function ledgerFields(raw,r){
+ if(r==null)return {};
+ const n=v=>typeof v==='number'&&Number.isFinite(v)?v:null,t=v=>v==null?null:String(v).trim()||null;
+ const before=n(raw['AC'+r]),finalPrice=before!==null&&before>0?before-(n(raw['AD'+r])??0)-(n(raw['AE'+r])??0):null;
+ return {center:t(raw['B'+r]),paymentType:t(raw['F'+r]),status:t(raw['I'+r]),groupKoc:t(raw['X'+r]),finalPrice,totalHours:n(raw['AG'+r])};
+}
 export class ContractEngine{
  constructor(data){this.data=data;this.groups=new Map(data.contractGroups.map(g=>[g.id,g]));this.engine=new WorkbookEngine(data);this.patches=new Map();}
  setPatches(patches){this.patches=new Map(Object.entries(patches));}
