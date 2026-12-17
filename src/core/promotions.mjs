@@ -82,8 +82,13 @@ export function discountPolicyMatch(label,date,regime){
   }
  }
  if(siblingAddon&&period&&period!=='september'&&!programIds.includes('ref-q4'))programIds.push('ref-q4');
+ // A referral label that only gives study weeks ("Tặng 2 tuần") carries no
+ // money. It cannot block the cash discount of the other offers; its hours
+ // still need their own approved rule.
+ const giftWeeks=/\b(?:tang|gift|bonus)\s+(\d{1,2})\s*(?:tuan|weeks?)\b/.exec(text);
+ const weekGift=kind==='referral'&&giftWeeks&&!awarded&&!prefix&&!cash&&!/\d\s*%|\bvnd\b|\btrieu\b|\bnghin\b|\bgiam\b/.test(text)?Number(giftWeeks[1]):null;
  if(sharedSepOct&&kind==='straight'&&typeof date==='number'&&date>=serial('2026-09-01')&&date<serial('2026-10-01'))programIds=['sep-bigbang'];
- return {keys,kind,period,ruleKey,programIds,issues,siblings,siblingAddon,monthAddon,addonMonths,sharedSepOct};
+ return {keys,kind,period,ruleKey,programIds,issues,siblings,siblingAddon,monthAddon,addonMonths,sharedSepOct,...(weekGift>0?{weekGift}:{})};
 }
 
 // Validate each offer against policy keys, not the PaymentList observation

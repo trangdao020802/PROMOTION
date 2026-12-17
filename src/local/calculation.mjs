@@ -60,14 +60,14 @@ class IndependentCalculator{
    const base=/học bổng (đồng hành|ghi danh)|new price 2026.*(đồng hành|ghi danh)/i.test(label)&&pricing.phase==='base'||typedOffer;
    const september=pricing.policyKey==='BBSEP26_CASH';
    const special=/Special (?:30%|Support)/i.test(label)&&between(cells.D,'2026-06-24','2026-12-31');
-   const supported=terms.length<=4&&(typedOffer||matches.every((m,i)=>!!m.ruleKey||/học bổng (đồng hành|ghi danh)|Special (?:30%|Support)|Big Bang Sep|Flash Sale/i.test(terms[i])));
+   const supported=terms.length<=4&&(typedOffer||matches.every((m,i)=>!!m.ruleKey||m.weekGift>0||/học bổng (đồng hành|ghi danh)|Special (?:30%|Support)|Big Bang Sep|Flash Sale/i.test(terms[i])));
    if(supported&&(base||september||special||matches.some(m=>m.ruleKey))){
     const cashOffer=base||september||special||matches.some(m=>m.kind==='cash');
     cells.N=special?Math.round(cells.M*.3):cashOffer?pricing.discount:0;
     cells.AL=special?'SPECIAL30':typedOffer?pricing.policyKey:base?'BASE2026':september?'BBSEP26_CASH':match.ruleKey||matches.find(m=>m.ruleKey)?.ruleKey||'OTHER';
     if(match.sharedSepOct&&pricing.phase==='base'&&match.kind==='straight')cells.AL='BBSEP26_STRAIGHT';
     if(match.sharedSepOct&&pricing.phase==='october'&&match.kind==='straight')cells.AL='OCT26_BASE';
-    for(const [i,m]of matches.entries())if(m.kind!=='sibling-cash')discountComponents.push({label:terms[i],ruleKey:m.ruleKey,kind:m.kind,amount:m.ruleKey==='BBSEP26_STRAIGHT'?cells.N:['months','straight','weeks'].includes(m.kind)?0:m.kind==='cash'?cells.N:null});
+    for(const [i,m]of matches.entries())if(m.kind!=='sibling-cash')discountComponents.push({label:terms[i],ruleKey:m.ruleKey,kind:m.kind,amount:m.ruleKey==='BBSEP26_STRAIGHT'?cells.N:['months','straight','weeks'].includes(m.kind)||m.weekGift>0?0:m.kind==='cash'?cells.N:null});
     const fixed=[...new Map(matches.filter(m=>m.kind==='sibling-cash').map(m=>[m.ruleKey,m])).values()];
     if(fixed.length>1){cells.N=null;checks.push('CHECK - NHIỀU MỨC GIẢM SIBLINGS TRONG CÙNG HỒ SƠ');}
     for(const m of fixed){
@@ -86,10 +86,12 @@ class IndependentCalculator{
     }
     if(matches.some(m=>m.kind==='referral')){
      const v=patch.verification,proven=v?.siblingRelationship==='yes'&&text(v.partnerContract)&&text(v.partnerStudentId)&&v.evidenceIds?.length&&dateSerial(v.ownFullDate)!==null&&dateSerial(v.partnerFullDate)!==null;
+     // Only a referral that is not a pure week gift may add money or months.
+     const award=matches.some(m=>m.kind==='referral'&&!(m.weekGift>0));
      if(!proven)checks.push('XÁC MINH - REFERRAL/SIBLING: bổ sung CT đối ứng, quan hệ, ngày full và minh chứng.');
      if(!/^new$/i.test(text(context.contractType)))checks.push('CHECK - REFERRAL CẦN NEW VÀ XÁC NHẬN');
-     else if([3,6,9].includes(Number(pricing.pkg))&&number(cells.N)&&(proven||reviewed('referral'))&&!fixed.length)cells.N+=pricing.layer===3?800000:1000000;
-     else if(proven||reviewed('referral'))awardMonths('referral',pricing.referral||0);
+     else if(award&&[3,6,9].includes(Number(pricing.pkg))&&number(cells.N)&&(proven||reviewed('referral'))&&!fixed.length)cells.N+=pricing.layer===3?800000:1000000;
+     else if(award&&(proven||reviewed('referral')))awardMonths('referral',pricing.referral||0);
     }
     if(/On Top 5%/i.test(label)){
      const v=patch.verification,proven=v?.evidenceIds?.length&&number(v.priorFees)&&v.priorFees>100000000;

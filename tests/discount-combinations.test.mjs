@@ -48,3 +48,8 @@ test('CSV source normalization preserves the complete semicolon-separated Paymen
  const csv='Payment code,Contract code,Student ID,Invoice date,Final payment invoice amount,Discount apply\nQA2610-PAY-003,QA2610-CT-003,QA-COMBO,10/10/2026,39635000,"'+label+'"';
  const rows=parseCsv(csv),map=autoMap(rows,'payment'),normalized=normalizeSheet(rows,'payment',map);assert.deepEqual(normalized.errors,[]);assert.equal(normalized.records[0].cells.AQ,label);
 });
+test('only a money-free referral that names study weeks is marked as a week gift',()=>{
+ assert.equal(discountPolicyMatch('Referral - Promotion Sep - Tặng 2 tuần',parseDate('2026-12-04')).weekGift,2);
+ for(const label of ['Referral - Promotion Sep','Referral - Giảm 1.000.000 - Tặng 2 tuần','Referral - Tặng 2 tháng','Sep/Oct 2026 - Tặng Tháng (TRẢ THẲNG) - All layer - Tặng 2 tuần (36 tháng chia đôi)'])
+  assert.equal(discountPolicyMatch(label,parseDate('2026-12-04')).weekGift,undefined,label);
+});

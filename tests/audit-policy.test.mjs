@@ -136,3 +136,19 @@ test('an approved 90% voucher for Times City calculates instead of falsely repor
   engine.setVouchers([{...v,...patch}]);r=calculate(engine);assert.notEqual(r.cells.CI,'OK');assert.equal(r.cells.O,null);assert.equal(r.cells.AF,'CHECK');
  }
 });
+test('a week-only referral gift does not block the sibling cash discount or the CALC amount due',()=>{
+ const label='2026 October - Promotion Discount - 36/36 siblings - From 06/10;Referral - Promotion Sep - Tặng 2 tuần;Sep/Oct 2026 - Tặng Tháng (TRẢ THẲNG) - All layer - Tặng 2 tuần (36 tháng chia đôi)';
+ const {engine}=fixture({pkg:'18 months siblings',hours:'3 hrs/week',label,method:'Bank transfer',term:'',when:'2026-12-04',gross:58050000,discount:17415000,net:40635000,totalHours:0});
+ const r=calculate(engine);assert.equal(r.cells.M,58050000);assert.equal(r.cells.N,17415000);assert.equal(r.cells.O,0);assert.equal(r.cells.Q,40635000);
+ assert.notEqual(r.cells.BO,'CHECK - DISCOUNT CHƯA CÓ RULE ĐẦY ĐỦ');assert.ok(r.reviewItems.some(i=>i.id==='referral'));
+ const reviewed=calculate(engine,{reviews:allReviews(r)});assert.equal(reviewed.cells.N,17415000);assert.equal(reviewed.cells.Q,40635000);
+ assert.equal(reviewed.cells.R,null); // the week gift still needs its own approved hour rule
+ const unknown=calculate(engine,{L:'2026 October - Promotion Discount - 36/36 siblings - From 06/10;Referral - Promotion Sep'});assert.equal(unknown.cells.N,null);
+});
+test('a week-only referral never adds the Q4 sibling cash amount on a 3/6/9-month course',()=>{
+ const {engine}=fixture({pkg:'6 months',label:'Q4 2026 Promotion Discount'});
+ const base=calculate(engine),approve=row=>calculate(engine,{L:row.cells.L,reviews:allReviews(row)});
+ const withGift=calculate(engine,{L:'Q4 2026 Promotion Discount;Referral - Promotion Sep - Tặng 2 tuần'});
+ assert.equal(typeof base.cells.N,'number');assert.equal(withGift.cells.N,base.cells.N);
+ assert.equal(approve(withGift).cells.N,base.cells.N);
+});
