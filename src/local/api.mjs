@@ -124,10 +124,10 @@ export async function localFetch(input,options={}){
   }
   if(path==='/api/datasets'&&method==='POST'){
    const problem=validateBundle(body.bundle);if(problem)throw fail(problem);
-   if(!Array.isArray(body.fileIds)||body.fileIds.length>8)throw fail('Danh sách file gốc không hợp lệ.');
+   if(!Array.isArray(body.fileIds)||body.fileIds.some(id=>typeof id!=='string'))throw fail('Danh sách file gốc không hợp lệ.');
    for(const s of body.bundle.sources)if(!await get('files',body.fileIds[s.fileIndex]))throw fail('Cần lưu đủ từng file gốc trước khi lưu bộ nguồn.');
    const origins=body.origins??[],parents=new Set();
-   if(!Array.isArray(origins)||origins.length>12||origins.length&&origins.length!==body.bundle.sources.length)throw fail('Danh sách nguồn kết hợp không hợp lệ.');
+   if(!Array.isArray(origins)||origins.length&&origins.length!==body.bundle.sources.length)throw fail('Danh sách nguồn kết hợp không hợp lệ.');
    const originKeys=new Set(),reusedDatasets=new Map();
    for(const origin of origins){
     const source=body.bundle.sources.find(s=>s.key===origin.key);

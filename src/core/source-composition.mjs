@@ -33,8 +33,7 @@ export function prepareSourceSheets(incoming=[],saved=[]) {
  };
  for(const source of saved)add(source,true);
  for(const source of incoming)add(source,false);
- if(fileRefs.length>8)throw Error('Bộ kết hợp vượt 8 file gốc. Bỏ chọn sheet không cần dùng hoặc chia thành đợt nhỏ hơn.');
- if(sheets.length>12)throw Error('Bộ kết hợp vượt 12 sheet. Bỏ chọn nguồn không cần dùng.');
+ // Any number of files and sheets can be combined; the row and size checks of the bundle still apply.
  return {sheets,fileRefs,origins};
 }
 export function hubReportPlan(month,history=0,reports=['transfer','export','payment']) {

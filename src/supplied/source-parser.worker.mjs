@@ -1338,7 +1338,7 @@ import {prepareSourceSheets} from '../core/source-composition.mjs';
   function Ae(e2, t2) {
     let n2 = [], r2 = [], i2 = new Set(e2.map((e3) => e3.role));
     for (let e3 of Object.keys(be)) i2.has(e3) || n2.push({ row: 0, message: `Thiếu ${be[e3]}.` });
-    e2.length > 12 && n2.push({ row: 0, message: `Tối đa 12 sheet nguồn trong một đợt.` }), (!t2.from || !t2.to || q(t2.from) === null || q(t2.to) === null || q(t2.from) > q(t2.to)) && n2.push({ row: 0, message: `Chọn khoảng ngày tra soát hợp lệ.` });
+    (!t2.from || !t2.to || q(t2.from) === null || q(t2.to) === null || q(t2.from) > q(t2.to)) && n2.push({ row: 0, message: `Chọn khoảng ngày tra soát hợp lệ.` });
     for (let t3 of e2) for (let e3 of t3.errors ?? []) n2.push({ ...e3, message: `${t3.fileName} / ${t3.sheetName}: ${e3.message}` });
     if (n2.length) return { bundle: null, errors: n2, warnings: r2 };
     let a2 = Math.floor(q(t2.to)), o2 = Math.floor(q(t2.from)), s2 = [], c2 = e2.filter((e3) => e3.role === `payment`).flatMap((e3) => e3.records.map((t3) => ({ ...t3, sourceKey: e3.key }))), l2 = /* @__PURE__ */ new Map(), u2 = /* @__PURE__ */ new Set(), d2 = [], f2 = 0;
@@ -1375,10 +1375,10 @@ import {prepareSourceSheets} from '../core/source-composition.mjs';
   }
   function je(e2) {
     if (!e2 || e2.kind !== `source-bundle-v1` || Object.keys(e2).some((e3) => ![`kind`, `scope`, `cutoff`, `records`, `cash`, `transfers`, `exports`, `sources`].includes(e3))) return `Bộ nguồn không hợp lệ.`;
-    if (!Array.isArray(e2.sources) || !e2.sources.length || e2.sources.length > 12) return `Cần từ 3 đến 12 sheet nguồn.`;
+    if (!Array.isArray(e2.sources) || !e2.sources.length) return `Cần ít nhất một sheet nguồn.`;
     let t2 = /* @__PURE__ */ new Set(), n2 = /* @__PURE__ */ new Set();
     for (let r3 of e2.sources) {
-      if (!r3 || Object.keys(r3).some((e3) => ![`key`, `fileIndex`, `fileName`, `sheetName`, `role`, `rowCount`, `headerRow`, `fileId`, `fileHash`].includes(e3)) || typeof r3.key != `string` || !X(r3.key) || t2.has(r3.key) || !Object.hasOwn(be, r3.role) || !Number.isSafeInteger(r3.fileIndex) || r3.fileIndex < 0 || r3.fileIndex >= 8 || typeof r3.fileName != `string` || r3.fileName.length > 180 || typeof r3.sheetName != `string` || !r3.sheetName || r3.sheetName.length > 150 || !Number.isSafeInteger(r3.rowCount) || r3.rowCount < 0 || r3.rowCount > 1e5 || !Number.isSafeInteger(r3.headerRow) || r3.headerRow < 1 || r3.headerRow > 100) return `Thông tin file/sheet nguồn không hợp lệ.`;
+      if (!r3 || Object.keys(r3).some((e3) => ![`key`, `fileIndex`, `fileName`, `sheetName`, `role`, `rowCount`, `headerRow`, `fileId`, `fileHash`].includes(e3)) || typeof r3.key != `string` || !X(r3.key) || t2.has(r3.key) || !Object.hasOwn(be, r3.role) || !Number.isSafeInteger(r3.fileIndex) || r3.fileIndex < 0 || typeof r3.fileName != `string` || r3.fileName.length > 180 || typeof r3.sheetName != `string` || !r3.sheetName || r3.sheetName.length > 150 || !Number.isSafeInteger(r3.rowCount) || r3.rowCount < 0 || r3.rowCount > 1e5 || !Number.isSafeInteger(r3.headerRow) || r3.headerRow < 1 || r3.headerRow > 100) return `Thông tin file/sheet nguồn không hợp lệ.`;
       t2.add(r3.key), n2.add(r3.role);
     }
     if (Object.keys(be).some((e3) => !n2.has(e3))) return `Cần đủ Export, PaymentList và Transfer.`;
@@ -1433,7 +1433,7 @@ import {prepareSourceSheets} from '../core/source-composition.mjs';
       }
       if (t2 === `read`) {
         let t3 = ++Ie, r2 = e2.files;
-        if (Fe = [], !r2.length || r2.length > 8) throw Error(`Chọn từ 1 đến 8 file.`);
+        if (Fe = [], !r2.length) throw Error(`Chọn ít nhất 1 file nguồn.`);
         let i2 = [];
         for (let e3 = 0; e3 < r2.length; e3++) {
           let a2 = r2[e3];

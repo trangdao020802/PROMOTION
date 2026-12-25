@@ -36,6 +36,14 @@ test('tampered rows, foreign file references and unchecked history are rejected 
   const response=await api('/api/datasets',{method:'POST',body:JSON.stringify(body)});assert.equal(response.status,400);assert.equal(qa.stores.datasets.size,1);assert.equal(qa.stores.settings.get('current').datasetId,dataset.id);
  }
 });
+test('a batch combined from more than 8 saved files and 12 sheets is saved',async()=>{
+ const {qa,api}=await setup(),extra=Array.from({length:4},(_,i)=>sourceFixture('more-'+i));
+ for(const d of extra){qa.stores.datasets.set(d.id,d);d.fileIds.forEach((id,i)=>qa.stores.files.set(id,{id,name:d.bundle.sources[i].fileName,blob:new Blob(['source'])}));}
+ const all=[...qa.stores.datasets.values()],prepared=prepareSourceSheets([],all.flatMap(d=>selectReusableSources(reusableSources(d),['p','e','t']))),result=buildBundle(prepared.sheets,all[0].bundle.scope);
+ assert.equal(prepared.fileRefs.length,15);assert.deepEqual(result.errors,[]);
+ const response=await api('/api/datasets',{method:'POST',body:JSON.stringify({bundle:result.bundle,fileIds:prepared.fileRefs.map(r=>r.id),origins:prepared.origins})}),saved=await response.json();
+ assert.equal(response.status,200,JSON.stringify(saved));assert.equal(qa.stores.settings.get('current').datasetId,saved.dataset.id);
+});
 test('an interrupted save keeps the current dataset and original edits intact',async()=>{
  const {qa,dataset,body,api}=await setup();qa.failStore='datasets';
  const response=await api('/api/datasets',{method:'POST',body:JSON.stringify(body)});assert.equal(response.ok,false);assert.equal(qa.stores.settings.get('current').datasetId,dataset.id);assert.equal(qa.stores.datasets.size,1);assert.equal([...qa.stores.edits.values()][0].version,4);

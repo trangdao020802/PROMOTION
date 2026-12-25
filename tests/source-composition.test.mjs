@@ -40,9 +40,19 @@ test('conflicting saved or refreshed payments and Export snapshots block saving'
  prepared=prepareSourceSheets([], [...selected(a),...selected(b)]);result=buildBundle(prepared.sheets,a.bundle.scope);
  assert.equal(result.bundle,null);assert.ok(result.errors.some(e=>/Export có CT/.test(e.message)));
 });
-test('source limits and missing selected roles are reported before save',()=>{
+test('missing selected roles are reported before save',()=>{
  const d=sourceFixture();assert.equal(preview(d,selected(d).filter(s=>s.role!=='transfer')).bundle,null);
- assert.throws(()=>prepareSourceSheets([],Array.from({length:9},(_,i)=>({...selected(d)[0],fileId:'file'+i}))),/8 file/);
+});
+test('any number of files and sheets can be combined into one batch',()=>{
+ const batches=Array.from({length:5},(_,i)=>sourceFixture('batch-'+i));
+ const prepared=prepareSourceSheets([],batches.flatMap(d=>selected(d))),result=buildBundle(prepared.sheets,batches[0].bundle.scope);
+ assert.equal(prepared.fileRefs.length,15);assert.equal(prepared.sheets.length,15);
+ assert.deepEqual(result.errors,[]);assert.equal(validateBundle(result.bundle),null);
+ assert.equal(result.bundle.sources.length,15);assert.equal(Math.max(...result.bundle.sources.map(s=>s.fileIndex)),14);
+ assert.equal(result.bundle.records.length,1);assert.equal(result.summary.copies,4);
+ const fresh=Array.from({length:10},(_,i)=>({...reusableSources(batches[0])[0],fileIndex:i,fileName:'payment-'+i+'.csv'}));
+ const mixed=prepareSourceSheets(fresh,selected(batches[1]).filter(s=>s.role!=='payment'));
+ assert.equal(mixed.fileRefs.length,12);assert.deepEqual(buildBundle(mixed.sheets,batches[0].bundle.scope).errors,[]);
 });
 test('Hub reads only the chosen reports and does not add historical months unless requested',()=>{
  assert.deepEqual(hubReportPlan('2026-11',0,['payment']),[{report:'payment',month:'2026-11'}]);
