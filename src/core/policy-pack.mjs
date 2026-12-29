@@ -70,7 +70,7 @@ export function validatePolicyRows(rows){
   if(scope.variant!=='weekly'&&scope.monthly!=null&&(!num(scope.monthly)||Math.abs(scope.monthly*scope.months-scope.gross)>1))e.push('giá tháng × tháng khác giá gốc');
   if(!Number.isInteger(scope.maxTerms)||scope.maxTerms<0||scope.maxTerms>36)e.push('kỳ trả góp');
   for(const k of ['straight','loyalty','referral'])if(!num(scope[k])||scope[k]<0||scope[k]>12)e.push(k+' (tháng tặng)');
-  if(scope.straightWeeks!==undefined&&(!num(scope.straightWeeks)||scope.straightWeeks<0||scope.straightWeeks>52))e.push('straightWeeks (tuần tặng trả thẳng)');
+  for(const [k,label]of [['straightWeeks','tuần tặng trả thẳng'],['referralWeeks','tuần tặng referral']])if(scope[k]!==undefined&&(!num(scope[k])||scope[k]<0||scope[k]>52))e.push(k+' ('+label+')');
   const a=day(scope.from),b=day(scope.to);if(a===null||b===null||!Number.isFinite(a)||!Number.isFinite(b)||b<a)e.push('ngày hiệu lực');
   if(!String(scope.source??'').trim()||!String(scope.approval??'').trim())e.push('nguồn / căn cứ duyệt');
   if(scope.discountLabels!=null&&(!Array.isArray(scope.discountLabels)||scope.discountLabels.some(s=>typeof s!=='string'||s.length>500)))e.push('nhãn Discount');
@@ -95,12 +95,12 @@ export function matchTypedPrice(policy,identity,date,context={}){
  if(rows.length!==1)return {gross:null,discount:null,issue:'CHECK - NHIỀU RULE CÙNG KHÓA / THỜI KỲ: '+identity.key,refs:rows.flatMap(r=>r.refs??[]),identity};
  const r=rows[0];
  const invalid=r.override?validatePolicyRows([r]):policyIdentityErrors(r);
- if(invalid.length)return {...r,pkg:r.packageKey??r.months,identity,months:identity.months,monthly:null,gross:null,discount:null,net:null,maxTerms:null,straight:null,straightWeeks:null,loyalty:null,referral:null,
+ if(invalid.length)return {...r,pkg:r.packageKey??r.months,identity,months:identity.months,monthly:null,gross:null,discount:null,net:null,maxTerms:null,straight:null,straightWeeks:null,loyalty:null,referral:null,referralWeeks:null,
   refs:r.refs??[{file:r.source,sheet:r.sheet??'Chính sách cập nhật',row:r.row??1}],issue:'CHECK - DÒNG GIÁ KHÔNG THỐNG NHẤT: '+invalid.join('; ')};
  if(r.variant==='weekly'&&/^new$/i.test(context.contractType??''))return {...r,gross:null,discount:null,identity,refs:r.refs??[],issue:'CHECK - GIÁ TUẦN CHỈ DÀNH CHO HỌC VIÊN CURRENT'};
  if(r.billingScope==='class'&&r.groupMin>1)return {...r,gross:null,discount:null,identity,refs:r.refs??[],issue:'CHECK - PREMIUM: giá nguồn là cho cả lớp '+r.groupMin+'–'+r.groupMax+' học viên. Bổ sung sĩ số và giá phân bổ cho một học viên; không lấy cả học phí lớp làm học phí của một CT.'};
  return {...r,pkg:r.packageKey??r.months,phase:r.regime??(date>=dateSerial('2026-10-06')?'q4':date>=dateSerial('2026-10-01')?'october':'base'),identity,
-  key:identity.key,straightWeeks:r.straightWeeks??0,refs:r.refs??[{file:r.source,sheet:r.sheet??'Chính sách cập nhật',row:r.row??1}],issue:r.issue??null,policyKey:r.policyKey??'TYPED_POLICY',net:r.gross-r.discount};
+  key:identity.key,straightWeeks:r.straightWeeks??0,referralWeeks:r.referralWeeks??0,refs:r.refs??[{file:r.source,sheet:r.sheet??'Chính sách cập nhật',row:r.row??1}],issue:r.issue??null,policyKey:r.policyKey??'TYPED_POLICY',net:r.gross-r.discount};
 }
 // Imported values are typed explicitly. Empty cells stay empty, including
 // missing XLSX formula caches; no eval() or transaction amount is involved.
@@ -111,6 +111,6 @@ export function normalizePolicyRow(r,defaults={}){
  const months=weekly?null:present(v.months)?numeric('months'):identity.months,optional=k=>present(v[k])?numeric(k):0;
  return {group:String(v.group??identity.group??'').toUpperCase(),year:numeric('year')??identity.year,layer:numeric('layer')??identity.layer,hours:numeric('hours')??identity.hours,variant:v.variant||identity.variant,
   packageKey:present(v.packageKey)?v.packageKey:weekly&&weeks>0?weeks+' WEEKS':identity.packageKey??months,months,...(weekly?{weeks:weeks>0?weeks:null}:{}),...(present(v.package)?{package:v.package}:{}),monthly:weekly?null:numeric('monthly'),gross:numeric('gross'),discount:numeric('discount'),maxTerms:numeric('maxTerms'),
-  straight:optional('straight'),straightWeeks:optional('straightWeeks'),loyalty:optional('loyalty'),referral:optional('referral'),from:v.from??'',to:v.to??'',center:v.center||'*',contractType:v.contractType||'*',
+  straight:optional('straight'),straightWeeks:optional('straightWeeks'),loyalty:optional('loyalty'),referral:optional('referral'),referralWeeks:optional('referralWeeks'),from:v.from??'',to:v.to??'',center:v.center||'*',contractType:v.contractType||'*',
   source:v.source||'',approval:v.approval||'',course:v.course||'',discountLabels:Array.isArray(v.discountLabels)?v.discountLabels:String(v.discountLabels||'').split(';').map(s=>s.trim()).filter(Boolean),conditions:v.conditions||'',...(v.totalHours?{totalHours:Number(v.totalHours)}:{})};
 }

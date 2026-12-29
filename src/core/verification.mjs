@@ -41,7 +41,10 @@ export function verificationMetadata(data,group,input,packageValue,patches=new M
  const q4=date>=rule.Z83&&date<rule.Z84+1&&!oldPolicyApproved;
  const ownPatch=patches.get(group.id)??{},label=own(ownPatch,'L')?ownPatch.L:group.cells.L;
  const policyMatch=discountPolicyMatch(label,date);
- const needsLoyalty=q4&&current&&!['straight','referral'].includes(policyMatch.kind)&&[18,24,36,'36 SPLIT'].includes(key)&&(policyMatch.period==='q4'||policyMatch.period==='october'||/Q4|Quý 4|From 06\/10|2026 October - Promotion/i.test(String(label??'')));
+ // 2027 (rows 24, 25, 42): the same 2/3/4 months, or 2 on the split package.
+ const long=[18,24,36,'36 SPLIT'].includes(key),loyaltyOffer=current&&long&&!['straight','referral'].includes(policyMatch.kind);
+ const y2027=date>=dateSerial('2027-01-01')&&date<dateSerial('2028-01-01');
+ const needsLoyalty=loyaltyOffer&&y2027&&policyMatch.period==='y2027'||loyaltyOffer&&q4&&(policyMatch.period==='q4'||policyMatch.period==='october'||/Q4|Quý 4|From 06\/10|2026 October - Promotion/i.test(String(label??'')));
  const missing=(message)=>{pending.push(message);let c=conditions.find(c=>c.id===conditionId);if(!c){c={id:conditionId,messages:[]};conditions.push(c);}c.messages.push(message);};
  let siblingVerified=false,loyaltyVerified=false,courseVerified=false;
  const partner=data.contractGroups.find(g=>g.kind==='contract'&&identifier(g.ct)===identifier(v.partnerContract)),partnerPatch=partner?patches.get(partner.id)??{}:{};

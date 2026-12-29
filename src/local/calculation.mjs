@@ -47,7 +47,7 @@ class IndependentCalculator{
   cells.AJ=pricing?.hours??null;cells.AK=pricing?.pkg??packageKey(cells.J);cells.AO=pricing?.phase==='q4'?'BBQ426':pricing?.phase==='october'?'OCT_BASE':pricing?.phase==='y2027'?'PRICE2027':'BASE2026';
   cells.M=pricing?.gross??null;cells.N=pricing?.short?pricing.discount:label&&label!=='0'?null:number(pricing?.gross)?0:null;cells.O=0;cells.S=pricing?(/installment/i.test(text(context.method))?pricing.maxTerms:0):null;cells.BD=pricing?.issue?.startsWith('XÁC MINH')?'OK':pricing?.issue??(pricing?'OK':/VTDH|vững tin/i.test([cells.H,cells.J,cells.L].join(' '))?'CHECK - VTDH CÓ POLICY RIÊNG':'CHECK - CHƯA CÓ RULE / ĐỦ ĐẦU VÀO');
   cells.AL=label&&label!=='0'?match.ruleKey||'OTHER':'NONE';cells.BO=match.issues[0]||'OK';cells.CH='OK';
-  let loyaltyMissing=false,straightMissing=false;const discountComponents=[],monthComponents=[],reviewDetails={};
+  let loyaltyMissing=false,straightMissing=false,referralPending='';const discountComponents=[],monthComponents=[],reviewDetails={};
   const awardMonths=(kind,months)=>{if(number(months)&&months>0)monthComponents.push({kind,months});};
   const regularOffers=discountOffers(label).filter(offer=>discountPolicyMatch(offer,cells.D).kind!=='weeks');
   const legacy=!hubActive&&regularOffers.length?legacyDiscountFor(pricing,regularOffers,context):null;
@@ -87,11 +87,25 @@ class IndependentCalculator{
     if(matches.some(m=>m.kind==='referral')){
      const v=patch.verification,proven=v?.siblingRelationship==='yes'&&text(v.partnerContract)&&text(v.partnerStudentId)&&v.evidenceIds?.length&&dateSerial(v.ownFullDate)!==null&&dateSerial(v.partnerFullDate)!==null;
      // Only a referral that is not a pure week gift may add money or months.
-     const award=matches.some(m=>m.kind==='referral'&&!(m.weekGift>0));
+     const award=matches.some(m=>m.kind==='referral'&&!(m.weekGift>0)),approved=proven||reviewed('referral');
      if(!proven)checks.push('XÁC MINH - REFERRAL/SIBLING: bổ sung CT đối ứng, quan hệ, ngày full và minh chứng.');
      if(!/^new$/i.test(text(context.contractType)))checks.push('CHECK - REFERRAL CẦN NEW VÀ XÁC NHẬN');
-     else if(award&&[3,6,9].includes(Number(pricing.pkg))&&number(cells.N)&&(proven||reviewed('referral'))&&!fixed.length)cells.N+=pricing.layer===3?800000:1000000;
-     else if(award&&(proven||reviewed('referral')))awardMonths('referral',pricing.referral||0);
+     else if(pricing.referralWeeks>0){
+      // Split package, B25: two weeks for the referred New student / Sibling New.
+      if(approved)monthComponents.push({kind:'referral',weeks:pricing.referralWeeks});
+      else referralPending='Chưa duyệt Referral / Sibling để chốt '+pricing.referralWeeks+' tuần tặng.';
+     }
+     else if(award&&pricing.phase==='y2027'&&!number(pricing.referral)){
+      // The 2027 sheet allows the combination but names no amount.
+      const issue='CHECK - REFERRAL/SIBLING 2027: bảng giá 2027 cho cộng Referral/Sibling nhưng chưa ghi mức thưởng cho gói này; cần căn cứ mức thưởng.';
+      checks.push(issue);referralPending='Chưa có mức thưởng Referral/Sibling 2027 cho gói này.';
+      if([3,6,9].includes(Number(pricing.pkg)))cells.N=null;
+     }
+     else if(award&&[3,6,9].includes(Number(pricing.pkg))){if(number(cells.N)&&approved&&!fixed.length)cells.N+=pricing.layer===3?800000:1000000;}
+     else if(award&&pricing.referral>0){
+      if(approved)awardMonths('referral',pricing.referral);
+      else referralPending='Chưa duyệt Referral / Sibling để chốt '+pricing.referral+' tháng tặng.';
+     }
     }
     if(/On Top 5%/i.test(label)){
      const v=patch.verification,proven=v?.evidenceIds?.length&&number(v.priorFees)&&v.priorFees>100000000;
@@ -146,7 +160,7 @@ class IndependentCalculator{
   if(number(cells.M)&&number(cells.N)&&number(cells.O)&&cells.N+cells.O>cells.M)checks.push('CHECK - TỔNG DISCOUNT VÀ GIFTCODE VƯỢT GIÁ GỐC: kiểm tra trùng học bổng hoặc sai cơ sở %.');
   cells.P=number(account.transferIn)?account.transferIn:0;
   cells.Q=number(cells.M)&&number(cells.N)&&number(cells.O)?Math.max(0,cells.M-cells.N-cells.O):null;
-  const hoursPending=[...invalidCash,...offerChecks.filter(message=>/^CHECK - SỐ THÁNG TẶNG KHÁC RULE/.test(message))];
+  const hoursPending=[...invalidCash,...offerChecks.filter(message=>/^CHECK - SỐ (?:THÁNG TẶNG|TUẦN TẶNG REFERRAL) KHÁC RULE/.test(message))];
   const weekOffers=discountOffers(label).map(label=>({label,...discountPolicyMatch(label,cells.D)})).filter(m=>m.kind==='weeks');
   if(weekOffers.length){
    // Keep the existing manual-policy id/scope so an approval already saved for
@@ -170,6 +184,7 @@ class IndependentCalculator{
   if(discountPending)hoursPending.push('Chưa đọc đủ chương trình Discount apply và tháng tặng của CT tổng.');
   if(!hubActive&&!legacy&&!customOffer&&discountOffers(label).some(offer=>{const item=discountPolicyMatch(offer,cells.D);return ['straight','months','referral'].includes(item.kind)&&(!item.ruleKey||item.issues.length);}))hoursPending.push('Nhãn tháng tặng chưa khớp quy tắc được xác minh.');
   if(loyaltyMissing)hoursPending.push('Chưa chốt điều kiện tháng loyalty.');
+  if(referralPending)hoursPending.push(referralPending);
   if(straightMissing)hoursPending.push('Chưa xác minh trả thẳng và ngày đóng đủ.');
   if(/SPLIT$/.test(String(pricing?.pkg))&&options.cells?.AT!=='YES'&&!reviewed('sibling')){hoursPending.push('Chưa đủ điều kiện gói sibling chia đôi.');checks.push('XÁC MINH - SIBLING: đối chiếu hai CT, hai học viên, quan hệ và ngày full cùng ngày.');}
   const courseHours=hubActive?{unit:pricing.unit,baseWeeks:pricing.weeks,weeklyHours:pricing.hours,baseMonths:pricing.months,factor:null,baseHours:hub.baseHours,bonusMonths:hub.giftMonths,bonusWeeks:hub.giftWeeks,extraHours:hoursPending.length?null:hub.extraHours,totalHours:hoursPending.length?null:hub.totalHours,components:hub.components.filter(c=>['months','weeks'].includes(c.kind)),pending:hoursPending}:courseHourTotals(pricing,monthComponents,data.policy.hourFactor,hoursPending);

@@ -142,7 +142,8 @@ test('a week-only referral gift does not block the sibling cash discount or the 
  const r=calculate(engine);assert.equal(r.cells.M,58050000);assert.equal(r.cells.N,17415000);assert.equal(r.cells.O,0);assert.equal(r.cells.Q,40635000);
  assert.notEqual(r.cells.BO,'CHECK - DISCOUNT CHƯA CÓ RULE ĐẦY ĐỦ');assert.ok(r.reviewItems.some(i=>i.id==='referral'));
  const reviewed=calculate(engine,{reviews:allReviews(r)});assert.equal(reviewed.cells.N,17415000);assert.equal(reviewed.cells.Q,40635000);
- assert.equal(reviewed.cells.R,null); // the week gift still needs its own approved hour rule
+ assert.equal(reviewed.cells.R,237); // 225 + 2 straight weeks + 2 referral weeks (B25), once approved
+ assert.equal(r.cells.R,null);
  const unknown=calculate(engine,{L:'2026 October - Promotion Discount - 36/36 siblings - From 06/10;Referral - Promotion Sep'});assert.equal(unknown.cells.N,null);
 });
 test('a week-only referral never adds the Q4 sibling cash amount on a 3/6/9-month course',()=>{

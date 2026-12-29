@@ -42,8 +42,10 @@ test('split, weekly, Summer and Premium keys must agree with their declared unit
 });
 test('week awards survive policy import and catalogue without becoming half a month',async()=>{
  const {POLICY_COLUMNS,policyTableRows,policyTemplateRows}=await import('../src/core/policy-import.mjs');
- const good=normalizePolicyRow({...base,straight:0,straightWeeks:2}),values=POLICY_COLUMNS.map(key=>good[key]??'');
- const imported=policyTableRows([POLICY_COLUMNS,values]);assert.deepEqual(validatePolicyRows(imported),[]);assert.equal(imported[0].straightWeeks,2);assert.equal(imported[0].straight,0);
+ const good=normalizePolicyRow({...base,straight:0,straightWeeks:2,referralWeeks:1}),values=POLICY_COLUMNS.map(key=>good[key]??'');
+ const imported=policyTableRows([POLICY_COLUMNS,values]);assert.deepEqual(validatePolicyRows(imported),[]);assert.equal(imported[0].straightWeeks,2);assert.equal(imported[0].straight,0);assert.equal(imported[0].referralWeeks,1);
+ // A policy file made before the referral-week column still imports.
+ const old=POLICY_COLUMNS.filter(key=>key!=='referralWeeks'),older=policyTableRows([old,old.map(key=>good[key]??'')]);assert.deepEqual(validatePolicyRows(older),[]);assert.equal(older[0].referralWeeks,0);
  assert.equal(policyTemplateRows()[0].length,policyTemplateRows()[1].length);
  const policy=mergePolicyPack(policyData(),{id:'qa-weeks',rows:imported}),price=priceFor({policy},cells,{group:'ATLS',contractType:'New'}),shown=buildPriceCatalogue(policy).find(r=>r.id.startsWith('update-qa-weeks-'));
  assert.equal(price.straightWeeks,2);assert.equal(shown.straightWeeks,2);assert.equal(shown.straight,0);

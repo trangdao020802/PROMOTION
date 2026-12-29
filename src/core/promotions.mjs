@@ -76,7 +76,18 @@ export function discountPolicyMatch(label,date,regime){
  // The 2027 sheet calls the long-package discount "Ưu đãi"; a 2027 label may
  // also say "Học bổng". Both are the schedule's cash discount, 2027 only.
  const kind2027=kind??(/\b(?:hoc bong|uu dai|scholarship)\b/.test(text)?'cash':null);
- const period=currentYear&&!issues.length?(q4||fromOctober?'q4':october?'october':september&&/\bbig\s*bang\b/.test(text)?'september':null):year2027&&!named2026&&!issues.length&&kind2027?'y2027':null;
+ // A referral label that only gives study weeks ("Tặng 2 tuần") carries no
+ // money. It cannot block the cash discount of the other offers.
+ const giftWeeks=/\b(?:tang|gift|bonus)\s+(\d{1,2})\s*(?:tuan|weeks?)\b/.exec(text);
+ const money=/\d\s*%|\bvnd\b|\btrieu\b|\bnghin\b|\bgiam\b/.test(text);
+ const weekGift=kind==='referral'&&giftWeeks&&!awarded&&!prefix&&!cash&&!money?Number(giftWeeks[1]):null;
+ // Referral labels often name no period. The Contract date selects the
+ // programme: Q4 rows 93-101, or 2027 row 24. Hub still lists the two-week
+ // gift as "Referral - Promotion Sep"; its quantity is checked per package.
+ const referralLabel=kind==='referral'&&!money&&(weekGift>0||!named2026)&&!issues.length;
+ const datedQ4=typeof date==='number'&&date>=serial('2026-10-06')&&date<serial('2027-01-01');
+ const referralPeriod=!referralLabel?null:currentYear&&datedQ4?'q4':year2027&&dated2027?'y2027':null;
+ const period=referralPeriod??(currentYear&&!issues.length?(q4||fromOctober?'q4':october?'october':september&&/\bbig\s*bang\b/.test(text)?'september':null):year2027&&!named2026&&!issues.length&&kind2027?'y2027':null);
  if(period)keys.unshift(period==='q4'?'Q4/2026':period==='october'?'October 2026':period==='y2027'?'2027':'September 2026');
  if(period==='y2027'&&!dated2027)issues.push('CHECK - ƯU ĐÃI 2027 NGOÀI THỜI KỲ: chỉ áp dụng cho CT từ 01/01/2027.');
  if(fromOctober)keys.push('From 06/10');
@@ -93,11 +104,6 @@ export function discountPolicyMatch(label,date,regime){
   }
  }
  if(siblingAddon&&period&&!['september','y2027'].includes(period)&&!programIds.includes('ref-q4'))programIds.push('ref-q4');
- // A referral label that only gives study weeks ("Tặng 2 tuần") carries no
- // money. It cannot block the cash discount of the other offers; its hours
- // still need their own approved rule.
- const giftWeeks=/\b(?:tang|gift|bonus)\s+(\d{1,2})\s*(?:tuan|weeks?)\b/.exec(text);
- const weekGift=kind==='referral'&&giftWeeks&&!awarded&&!prefix&&!cash&&!/\d\s*%|\bvnd\b|\btrieu\b|\bnghin\b|\bgiam\b/.test(text)?Number(giftWeeks[1]):null;
  if(sharedSepOct&&kind==='straight'&&typeof date==='number'&&date>=serial('2026-09-01')&&date<serial('2026-10-01'))programIds=['sep-bigbang'];
  return {keys,kind:period==='y2027'?kind2027:kind,period,ruleKey,programIds,issues,siblings,siblingAddon,monthAddon,addonMonths,sharedSepOct,...(weekGift>0?{weekGift}:{})};
 }

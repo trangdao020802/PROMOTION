@@ -12,7 +12,7 @@ const text=x=>String(x??'').trim();
 const key=x=>text(x).toUpperCase().replace(/\s+/g,' ');
 const metadata=(policy,course,hours,pkg)=>(policy.priceEvidence?.master??[]).filter(r=>key(r.course)===key(course)&&key(r.hours)===key(hours)&&key(r.package)===key(pkg));
 const kocNames=(meta,fallback)=>[...new Set(meta.map(m=>m.koc).filter(Boolean))].join(' / ')||fallback;
-const financial=['monthly','months','gross','discount','net','maxTerms','straight','straightWeeks','loyalty','referral'];
+const financial=['monthly','months','gross','discount','net','maxTerms','straight','straightWeeks','loyalty','referral','referralWeeks'];
 const iso=serial=>num(serial)?new Date(Date.UTC(1899,11,30)+serial*86400000).toISOString().slice(0,10):null;
 function calculated(policy,inputs){
  const result=priceFor({policy},inputs.cells,inputs.context),identity=result?.identity??pricingIdentity(inputs.cells.H,inputs.cells.I,inputs.cells.J,inputs.context);
@@ -72,8 +72,8 @@ export function buildPriceCatalogue(policy){
 }
 export function policyRuleCatalogue(policy,prices=buildPriceCatalogue(policy)){
  const months=n=>num(n)?'+'+n+' tháng':'chưa xác định';
- const straight=r=>r.straightWeeks>0?(r.straight>0?months(r.straight)+' + ':'')+'+'+r.straightWeeks+' tuần':months(r.straight);
-  return [...prices.filter(r=>!r.hubConfig).map(r=>({...r,id:'rule-'+r.id,ruleKey:[r.regime,r.pricingKey??[r.layer,r.hours,r.packageKey].join('|')].join('|'),benefit:`Giảm ${num(r.discount)?r.discount.toLocaleString('vi-VN')+' VND':'chưa xác định'}; trả thẳng ${straight(r)}; loyalty tối đa ${months(r.loyalty)}; referral ${months(r.referral)} theo điều kiện.`,conditions:r.conditions??r.issue??'Cần chính sách đúng khóa/gói và kỳ hiệu lực.',stacking:r.stacking??policy.policyRegister?.stacking?.[r.regime]??'Theo chính sách của từng kỳ.'})),...(policy.policyRegister?.rules??[]),...configuredHubRuleRows(policy.hubPriceConfig)];
+ const gift=(n,weeks)=>weeks>0?(n>0?months(n)+' + ':'')+'+'+weeks+' tuần':months(n);
+  return [...prices.filter(r=>!r.hubConfig).map(r=>({...r,id:'rule-'+r.id,ruleKey:[r.regime,r.pricingKey??[r.layer,r.hours,r.packageKey].join('|')].join('|'),benefit:`Giảm ${num(r.discount)?r.discount.toLocaleString('vi-VN')+' VND':'chưa xác định'}; trả thẳng ${gift(r.straight,r.straightWeeks)}; loyalty tối đa ${months(r.loyalty)}; referral ${gift(r.referral,r.referralWeeks)} theo điều kiện.`,conditions:r.conditions??r.issue??'Cần chính sách đúng khóa/gói và kỳ hiệu lực.',stacking:r.stacking??policy.policyRegister?.stacking?.[r.regime]??'Theo chính sách của từng kỳ.'})),...(policy.policyRegister?.rules??[]),...configuredHubRuleRows(policy.hubPriceConfig)];
 }
 export function hubPriceCatalogue(policy,sources=[]){
  return sources.filter(s=>validateHubPolicy(s.hubPolicy)).flatMap(source=>{

@@ -16,7 +16,7 @@ const between=(d,a,b)=>number(d)&&d>=dateSerial(a)&&d<dateSerial(b)+1;
 export function priceFor(data,cells,context={}){
  const selected=selectPrice(data,cells,context)??{issue:'CHECK - CHƯA CÓ RULE / ĐỦ ĐẦU VÀO'};
  const identity=selected.identity??pricingIdentity(cells.H,cells.I,cells.J,context),phase=PRICE_PHASES[selected.regime??selected.phase];
- const result={hours:identity.hours,layer:identity.layer,pkg:identity.packageKey,months:identity.months,monthly:null,gross:null,discount:null,net:null,maxTerms:null,straight:null,straightWeeks:null,loyalty:null,referral:null,from:phase?.from??null,to:phase?.to??null,
+ const result={hours:identity.hours,layer:identity.layer,pkg:identity.packageKey,months:identity.months,monthly:null,gross:null,discount:null,net:null,maxTerms:null,straight:null,straightWeeks:null,loyalty:null,referral:null,referralWeeks:null,from:phase?.from??null,to:phase?.to??null,
   ...selected,identity,key:selected.key??identity.key};
  result.unit=identity.unit;result.weeks=identity.weeks;
  if(identity.variant==='weekly'){result.months=null;result.monthly=null;result.unitPrice=number(result.gross)&&identity.weeks>0?result.gross/identity.weeks:null;}
