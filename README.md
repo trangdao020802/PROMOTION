@@ -5,9 +5,9 @@ Bộ tính dùng sheet **New price from 1st Jan 2027** (file 29.12.26) cho CT c�
 - Giá tháng giữ như 2026. Gói 36 / 24 tháng giảm 23% / 20%. Gói 18 / 12 tháng giảm 10.000.000 / 4.000.000 VND với lớp 4 giờ, 7.500.000 / 3.000.000 VND với lớp Mẫu giáo 3 giờ. Trả góp tối đa 12 / 12 / 9 / 6 tháng.
 - Gói 9 / 6 / 3 tháng tính theo giá tháng, không có ưu đãi, trả thẳng.
 - Trả thẳng gói 12–36 tháng tặng 1 tháng. Học viên hiện tại đã đóng tối thiểu 30 triệu được tặng 4 / 3 / 2 tháng cho gói 36 / 24 / 18 tháng, sau khi xác minh như Q4.
-- Giá áp dụng cho Course Fee `ATLS - New Price 2026 - Layer N` và `ATLS - New Price 2027 - Layer N`. Có 84 dòng trong Bảng giá chung / RULE, chọn kỳ *Học phí từ 01/01/2027*.
+- Giá áp dụng cho Course Fee `ATLS - New Price 2026 - Layer N` và `ATLS - New Price 2027 - Layer N`. Có 96 dòng trong Bảng giá chung / RULE, chọn kỳ *Học phí từ 01/01/2027*.
 - Nhãn Discount apply ghi 2027, hoặc không ghi năm trên CT năm 2027 (ví dụ `Promotion Discount`, `Ưu đãi`, `Học bổng`, `Tặng tháng (TRẢ THẲNG)`), được tính theo bảng 2027. Nhãn chương trình 2026 (Q4, October, Sep, Big Bang) trên CT năm 2027 báo *CHECK - NGOÀI THỜI KỲ DISCOUNT*. Nhãn 2027 trên CT năm 2026 cũng bị báo như vậy.
-- **Gói 36 tháng chia đôi năm 2027 chưa tính:** đoạn B25 của sheet 2027 vẫn ghi giảm 30% (chép từ sheet Q4), khác mức 23% của gói 36 tháng trong bảng. CT loại này báo *CHECK - GÓI CHIA ĐÔI 2027* cho đến khi mức giảm được xác nhận.
+- **Gói 36 tháng chia đôi** (hai con ruột đóng full 36 tháng cùng ngày): mỗi con giảm 23% trên đơn giá gói 36 tháng × 18 tháng, trả góp tối đa 12 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần. Mức 23% là mức của khối *Có trả góp* trong bảng, đã được xác nhận; đoạn B25 của sheet ghi 30% là chữ chép từ sheet Q4. Gói chia đôi khác (18 / 24 tháng) không có trong sheet 2027, nên báo *CHECK - GÓI CHIA ĐÔI 2027*.
 
 ## Học phí tháng 12/2026
 

@@ -367,7 +367,7 @@
         "Áp dụng từ 01/01/2027 với học viên mới và hiện tại, 3 Layer, lớp Mẫu giáo 3 giờ/tuần và Thiếu nhi/Thiếu niên 4 giờ/tuần.",
         "Trả thẳng gói 12–36 tháng được tặng 1 tháng.",
         "Học viên hiện tại đã đóng tối thiểu 30 triệu được tặng 4 / 3 / 2 tháng khi đóng gói 36 / 24 / 18 tháng.",
-        "Gói 36 tháng chia đôi chưa áp dụng: đoạn mô tả trong sheet 2027 ghi giảm 30%, khác mức 23% của gói 36 tháng trong bảng."
+        "Gói 36 tháng chia đôi: hai con ruột đóng full 36 tháng cùng một ngày; mỗi con giảm 23% trên đơn giá gói 36 tháng × 18 tháng, trả góp tối đa 12 tháng. Trả thẳng mỗi con tặng 2 tuần, học viên hiện tại trên 30 triệu tặng 2 tháng, Referral/Sibling New tặng 2 tuần. Mức 23% đã xác nhận; B25 ghi 30% là chữ của sheet Q4."
       ],
       "stacking": "Ưu đãi gói dài + trả thẳng + tặng tháng học viên hiện tại + Referral/Sibling theo điều kiện riêng.",
       "refs": [

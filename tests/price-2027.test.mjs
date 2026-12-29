@@ -56,12 +56,24 @@ test('the 2027 schedule starts on 01/01/2027 and leaves December 2026 on Q4',()=
  assert.equal(quote('ATLS - New Price 2027 - Layer 1',4,'36 months','2026-12-31').gross,null);
 });
 
-test('a 2027 split package stays unpriced because the sheet text and table disagree',()=>{
- assert.match(cell.B25,/30%/);
- assert.equal(expected(1,4,36).discount,Math.round(154800000*.23));
- const r=quote('ATLS - New Price 2026 - Layer 1',4,'18 months siblings','2027-01-15');
- assert.equal(r.gross,null);
- assert.match(r.issue,/^CHECK - GÓI CHIA ĐÔI 2027/);
+test('a 2027 split package gives each child 23% of the 36-month price × 18 months',()=>{
+ // B25 still carries the Q4 wording (30%); the confirmed rate is the
+ // 36-month 'Có trả góp' discount of the 2027 table (C36 / C53).
+ assert.match(cell.B25,/30%/);assert.match(cell.B25,/tặng 2 tuần/);
+ let checked=0;
+ for(const year of [2026,2027])for(const layer of [1,2,3])for(const hours of [3,4])for(const pkg of ['18 months siblings','36 months (chia đôi)']){
+  const t=tables[hours],col=layers[layer][0],monthly=cell[col+t.monthly],gross=monthly*18,discount=Math.round(gross*cell[col+t.discount]);
+  assert.equal(cell[col+t.discount],.23);
+  const r=quote(`ATLS - New Price ${year} - Layer ${layer}`,hours,pkg,'2027-01-15'),label=`${year} · Layer ${layer} · ${hours} giờ · ${pkg}`;
+  assert.equal(r.issue,null,label);
+  assert.deepEqual([r.pkg,r.months,r.monthly,r.gross,r.discount,r.net,r.maxTerms,r.straight,r.straightWeeks,r.loyalty],['36 SPLIT',18,monthly,gross,discount,gross-discount,cell[col+t.terms],0,2,2],label);
+  assert.ok(r.refs.some(ref=>ref.cell==='B25'),label+' B25');
+  checked++;
+ }
+ assert.equal(checked,24);
+ assert.deepEqual([quote('ATLS - New Price 2026 - Layer 1',4,'18 months siblings','2027-01-15').net,quote('ATLS - New Price 2026 - Layer 1',3,'18 months siblings','2027-01-15').net],[59598000,44698500]);
+ // Other split packages are not in the 2027 sheet.
+ assert.match(quote('ATLS - New Price 2026 - Layer 1',4,'24 months siblings','2027-01-15').issue,/^CHECK - GÓI CHIA ĐÔI 2027/);
 });
 
 test('2027 offer labels use the 2027 rules; 2026 programme names never do',()=>{
@@ -85,7 +97,7 @@ test('2027 offer labels use the 2027 rules; 2026 programme names never do',()=>{
 
 function contract({layer=1,hours=4,pkg=36,date='2027-01-15',type='New',offer=''}){
  const day=parseDate(date);
- const c={B:'CENTER KIỂM THỬ',C:'QA1',D:'QA2701-PAY-001',E:'QA2701-CT-001',R:'QA-2027',S:'DỮ LIỆU GIẢ',O:day,P:'QA001',I:'Paid',F:'Payment',G:type,X:'ATLS',Z:`ATLS - New Price 2026 - Layer ${layer}`,AA:`${hours} hrs/week`,AB:`${pkg} months`,AQ:offer,AH:'Online Payments',AJ:'',AC:0,AD:0,AE:0,AF:0,AG:0},row={sourceKey:'p',sourceRow:2,cells:c};
+ const c={B:'CENTER KIỂM THỬ',C:'QA1',D:'QA2701-PAY-001',E:'QA2701-CT-001',R:'QA-2027',S:'DỮ LIỆU GIẢ',O:day,P:'QA001',I:'Paid',F:'Payment',G:type,X:'ATLS',Z:`ATLS - New Price 2026 - Layer ${layer}`,AA:`${hours} hrs/week`,AB:typeof pkg==='number'?`${pkg} months`:pkg,AQ:offer,AH:'Online Payments',AJ:'',AC:0,AD:0,AE:0,AF:0,AG:0},row={sourceKey:'p',sourceRow:2,cells:c};
  const bundle={kind:'source-bundle-v1',scope:{from:date,to:date,center:''},cutoff:day,records:[row],cash:[row],transfers:[],
   exports:[{sourceKey:'e',sourceRow:2,ct:c.E,student:c.R,target:0,paid:0,courseFee:c.Z,hoursPerWeek:c.AA,package:c.AB,totalHours:0,contractType:type,center:c.C}],
   sources:['payment','export','transfer'].map((role,fileIndex)=>({key:['p','e','t'][fileIndex],role,fileIndex,fileName:role+'.csv',sheetName:'CSV',headerRow:1,rowCount:1}))};
@@ -97,6 +109,8 @@ test('a 2027 Contract computes Course fee, Discount and Total fee from the 2027 
  assert.deepEqual([cash.M,cash.N,cash.Q,cash.AL,cash.AO,cash.BO],[154800000,35604000,119196000,'PRICE27_CASH','PRICE2027','OK']);
  const kindergarten=contract({layer:2,hours:3,pkg:18,offer:'2027 - Promotion Discount - 18 months'});
  assert.deepEqual([kindergarten.M,kindergarten.N,kindergarten.Q],[54000000,7500000,46500000]);
+ const split=contract({pkg:'18 months siblings',offer:'2027 - Promotion Discount - 36/36 siblings'});
+ assert.deepEqual([split.M,split.N,split.Q,split.AL,split.BO],[77400000,17802000,59598000,'PRICE27_CASH','OK']);
  const short=contract({pkg:9,offer:''});
  assert.deepEqual([short.M,short.N,short.Q],[43200000,0,43200000]);
  // Q4 ended on 31/12/2026: its label on a 2027 Contract is flagged.
@@ -108,10 +122,10 @@ test('a 2027 Contract computes Course fee, Discount and Total fee from the 2027 
 
 test('the 2027 schedule is in the price table, RULE, programmes and source manifest',()=>{
  const catalogue=buildPriceCatalogue(policy),rows=catalogue.filter(row=>row.regime==='y2027');
- assert.equal(rows.length,84);
+ assert.equal(rows.length,96);
  assert.ok(rows.every(row=>row.status==='ready'&&row.regimeLabel==='Học phí từ 01/01/2027'&&row.from==='2027-01-01'));
- assert.equal(new Set(rows.map(row=>row.pricingKey)).size,84);
- assert.equal(policyRuleCatalogue(policy,catalogue).filter(row=>row.regime==='y2027').length,84);
+ assert.equal(new Set(rows.map(row=>row.pricingKey)).size,96);
+ assert.equal(policyRuleCatalogue(policy,catalogue).filter(row=>row.regime==='y2027').length,96);
  const program=policy.programs.find(item=>item.id==='price-2027');
  assert.deepEqual([program.title,program.from],['Học phí từ 01/01/2027','2027-01-01']);
  const source=policy.priceEvidence.sources.find(item=>item.file===snapshot.source.file);

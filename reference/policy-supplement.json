@@ -9461,6 +9461,522 @@
         }
       ],
       "id": "supplement-244"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "layer": 1,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 3225000,
+      "gross": 58050000,
+      "discount": 13351500,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 50,
+          "cell": "C50:C53"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-245"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "layer": 1,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 4300000,
+      "gross": 77400000,
+      "discount": 17802000,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 33,
+          "cell": "C33:C36"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-246"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "layer": 2,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 3075000,
+      "gross": 55350000,
+      "discount": 12730500,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 50,
+          "cell": "I50:I53"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-247"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "layer": 2,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 4100000,
+      "gross": 73800000,
+      "discount": 16974000,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 33,
+          "cell": "I33:I36"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-248"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "layer": 3,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 2925000,
+      "gross": 52650000,
+      "discount": 12109500,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 50,
+          "cell": "O50:O53"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-249"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "layer": 3,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 3900000,
+      "gross": 70200000,
+      "discount": 16146000,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 33,
+          "cell": "O33:O36"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-250"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2027,
+      "layer": 1,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 3225000,
+      "gross": 58050000,
+      "discount": 13351500,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 50,
+          "cell": "C50:C53"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-251"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2027,
+      "layer": 1,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 4300000,
+      "gross": 77400000,
+      "discount": 17802000,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 33,
+          "cell": "C33:C36"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-252"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2027,
+      "layer": 2,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 3075000,
+      "gross": 55350000,
+      "discount": 12730500,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 50,
+          "cell": "I50:I53"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-253"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2027,
+      "layer": 2,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 4100000,
+      "gross": 73800000,
+      "discount": 16974000,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 33,
+          "cell": "I33:I36"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-254"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2027,
+      "layer": 3,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 2925000,
+      "gross": 52650000,
+      "discount": 12109500,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 50,
+          "cell": "O50:O53"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-255"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2027,
+      "layer": 3,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "36 SPLIT",
+      "months": 18,
+      "monthly": 3900000,
+      "gross": 70200000,
+      "discount": 16146000,
+      "maxTerms": 12,
+      "straight": 0,
+      "straightWeeks": 2,
+      "loyalty": 2,
+      "referral": 0,
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "center": "*",
+      "contractType": "*",
+      "regime": "y2027",
+      "policyKey": "PRICE2027",
+      "source": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sheet": "New price from 1st Jan 2027",
+      "row": 25,
+      "approval": "Mức giảm 23% theo khối Có trả góp của gói 36 tháng (đã xác nhận 29/12/2026); đoạn B25 ghi 30% là chữ của sheet Q4.",
+      "conditions": "Hai con ruột, hai CT khác học viên, đóng full 36 tháng trong cùng một ngày; mỗi con 18 tháng theo đơn giá gói 36 tháng. Trả thẳng mỗi con tặng 2 tuần; học viên hiện tại đã đóng trên 30 triệu tặng 2 tháng, con New không có; Referral/Sibling New tặng thêm 2 tuần.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 33,
+          "cell": "O33:O36"
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "row": 25,
+          "cell": "B25"
+        }
+      ],
+      "id": "supplement-256"
     }
   ],
   "sources": [
@@ -9519,6 +10035,10 @@
     {
       "kind": "primary-source",
       "note": "Đã dùng sheet Premium Price & Promotion có hiệu lực 2026 (36/54 giờ, giảm 15%), tách khỏi sheet Premium Price cũ. Giá nhóm là cho cả lớp, không tự áp cả lớp lên một CT học viên. Giá tuần 2024 lấy từ bảng toàn quốc và chỉ dành cho Current."
+    },
+    {
+      "kind": "confirmed-2027-split",
+      "note": "Gói 36 tháng chia đôi từ 01/01/2027 giảm 23% (khối Có trả góp của gói 36 tháng, sheet New price from 1st Jan 2027) trên đơn giá gói 36 tháng × 18 tháng, theo xác nhận ngày 29/12/2026. Đoạn B25 ghi 30% là chữ chép từ sheet Q4, không dùng."
     }
   ]
 }

@@ -64,9 +64,9 @@ function selectPrice(data,cells,context){
   const stale=typed.regime==='y2027'&&discountOffers(cells.L).some(offer=>['q4','october','september'].includes(discountPolicyMatch(offer,cells.D).period));
   return stale&&!typed.issue?{...typed,issue:'CHECK - NGOÀI THỜI KỲ DISCOUNT: ưu đãi 2026 trên CT từ 01/01/2027 tính theo bảng giá 2027.'}:typed;
  }
- // The 2027 sheet's split text (B25) still says 30% while its 36-month
- // table gives 23%; no split price is applied until that is confirmed.
- if(identity.variant==='split'&&number(cells.D)&&cells.D>=dateSerial('2027-01-01'))return {identity,key:identity.key,refs:[{file:'2026 Price & Promotion - update 29.12.26.xlsx',sheet:'New price from 1st Jan 2027',row:25,cell:'B25'}],gross:null,discount:null,maxTerms:null,issue:'CHECK - GÓI CHIA ĐÔI 2027: đoạn chia đôi (B25) ghi giảm 30%, khác mức 23% của gói 36 tháng trong bảng giá từ 01/01/2027. Cần xác nhận mức giảm trước khi tính.'};
+ // From 01/01/2027 only the 36-month split (18 months per child) has a
+ // price; other split packages are not in the 2027 sheet.
+ if(identity.variant==='split'&&number(cells.D)&&cells.D>=dateSerial('2027-01-01'))return {identity,key:identity.key,refs:[{file:'2026 Price & Promotion - update 29.12.26.xlsx',sheet:'New price from 1st Jan 2027',row:25,cell:'B25'}],gross:null,discount:null,maxTerms:null,issue:'CHECK - GÓI CHIA ĐÔI 2027: bảng giá từ 01/01/2027 chỉ có gói 36 tháng chia đôi (18 tháng mỗi con); gói '+identity.packageKey+' cần chính sách riêng.'};
  const canonical=canonicalCourseName(identity);
  if(canonical&&identity.year===2026&&['standard','ahp','split'].includes(identity.variant)){
   const normalized={...cells,H:canonical,I:identity.hours+' hrs/week',J:identity.variant==='split'?String(identity.packageKey):identity.months+' months'};
