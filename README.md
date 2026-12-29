@@ -238,3 +238,12 @@ Detail approvals use unique sibling keys, show one item per condition with separ
 Cầu nối 1.6.18 đọc chứng từ thu gốc qua nhiều CT/DEP trung gian. Chứng từ Paid bổ sung vào cùng sổ tiền với PaymentList, giữ đường chuyển và không cộng lặp. Người trả tại nguồn có thể khác học viên nhận; dữ liệu khóa học được giữ riêng. Xem [hướng dẫn chứng từ bổ sung](docs/upstream-invoice-evidence.md).
 
 Duyệt học bổng tái phí tặng tuần cập nhật Extra hours và tổng giờ ngay, giữ khoản giảm nền và phạm vi duyệt của đúng CT/học viên. Bộ kiểm thử có 319 ca; giao diện đã kiểm tra duyệt, tải lại và lưu nguồn DEP thủ công.
+
+## Báo cáo Hub: lấy lẻ và bổ sung vào bộ nguồn
+
+- **Tháng lịch sử:** mỗi tháng trước được lấy đúng các loại báo cáo đã chọn, gồm cả Payment By Course.
+- **Báo cáo lẻ:** chọn một hoặc nhiều báo cáo rồi chọn nơi nhận ở mục "Thêm báo cáo vào". Khi chọn chưa đủ 3 loại, mặc định là bộ nguồn đang mở; đủ 3 loại thì mặc định tạo bộ nguồn mới.
+- **Lỗi hoặc dừng giữa chừng:** các báo cáo đã lấy xong được giữ lại để thêm ngay, hoặc bấm "Lấy tiếp" phần còn thiếu.
+- **Cập nhật bộ nguồn:** giữ nguyên mã bộ nguồn, kỳ tra soát, chỉnh sửa, link và chứng từ Hub. Cần giữ cả thu / chuyển trước kỳ đã lưu. "Lưu thành bộ nguồn mới" không đổi bộ nguồn gốc.
+- **Trùng báo cáo:** báo cáo Hub cùng loại, cùng tháng được thay bằng bản mới. Một CT có trong Payment By Course của nhiều tháng dùng dòng của tháng gần ngày chốt nhất. Các mâu thuẫn khác vẫn chặn lưu.
+- Bộ nguồn đã lưu chỉ giữ các dòng liên quan. Nếu Transfer mới dẫn tới một CT nguồn chưa từng liên quan, cần lấy lại PaymentList của tháng đã thu tiền.

@@ -79,7 +79,7 @@ async function bootstrap(datasetId){
  const hubCoverage=hubConfig&&{prices:hubConfig.prices.length,discounts:hubConfig.discounts.length,products:hubConfig.products,contractTypes:hubConfig.contractTypes,reportFile:hubConfig.reportFile,roadmapFile:hubConfig.roadmapFile};
  return {cachedRows:restored.count?restored.rows:null,cachedCount:restored.count,priceCatalogue,ruleCatalogue,policyCoverage:{hubConfig:hubCoverage,sources:model.policy.priceEvidence.sources.length+(model.policy.policySupplement?.sources.length??0),checkedRows:model.policy.priceEvidence.checkedRows,conflicts:model.policy.priceEvidence.conflicts,sourceOrder:model.policy.policyRegister.sourceOrder,decisions:model.policy.policySupplement?.decisions??[],revision:model.policy.policyRevision,typedRows:model.policy.typedPrices?.length??0},source:model.source,hash:model.hash,tolerance:model.policy.auditPolicy?.moneyTolerance??1,policyReference:model.policy.auditPolicy?{file:model.policy.auditPolicy.sourceFile,moneyTolerance:model.policy.auditPolicy.moneyTolerance,hourTolerance:model.policy.auditPolicy.hourTolerance}:null,dataset:d?datasetMeta(d):null,needsSources:!d,needsCalculation:!!d,records,edits,choices:model.choices,courseSources:Object.fromEntries((await courseMemories()).filter(s=>groups.some(g=>g.ct===s.ct&&String(g.cells.F)===s.student)).map(s=>[s.ct,s])),hubLinks:Object.fromEntries(links.map(l=>[l.ct,l])),customVouchers:model.extensions.customVouchers,vouchers:model.extensions.customVouchers.map(voucherReference),prices:model.policy.prices,rules:model.policy.rules,catalogue:model.extensions.catalogue,sourceManifest:[...model.policy.manifest,...model.policy.priceEvidence.sources.slice(16),...(model.policy.policySupplement?.sources??[])],cutoff:model.cutoff??Math.floor((Date.now()-Date.UTC(1899,11,30))/86400000),groupKocByRecord:Object.fromEntries(groups.map(g=>[g.id,model.grids.RAW_REPORT['X'+g.rawRow]||''])),groupingStats:{payments:d?.bundle.records.length||0,contracts:groups.filter(g=>g.kind==='contract').length,unlinked:groups.filter(g=>g.kind!=='contract').length},reconciliationStats:model.extensions.accounts.statistics,sourceCalculation:d?{counts:{payments:model.input.cashSources.flatMap(s=>s.rows).filter(r=>r.paid&&r.vat&&!r.cancelled).length,transfers:d.bundle.transfers.length,exports:d.bundle.exports.length},scope:d.bundle.scope,inputs:d.bundle.sources.map(s=>({file:s.fileName,sheet:s.sheetName,rows:s.rowCount}))}:null,continuity:d?{matchedRecords:Object.keys(edits).length,newRecords:groups.length-Object.keys(edits).length}:null};
 }
-function datasetMeta(d){return {id:d.id,fileName:d.fileName,sheetName:'Export · PaymentList · Transfer',rowCount:d.bundle.records.length,createdAt:d.createdAt,from:d.bundle.scope.from,to:d.bundle.scope.to,usable:true,origins:d.origins??[],sources:d.bundle.sources.map(s=>({...s,fileId:d.fileIds[s.fileIndex]}))}}
+function datasetMeta(d){return {id:d.id,fileName:d.fileName,sheetName:'Export · PaymentList · Transfer',rowCount:d.bundle.records.length,createdAt:d.createdAt,updatedAt:d.updatedAt??null,version:d.version??0,from:d.bundle.scope.from,to:d.bundle.scope.to,center:d.bundle.scope.center||'',usable:true,origins:d.origins??[],sources:d.bundle.sources.map(s=>({...s,fileId:d.fileIds[s.fileIndex]}))}}
 async function recordFor(datasetId,recordId,{allowSource=false}={}){const model=await datasetIndex(datasetId),group=model.groups.get(recordId)??(allowSource?[...model.groups.values()].find(g=>g.sourceContracts?.includes(String(recordId).replace(/^CT::/,''))):null);if(!group)throw fail('Không có CT/hồ sơ trong bộ nguồn đang mở.');return {model,group,key:identity(group)}}
 async function ensureVouchers(codes){for(const code of [...new Set(codes.map(voucherCode).filter(Boolean))])if(!await get('vouchers',code))await versioned('vouchers',code,0,()=>({...EMPTY_VOUCHER,code}));}
 export function validHubURL(value,code){try{const u=new URL(value);if(u.origin!=='https://hub24.apollo.vn:7777'||u.username||u.password||u.hash)return false;const ct=String(code).includes('-CT-');if(ct)return /^\/contract\/detail\/[1-9]\d{0,14}\/?$/i.test(u.pathname)&&!u.search;return /^\/deposit\/(?:detail|view)\/[1-9]\d{0,14}\/?$/i.test(u.pathname)&&!u.search||/^\/deposit\/(?:detail|view)\/?$/i.test(u.pathname)&&u.searchParams.size===1&&['id','depositId'].some(k=>/^[1-9]\d{0,14}$/.test(u.searchParams.get(k)||''))}catch{return false}}
@@ -124,6 +124,9 @@ export async function localFetch(input,options={}){
   }
   if(path==='/api/datasets'&&method==='POST'){
    const problem=validateBundle(body.bundle);if(problem)throw fail(problem);
+   // Updating keeps the batch identity, so links, Hub evidence, reading progress and edits stay attached.
+   const target=body.updateId?await currentDataset(String(body.updateId)):null;
+   if(target&&(target.version??0)!==(body.updateVersion??0))throw Object.assign(fail('Bộ nguồn đã được cập nhật ở tab khác. Tải lại trước khi thêm báo cáo.',409),{conflict:true});
    if(!Array.isArray(body.fileIds)||body.fileIds.some(id=>typeof id!=='string'))throw fail('Danh sách file gốc không hợp lệ.');
    for(const s of body.bundle.sources)if(!await get('files',body.fileIds[s.fileIndex]))throw fail('Cần lưu đủ từng file gốc trước khi lưu bộ nguồn.');
    const origins=body.origins??[],parents=new Set();
@@ -141,13 +144,28 @@ export async function localFetch(input,options={}){
     if(rows.some(row=>row.sourceKey===source.key&&!known.has(rowKey(row))))throw fail('Dòng dùng lại không còn khớp nguồn hoặc phạm vi lịch sử. Xem trước lại bộ kết hợp.');
     parents.add(saved.id);
    }
-   const dataset={id:id(),fileName:'Bộ nguồn '+body.bundle.scope.from+' → '+body.bundle.scope.to,bundle:body.bundle,fileIds:body.fileIds,origins,createdAt:now()};
-   const inherited=parents.size?inheritedFinanceSettings(await all('settings'),[...parents],buildModel(body.bundle,await loadPolicies()).contractGroups,dataset.id):[];
+   if(target){
+    const own=origins.filter(origin=>origin.datasetId===target.id);
+    if(!own.length||own.some(origin=>origin.includeHistory!==true))throw fail('Cập nhật bộ nguồn cần giữ cả thu / chuyển trước kỳ đã lưu. Bật mục đó hoặc lưu thành bộ nguồn mới.');
+   }
+   const content={fileName:'Bộ nguồn '+body.bundle.scope.from+' → '+body.bundle.scope.to,bundle:body.bundle,fileIds:body.fileIds,origins};
+   const datasetId=target?.id??id(),others=[...parents].filter(parent=>parent!==target?.id);
+   let inherited=[];
+   if(others.length){
+    const settings=await all('settings'),groups=buildModel(body.bundle,await loadPolicies()).contractGroups;
+    inherited=inheritedFinanceSettings(settings,others,groups,datasetId);
+    if(target){
+     const added=new Set(inherited.map(fact=>fact.id)),versions=new Map(settings.map(fact=>[fact.id,fact.version??0]));
+     inherited=inheritedFinanceSettings(settings,[target.id,...others],groups,datasetId).filter(fact=>added.has(fact.id)).map(fact=>({...fact,version:(versions.get(fact.id)??0)+1}));
+    }
+   }
    await ensureVouchers(body.bundle.cash.map(r=>r.cells.AO||''));
    // Commit the current pointer last. A failed save cannot switch the user to
    // a partially written batch or modify any of the selected original batches.
    for(const fact of inherited)await put('settings',fact);
-   await put('datasets',dataset);await put('settings',{id:'current',datasetId:dataset.id});return response({dataset:datasetMeta(dataset)});
+   const dataset=target?await versioned('datasets',target.id,target.version??0,old=>({...old,...content})):{id:datasetId,...content,createdAt:now()};
+   if(!target)await put('datasets',dataset);
+   await put('settings',{id:'current',datasetId:dataset.id});return response({dataset:datasetMeta(dataset)});
   }
   if(path==='/api/datasets/file'){
    const d=await currentDataset(url.searchParams.get('id'));const fileId=url.searchParams.get('file')||d?.fileIds[0];if(!d?.fileIds.includes(fileId))throw fail('File không thuộc bộ nguồn này.');return originalFile(await sourceDownload(await get('files',fileId)));

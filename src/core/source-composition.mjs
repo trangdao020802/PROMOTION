@@ -44,7 +44,33 @@ export function hubReportPlan(month,history=0,reports=['transfer','export','paym
  for(let i=1;i<=history;i++){
   const earlier=new Date(Date.UTC(year,number-1-i,1)).toISOString().slice(0,7);
   if(!/^20\d{2}-/.test(earlier))throw Error('Tháng lịch sử ngoài phạm vi hỗ trợ.');
-  for(const report of ['payment','transfer'].filter(r=>reports.includes(r)))plan.push({report,month:earlier});
+  // Earlier months read the same chosen reports; Payment By Course carries the course and value of the origin CTs.
+  for(const report of ['payment','export','transfer'].filter(r=>reports.includes(r)))plan.push({report,month:earlier});
  }
  return plan;
+}
+
+const HUB_FILES={TransferPaymentList:'transfer',PaymentByCourse:'export',PaymentList:'payment'};
+/** Report and month of a file captured from Hub (Hub_PaymentByCourse_2026-06.xlsx), else null. */
+export function hubReportFile(name) {
+ const match=/^Hub_(TransferPaymentList|PaymentByCourse|PaymentList)_(20\d{2}-(?:0[1-9]|1[0-2]))\.(?:csv|xlsx)$/.exec(String(name??''));
+ return match?{report:HUB_FILES[match[1]],month:match[2]}:null;
+}
+/** A newly read Hub report takes the place of the saved copy of the same report and month. */
+export function replacedByNewReport(source,newFileNames=[]) {
+ return !!hubReportFile(source?.fileName)&&newFileNames.includes(source.fileName);
+}
+/** A lone report cannot form a batch, so it defaults to the batch being open; a full set defaults to a new one. */
+export const defaultReportTarget=(reports,currentId)=>reports.length&&reports.length<3&&currentId?currentId:'';
+/** Reports of an earlier month added to saved sources are history: they never move the audited period. */
+export function reportScope(range,current,{hasSaved=false}={}) {
+ return hasSaved&&current?.from&&range.from<current.from?current:{from:range.from,to:range.to,center:''};
+}
+/** The same CT can be in Payment By Course of two months. Use the latest month that is
+ * not after the cutoff; anything else (same month, manual files) stays a conflict. */
+export function preferredExport(a,b,fileOf,cutoff) {
+ const left=hubReportFile(fileOf(a)),right=hubReportFile(fileOf(b));
+ if(left?.report!=='export'||right?.report!=='export'||left.month===right.month)return null;
+ const limit=String(cutoff).slice(0,7),early=left.month<right.month?a:b,late=early===a?b:a;
+ return (late===a?left:right).month<=limit?late:early;
 }

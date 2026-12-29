@@ -1,4 +1,4 @@
-import {prepareSourceSheets} from '../core/source-composition.mjs';
+import {prepareSourceSheets,preferredExport} from '../core/source-composition.mjs';
 (function() {
   var e = (e2, t2) => () => (t2 || (e2((t2 = { exports: {} }).exports, t2), e2 = null), t2.exports), t = Uint8Array, n = Uint16Array, r = Int32Array, i = new t([0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0, 0, 0, 0]), a = new t([0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 0, 0]), o = new t([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]), s = function(e2, t2) {
     for (var i2 = new n(31), a2 = 0; a2 < 31; ++a2) i2[a2] = t2 += 1 << e2[a2 - 1];
@@ -1362,13 +1362,18 @@ import {prepareSourceSheets} from '../core/source-composition.mjs';
     let v2 = c2.filter((e3) => e3.cells.O < a2 + 1 && (h2.has(e3.cells.E) || m2.has(e3.cells.R)));
     for (let e3 of d2) [e3.r, e3.prior].some((e4) => e4.cells.O < a2 + 1 && (h2.has(e4.cells.E) || m2.has(e4.cells.R))) && n2.push({ row: e3.r.sourceRow, message: e3.message });
     let y2 = g2.filter((e3) => h2.has(e3.from) || h2.has(e3.to)), b2 = e2.filter((e3) => e3.role === `export`).flatMap((e3) => e3.records.filter((e4) => h2.has(e4.ct) || m2.has(e4.student)).map((t3) => ({ ...t3, sourceKey: e3.key }))), x2 = /* @__PURE__ */ new Map();
+    const monthly = new Set();
     for (let e3 of b2) {
       let t3 = x2.get(e3.ct);
       if (t3) {
         let r3 = ({ sourceKey: e4, sourceRow: t4, ...n3 }) => n3;
-        JSON.stringify(r3(t3)) !== JSON.stringify(r3(e3)) && n2.push({ row: e3.sourceRow, message: `Export có CT ${e3.ct} khác dữ liệu giữa các dòng/file. Chỉ dùng một bản chốt nhất quán.` });
+        if (JSON.stringify(r3(t3)) !== JSON.stringify(r3(e3))) {
+          const kept = preferredExport(t3, e3, (row) => e2.find((s3) => s3.key === row.sourceKey)?.fileName, t2.to);
+          kept ? (x2.set(e3.ct, kept), monthly.add(e3.ct)) : n2.push({ row: e3.sourceRow, message: `Export có CT ${e3.ct} khác dữ liệu giữa các dòng/file. Chỉ dùng một bản chốt nhất quán.` });
+        }
       } else x2.set(e3.ct, e3);
     }
+    monthly.size && r2.push(`${monthly.size} CT có trong Payment By Course của nhiều tháng; dùng dòng của tháng gần ngày chốt nhất.`);
     v2.length + y2.length + x2.size > 6e3 && n2.push({ row: 0, message: `Nguồn liên quan vượt 6000 dòng. Chọn ít trung tâm hoặc khoảng ngày nhỏ hơn.` }), f2 = v2.length - new Set(v2.map((e3) => e3.cells.D + `|` + Z(e3.cells.P).replace(/^0+(?=\d)/, ``))).size, f2 && r2.push(`${f2} bản Payment trùng trong nguồn liên quan được đối chiếu và chỉ tính thu một lần.`), r2.push(`Chỉ các file trong đợt này được dùng làm nguồn thu/chuyển/Export. Hãy bổ sung PaymentList các tháng trước nếu CT có cọc cũ; cảnh báo từ Export được giữ trong truy vết; đối chiếu tiền so CALC với tổng thu/phân bổ.`);
     let S2 = e2.map(({ key: e3, fileIndex: t3, fileName: n3, sheetName: r3, role: i3, records: a3, headerRow: o3 }) => ({ key: e3, fileIndex: t3, fileName: n3, sheetName: r3, role: i3, rowCount: a3.length, headerRow: o3 })), C2 = { kind: `source-bundle-v1`, scope: { from: t2.from, to: t2.to, center: Z(t2.center) }, cutoff: a2, records: s2, cash: v2, transfers: y2, exports: [...x2.values()], sources: S2 }, ee2 = je(C2);
     return ee2 && n2.push({ row: 0, message: ee2 }), { bundle: n2.length ? null : C2, errors: n2, warnings: r2, summary: { selected: s2.length, cash: v2.length, transfers: y2.length, exports: x2.size, copies: f2 } };
