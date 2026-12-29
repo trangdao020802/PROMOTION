@@ -67,28 +67,39 @@ export function discountPolicyMatch(label,date,regime){
  if(monthAddon&&(!(addonMonths>0)||addonMonths>12||awarded&&prefix&&Number(awarded[1].replace(',','.'))!==Number(prefix[1].replace(',','.'))))issues.push('CHECK - SỐ THÁNG TẶNG TRONG NHÃN MÂU THUẪN / KHÔNG HỢP LỆ');
  if((q4||fromOctober||october)&&years.some(y=>y!=='2026'))issues.push('CHECK - KEY DISCOUNT KHÁC NĂM: không áp dụng quy tắc tháng 10/Q4 2026 cho năm ghi trong Discount.');
  if(currentYear&&september&&(october||q4||fromOctober))issues.push('CHECK - KEY DISCOUNT MÂU THUẪN: có cả kỳ tháng 9 và tháng 10/Q4.');
- const period=currentYear&&!issues.length?(q4||fromOctober?'q4':october?'october':september&&/\bbig\s*bang\b/.test(text)?'september':null):null;
- if(period)keys.unshift(period==='q4'?'Q4/2026':period==='october'?'October 2026':'September 2026');
+ // Prices from 01/01/2027 (sheet "New price from 1st Jan 2027"): a label
+ // naming 2027, or naming no year on a 2027 Contract, uses that schedule.
+ // A 2026 programme name (Q4, October, Sep, Big Bang) never becomes 2027.
+ const dated2027=typeof date==='number'&&date>=serial('2027-01-01')&&date<serial('2028-01-01');
+ const year2027=years.length===1&&years[0]==='2027'||!years.length&&dated2027;
+ const named2026=q4||fromOctober||october||september||sharedSepOct||/\bbig\s*bang\b/.test(text);
+ // The 2027 sheet calls the long-package discount "Ưu đãi"; a 2027 label may
+ // also say "Học bổng". Both are the schedule's cash discount, 2027 only.
+ const kind2027=kind??(/\b(?:hoc bong|uu dai|scholarship)\b/.test(text)?'cash':null);
+ const period=currentYear&&!issues.length?(q4||fromOctober?'q4':october?'october':september&&/\bbig\s*bang\b/.test(text)?'september':null):year2027&&!named2026&&!issues.length&&kind2027?'y2027':null;
+ if(period)keys.unshift(period==='q4'?'Q4/2026':period==='october'?'October 2026':period==='y2027'?'2027':'September 2026');
+ if(period==='y2027'&&!dated2027)issues.push('CHECK - ƯU ĐÃI 2027 NGOÀI THỜI KỲ: chỉ áp dụng cho CT từ 01/01/2027.');
  if(fromOctober)keys.push('From 06/10');
  const requiresPeriod=siblings&&(cash||months)&&!period;
  if(requiresPeriod&&!issues.length)issues.push('XÁC MINH - KEY DISCOUNT: cần kỳ chính sách cho ưu đãi siblings; không tự coi giảm tiền/tặng tháng là referral.');
  const base=period!=='q4'&&(regime==='OCT_BASE'||regime==='OCT_DUYET'||regime===undefined&&typeof date==='number'&&date<serial('2026-10-06'));
  let ruleKey=null,programIds=[];
- if(period&&kind){
+ if(period==='y2027'){ruleKey=kind2027==='months'?'PRICE27_LOYALTY':kind2027==='straight'?'PRICE27_STRAIGHT':kind2027==='referral'?'REF2027':'PRICE27_CASH';programIds=['price-2027'];}
+ else if(period&&kind){
   if(period==='september'){if(kind==='cash')ruleKey='BBSEP26_CASH';else if(kind==='months'||kind==='straight')ruleKey='BBSEP26_STRAIGHT';programIds=['sep-bigbang'];}
   else {
    ruleKey=kind==='months'?'BBQ426_LOYALTY':kind==='straight'?'BBQ426_STRAIGHT':kind==='referral'?'REFQ426':base?'OCT26_BASE':'BBQ426_CASH';
    programIds=kind==='referral'?['ref-q4']:[period==='q4'||!base?'q4':'oct-base'];
   }
  }
- if(siblingAddon&&period&&period!=='september'&&!programIds.includes('ref-q4'))programIds.push('ref-q4');
+ if(siblingAddon&&period&&!['september','y2027'].includes(period)&&!programIds.includes('ref-q4'))programIds.push('ref-q4');
  // A referral label that only gives study weeks ("Tặng 2 tuần") carries no
  // money. It cannot block the cash discount of the other offers; its hours
  // still need their own approved rule.
  const giftWeeks=/\b(?:tang|gift|bonus)\s+(\d{1,2})\s*(?:tuan|weeks?)\b/.exec(text);
  const weekGift=kind==='referral'&&giftWeeks&&!awarded&&!prefix&&!cash&&!/\d\s*%|\bvnd\b|\btrieu\b|\bnghin\b|\bgiam\b/.test(text)?Number(giftWeeks[1]):null;
  if(sharedSepOct&&kind==='straight'&&typeof date==='number'&&date>=serial('2026-09-01')&&date<serial('2026-10-01'))programIds=['sep-bigbang'];
- return {keys,kind,period,ruleKey,programIds,issues,siblings,siblingAddon,monthAddon,addonMonths,sharedSepOct,...(weekGift>0?{weekGift}:{})};
+ return {keys,kind:period==='y2027'?kind2027:kind,period,ruleKey,programIds,issues,siblings,siblingAddon,monthAddon,addonMonths,sharedSepOct,...(weekGift>0?{weekGift}:{})};
 }
 
 // Validate each offer against policy keys, not the PaymentList observation

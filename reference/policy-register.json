@@ -354,6 +354,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "price-2027",
+      "title": "Học phí từ 01/01/2027",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "state": "confirmed",
+      "match": [],
+      "benefit": "Giá tháng giữ như 2026. Gói 36 / 24 tháng giảm 23% / 20%; gói 18 / 12 tháng giảm 10.000.000 / 4.000.000 VND (lớp 4 giờ) hoặc 7.500.000 / 3.000.000 VND (Mẫu giáo 3 giờ); trả góp tối đa 12 / 12 / 9 / 6 tháng. Gói 9 / 6 / 3 tháng không có ưu đãi, trả thẳng.",
+      "conditions": [
+        "Áp dụng từ 01/01/2027 với học viên mới và hiện tại, 3 Layer, lớp Mẫu giáo 3 giờ/tuần và Thiếu nhi/Thiếu niên 4 giờ/tuần.",
+        "Trả thẳng gói 12–36 tháng được tặng 1 tháng.",
+        "Học viên hiện tại đã đóng tối thiểu 30 triệu được tặng 4 / 3 / 2 tháng khi đóng gói 36 / 24 / 18 tháng.",
+        "Gói 36 tháng chia đôi chưa áp dụng: đoạn mô tả trong sheet 2027 ghi giảm 30%, khác mức 23% của gói 36 tháng trong bảng."
+      ],
+      "stacking": "Ưu đãi gói dài + trả thẳng + tặng tháng học viên hiện tại + Referral/Sibling theo điều kiện riêng.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "rows": [
+            23,
+            24,
+            25,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            39,
+            42,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            56,
+            59
+          ]
+        }
+      ]
     }
   ],
   "rules": [

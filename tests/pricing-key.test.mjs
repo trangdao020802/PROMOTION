@@ -50,11 +50,15 @@ test('price windows select their own cash columns and explicit Q4 offers never i
  for(const [when,discount,regime]of [['2026-09-30',20640000,'base'],['2026-10-01',23736000,'october'],['2026-10-05',23736000,'october'],['2026-10-06',27864000,'q4'],['2026-12-31',27864000,'q4']]){
   const r=get(course,'4 hrs/week','24 months',when);assert.equal(r.gross,103200000);assert.equal(r.discount,discount);assert.equal(r.regime,regime);assert.equal(r.issue,null);
  }
- for(const [when,valid]of [['2026-10-05',false],['2026-10-06',true],['2026-12-31',true],['2027-01-01',false]]){
+ for(const [when,valid]of [['2026-10-05',false],['2026-10-06',true],['2026-12-31',true]]){
   const r=get(course,'4 hrs/week','36 months',when,label);assert.equal(r.months,36);assert.equal(r.gross,154800000);assert.equal(r.discount,46440000);assert.equal(r.net,108360000);assert.equal(r.regime,'q4');
   assert.equal(discountPolicyMatch(label,dateSerial(when)).ruleKey,'BBQ426_CASH');assert.equal(!!r.issue,!valid);if(!valid)assert.match(r.issue,/NGOÀI THỜI KỲ/);
  }
- assert.equal(get(course,'4 hrs/week','24 months','2027-01-01').gross,null);
+ // From 01/01/2027 the 2027 schedule applies; a Q4 label stays flagged.
+ const stale=get(course,'4 hrs/week','36 months','2027-01-01',label);
+ assert.deepEqual([stale.regime,stale.gross,stale.discount,stale.net],['y2027',154800000,35604000,119196000]);assert.match(stale.issue,/NGOÀI THỜI KỲ/);
+ const plain=get(course,'4 hrs/week','24 months','2027-01-01');
+ assert.deepEqual([plain.regime,plain.gross,plain.discount,plain.issue],['y2027',103200000,20640000,null]);
 });
 test('new supplements are displayed with the same numbers used by the calculator',()=>{
  const catalogue=buildPriceCatalogue(p);

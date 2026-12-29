@@ -45,7 +45,7 @@ export function buildPriceCatalogue(policy){
  for(const [i,r]of (policy.typedPrices??[]).entries()){
   const resolution=typedPriceInputs(r),selected=calculated(r.override?policy:published,resolution);
   rows.push({...r,...selected,id:r.override?'update-'+r.revision+'-'+i:'supplement-'+i,course:resolution.cells.H,package:resolution.cells.J,packageKey:r.packageKey??r.months,koc:r.koc??(r.variant==='weekly'?'Giá tuần toàn quốc':['vtdh','ahp'].includes(r.variant)?'All KOC':['IELTS','PREMIUM'].includes(r.group)?r.group:r.hours===3?'Kindergarten':'Primary / Secondary'),
-   regime:r.regime??'supplement',regimeLabel:r.override?'Chính sách cập nhật · '+(r.revisionTitle||'Bản đang dùng'):'Chính sách bổ sung · '+r.variant,
+   regime:r.regime??'supplement',regimeLabel:r.override?'Chính sách cập nhật · '+(r.revisionTitle||'Bản đang dùng'):r.regime==='y2027'?'Học phí từ 01/01/2027':'Chính sách bổ sung · '+r.variant,
    note:[selected.issue,r.approval,r.override?'Ưu tiên trong đúng khóa, ngày và phạm vi của bản cập nhật.':''].filter(Boolean).join(' ')});
  }
  for(const row of policy.prices??[]){

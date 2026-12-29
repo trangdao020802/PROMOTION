@@ -44,7 +44,7 @@ class IndependentCalculator{
   if(pricing?.override&&pricing.conditions)checks.push('XÁC MINH - CHÍNH SÁCH CẬP NHẬT: '+pricing.conditions);
   if(pricing?.identity?.year===2024&&cells.D>=dateSerial('2026-03-01'))checks.push('XÁC MINH - GIÁ LỊCH SỬ 2024: xác minh đăng ký/chốt phí theo bản cũ trước khi giá 2026 có hiệu lực; không tự chuyển ưu đãi 2026 vào gói cũ.');
   const reviewed=id=>reviewAccepted(patch,id,{cells,context,reconciliation:account});
-  cells.AJ=pricing?.hours??null;cells.AK=pricing?.pkg??packageKey(cells.J);cells.AO=pricing?.phase==='q4'?'BBQ426':pricing?.phase==='october'?'OCT_BASE':'BASE2026';
+  cells.AJ=pricing?.hours??null;cells.AK=pricing?.pkg??packageKey(cells.J);cells.AO=pricing?.phase==='q4'?'BBQ426':pricing?.phase==='october'?'OCT_BASE':pricing?.phase==='y2027'?'PRICE2027':'BASE2026';
   cells.M=pricing?.gross??null;cells.N=pricing?.short?pricing.discount:label&&label!=='0'?null:number(pricing?.gross)?0:null;cells.O=0;cells.S=pricing?(/installment/i.test(text(context.method))?pricing.maxTerms:0):null;cells.BD=pricing?.issue?.startsWith('XÁC MINH')?'OK':pricing?.issue??(pricing?'OK':/VTDH|vững tin/i.test([cells.H,cells.J,cells.L].join(' '))?'CHECK - VTDH CÓ POLICY RIÊNG':'CHECK - CHƯA CÓ RULE / ĐỦ ĐẦU VÀO');
   cells.AL=label&&label!=='0'?match.ruleKey||'OTHER':'NONE';cells.BO=match.issues[0]||'OK';cells.CH='OK';
   let loyaltyMissing=false,straightMissing=false;const discountComponents=[],monthComponents=[],reviewDetails={};
@@ -101,20 +101,20 @@ class IndependentCalculator{
     }
     // Fixed sibling money is subtracted after progressive offers (Flash row 19).
     if(fixed.length===1&&number(cells.N))cells.N+=fixed[0].fixedAmount;
-    if((pricing.phase==='q4'&&['BBQ426_CASH','BBQ426_LOYALTY'].includes(cells.AL)&&[18,24,36,'36 SPLIT'].includes(pricing.pkg)||pricing.override&&typedOffer&&pricing.loyalty>0)&&!/^new$/i.test(text(context.contractType))){
+    if((pricing.phase==='q4'&&['BBQ426_CASH','BBQ426_LOYALTY'].includes(cells.AL)&&[18,24,36,'36 SPLIT'].includes(pricing.pkg)||pricing.phase==='y2027'&&['PRICE27_CASH','PRICE27_LOYALTY'].includes(cells.AL)&&pricing.loyalty>0||pricing.override&&typedOffer&&pricing.loyalty>0)&&!/^new$/i.test(text(context.contractType))){
      const v=patch.verification,customProof=pricing.override&&v?.evidenceIds?.length&&number(v.priorFees)&&v.priorFees>30000000&&number(v.stoppedDays)&&v.stoppedDays<=120;
      if(options.cells?.BB===0){}else if(customProof||reviewed('loyalty')||number(options.cells?.AR)&&options.cells.AR>30000000&&number(options.cells?.AS)&&options.cells.AS<=120)awardMonths('loyalty',pricing.loyalty||0);else {loyaltyMissing=true;if(pricing.override)checks.push('XÁC MINH - LOYALTY: cần lịch sử học phí trên 30 triệu và ngừng không quá 120 ngày cho chính sách cập nhật.');}
     }
     const sharedStraight=matches.some(m=>m.sharedSepOct&&m.kind==='straight');
     const straightMonths=sharedStraight&&pricing.regime==='base'?pricing.row?.M??0:pricing.straight||0;
     const straightWeeks=pricing.straightWeeks??0;
-    const hasStraight=['BBQ426_CASH','BBQ426_LOYALTY','OCT26_BASE','BBQ426_STRAIGHT'].includes(cells.AL)||september||typedOffer||matches.some(m=>m.kind==='straight');
+    const hasStraight=['BBQ426_CASH','BBQ426_LOYALTY','OCT26_BASE','BBQ426_STRAIGHT','PRICE27_CASH','PRICE27_LOYALTY','PRICE27_STRAIGHT'].includes(cells.AL)||september||typedOffer||matches.some(m=>m.kind==='straight');
     if(hasStraight&&(straightMonths>0||straightWeeks>0)&&!/installment/i.test(text(context.method))){
      if(text(context.method)&&fullPaymentDay(account)!==null){awardMonths('straight',straightMonths);if(straightWeeks>0)monthComponents.push({kind:'straight',weeks:straightWeeks});}
      else {straightMissing=true;checks.push('XÁC MINH - GIỜ TẶNG TRẢ THẲNG: cần phương thức thanh toán và ngày full từ chứng từ để chốt tháng tặng.');}
     }
    }else {cells.N=null;cells.BO='CHECK - DISCOUNT CHƯA CÓ RULE ĐẦY ĐỦ';checks.push(cells.BO);}
-   if(!(match.sharedSepOct&&between(cells.D,'2026-09-01','2026-10-31'))&&(match.period==='september'&&pricing.phase!=='base'||match.period==='q4'&&pricing.phase!=='q4'||match.period==='october'&&!['q4','october'].includes(pricing.phase))){cells.BO='CHECK - NGOÀI THỜI KỲ DISCOUNT';checks.push(cells.BO)}
+   if(!(match.sharedSepOct&&between(cells.D,'2026-09-01','2026-10-31'))&&(match.period==='september'&&pricing.phase!=='base'||match.period==='q4'&&pricing.phase!=='q4'||match.period==='y2027'&&pricing.phase!=='y2027'||match.period==='october'&&!['q4','october'].includes(pricing.phase))){cells.BO='CHECK - NGOÀI THỜI KỲ DISCOUNT';checks.push(cells.BO)}
   }
   if(cells.BD!=='OK')checks.push(cells.BD);
   const offerChecks=legacy?[]:offerConsistencyChecks(cells,context,pricing);

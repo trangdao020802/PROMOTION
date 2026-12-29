@@ -58,7 +58,15 @@ function selectPrice(data,cells,context){
  const identity=pricingIdentity(cells.H,cells.I,cells.J,context);
  const typed=matchTypedPrice(data.policy,identity,cells.D,{...context,center:cells.B});
  if(identity.conflicts.length)return {identity,key:identity.key,gross:null,discount:null,maxTerms:null,refs:[],issue:'CHECK - KHÓA GIÁ MÂU THUẪN: '+identity.conflicts.join(', ')};
- if(typed)return typed;
+ if(typed){
+  // Q4, October and September 2026 ended on 31/12/2026; a 2027 price keeps
+  // a 2026 programme label visible instead of using it silently.
+  const stale=typed.regime==='y2027'&&discountOffers(cells.L).some(offer=>['q4','october','september'].includes(discountPolicyMatch(offer,cells.D).period));
+  return stale&&!typed.issue?{...typed,issue:'CHECK - NGOÀI THỜI KỲ DISCOUNT: ưu đãi 2026 trên CT từ 01/01/2027 tính theo bảng giá 2027.'}:typed;
+ }
+ // The 2027 sheet's split text (B25) still says 30% while its 36-month
+ // table gives 23%; no split price is applied until that is confirmed.
+ if(identity.variant==='split'&&number(cells.D)&&cells.D>=dateSerial('2027-01-01'))return {identity,key:identity.key,refs:[{file:'2026 Price & Promotion - update 29.12.26.xlsx',sheet:'New price from 1st Jan 2027',row:25,cell:'B25'}],gross:null,discount:null,maxTerms:null,issue:'CHECK - GÓI CHIA ĐÔI 2027: đoạn chia đôi (B25) ghi giảm 30%, khác mức 23% của gói 36 tháng trong bảng giá từ 01/01/2027. Cần xác nhận mức giảm trước khi tính.'};
  const canonical=canonicalCourseName(identity);
  if(canonical&&identity.year===2026&&['standard','ahp','split'].includes(identity.variant)){
   const normalized={...cells,H:canonical,I:identity.hours+' hrs/week',J:identity.variant==='split'?String(identity.packageKey):identity.months+' months'};
