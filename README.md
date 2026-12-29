@@ -1,3 +1,13 @@
+## Đọc hóa đơn gốc của CT chuyển tiền · cầu nối 1.6.32
+
+Ví dụ Hub `contract/detail/742063`: CT tổng `AKH2612-CT-0057379` nhận 7.200.000 (Other) từ `AKH2611-CT-0052239` của cùng học viên, hóa đơn gốc nằm ở tháng 11.
+
+- **Trạng thái Paid:** Hub có lúc chỉ ghi trạng thái *Paid* (hoặc `IsComplete` dạng 1 / "true") thay cho cờ `IsComplete=true`. Promotion giờ nhận cả hai, ở trang chi tiết CT, Learner Payments và dòng Other / Transfer / Moving chuyển vào. Nhờ vậy CT gốc được lần ra và hóa đơn của nó được đọc. Hub ghi rõ chưa thanh toán (`IsComplete=false`, *Unpaid*) thì vẫn không cộng.
+- **Lý do cụ thể:** dòng *Chờ hóa đơn gốc* trong bảng *Phân bổ vào hợp đồng* ghi đúng lý do của CT gốc: Hub chưa ghi Paid, số tiền Paid bằng 0, chưa có ngày hoàn tất, chưa đọc được số hóa đơn / E-Invoice, hoặc hóa đơn khác Hub. Nếu chưa đọc CT gốc trên Hub, dòng đó ghi rõ là chưa có dữ liệu. Dòng trả góp chưa đến hạn (0 đ, Unpaid) không còn bị báo thiếu hóa đơn.
+- **Nút *Đọc hóa đơn gốc …*:** mở mục *Liên kết CT / DEP trên Hub* với đúng CT gốc. Ở đó gắn link (nếu chưa có), rồi Promotion tự đọc Payment Info và hóa đơn của CT đó và tính lại.
+
+Cập nhật cầu nối 1.6.32, tải lại Promotion và tab Hub.
+
 ## Transfer khác số tiền hóa đơn gốc · cầu nối 1.6.31
 
 Ví dụ Hub `contract/detail/742165`: `LTT2603-CT-0012689` của học viên khác chuyển 36.346.667 sang `LTT2612-CT-0058012` (Transfer fee), rồi chuyển tiếp vào CT tổng `LTT2612-CT-0057438` (Other).

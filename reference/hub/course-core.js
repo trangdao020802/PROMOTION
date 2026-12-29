@@ -225,6 +225,17 @@ var PromotionHubCourse = (() => {
     const type = hubPaymentType(p);
     return outgoingHubPayment(p) || Number(p?.PaymentTypeId ?? p?.typeId) === 10 || /^other$/i.test(type) || /transfer|moving|deposit[\s-]+to[\s-]+contract/i.test(type) || internalMethod(String(p?.method ?? ""));
   }
+  var PAID_STATUS = /^(?:paid|completed?|done|success(?:ful)?|đã thanh toán|đã thu|hoàn thành|hoàn tất)$/i;
+  var UNPAID_STATUS = /^(?:unpaid|pending|waiting|cancel(?:l?ed)?|void|failed|chưa thanh toán|chờ thanh toán|đã hủy|hủy)$/i;
+  function hubPaymentPaid(raw) {
+    const flag = raw?.IsComplete ?? raw?.IsPaid ?? raw?.Complete;
+    if (flag === true || flag === 1 || /^(?:true|1)$/i.test(typeof flag === "string" ? flag.trim() : "")) return true;
+    if (flag === false || flag === 0 || /^(?:false|0)$/i.test(typeof flag === "string" ? flag.trim() : "")) return false;
+    const status = [raw?.StatusName, raw?.PaymentStatusName, raw?.Status, raw?.PaymentStatus].find((v) => typeof v === "string" && v.trim());
+    if (!status) return null;
+    const s = status.trim().replace(/\s+/g, " ");
+    return PAID_STATUS.test(s) ? true : UNPAID_STATUS.test(s) ? false : null;
+  }
 
   // src/core/hub-upgrade.mjs
   var HUB2 = "https://hub24.apollo.vn:7777";
@@ -461,7 +472,7 @@ var PromotionHubCourse = (() => {
   }
   function outgoingFromRaw(rows) {
     return mergeHubOutgoingPayments(rows.flatMap((p) => {
-      if (!outgoingHubPayment(p) || p.IsComplete !== true) return [];
+      if (!outgoingHubPayment(p) || hubPaymentPaid(p) !== true) return [];
       const code = paymentCode(p.PaymentCode), date2 = moveDay(p.TransferDate ?? p.CompleteDate ?? p.PaymentDate), amount = paidAmount(p);
       return code && date2 && amount > 0 ? [{ code, amount, date: date2 }] : [];
     }));
@@ -475,7 +486,7 @@ var PromotionHubCourse = (() => {
       if (!id3(r.PaymentId) || paidAmount(r) === null) return null;
       const code = text3(r.PaymentCode);
       if (code.length > 150 || code && !/^[A-Za-z0-9][A-Za-z0-9_.:/-]*$/.test(code)) return null;
-      rows.push({ id: id3(r.PaymentId), code, amount: paidAmount(r), totalAmount: number(r.TotalAmount), remaining: number(r.RemainAmount), typeId: id3(r.PaymentTypeId), type: hubPaymentType(r).slice(0, 200), method: text3(r.PaymentMethodTypeName || r.PaymentMethodName).slice(0, 200), scheduledDate: moveDay(r.ScheduledDate), completeDate: moveDay(r.CompleteDate ?? r.PaymentDate), complete: typeof r.IsComplete === "boolean" ? r.IsComplete : null, ...projectPaymentInvoice(r) });
+      rows.push({ id: id3(r.PaymentId), code, amount: paidAmount(r), totalAmount: number(r.TotalAmount), remaining: number(r.RemainAmount), typeId: id3(r.PaymentTypeId), type: hubPaymentType(r).slice(0, 200), method: text3(r.PaymentMethodTypeName || r.PaymentMethodName).slice(0, 200), scheduledDate: moveDay(r.ScheduledDate), completeDate: moveDay(r.CompleteDate ?? r.PaymentDate), complete: hubPaymentPaid(r), ...projectPaymentInvoice(r) });
     }
     return new Set(rows.map((r) => r.id)).size === rows.length ? rows : null;
   }
@@ -518,7 +529,7 @@ var PromotionHubCourse = (() => {
     for (const p of [...paymentList(root, id3(root.ContractId ?? root.DepositId ?? root.Id)) ?? [], ...extraPayments]) {
       const type = hubPaymentType(p), other = contractCode(p.RelatedContractDepositNo ?? p.RelatedContractNo ?? p.RelatedDepositNo), amount = paidAmount(p), day2 = moveDay(p.TransferDate ?? p.CompleteDate ?? p.PaymentDate), reference = text3(p.PaymentCode);
       const direction = outgoingHubPayment(p) || ct2.includes("-DEP-") && /deposit[ -]+to[ -]+contract/i.test(type) ? "out" : "in";
-      if (!other || other === ct2 || p.IsComplete !== true || !(amount > 0) || !day2 || /refund/i.test(type)) continue;
+      if (!other || other === ct2 || hubPaymentPaid(p) !== true || !(amount > 0) || !day2 || /refund/i.test(type)) continue;
       if (direction === "in" && !internalHubPayment({ ...p, method: p.PaymentMethodTypeName || p.PaymentMethodName })) continue;
       if (reference && !/^[A-Za-z0-9][A-Za-z0-9_.:/-]*$/.test(reference)) continue;
       const from = direction === "out" ? ct2 : other, to = direction === "out" ? other : ct2;

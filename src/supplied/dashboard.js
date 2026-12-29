@@ -901,6 +901,17 @@ function jt({ hubLinks: e2, onHubSaved: t2, row: n2, original: r2, savedEdit: i2
   let w2 = (0, l.useRef)(null), T2 = (0, l.useRef)(null), [E2, D2] = (0, l.useState)(false), [O2, k2] = (0, l.useState)(false), [A2, j2] = (0, l.useState)(false), [M2, N2] = (0, l.useState)(``), P2 = n2 ? Oe(n2) : [], F2 = P2.includes(M2) ? M2 : P2[0], [I2, ee2] = (0, l.useState)(false), [L2, R2] = (0, l.useState)(false), [z2, ie2] = (0, l.useState)(false), [B2, ae2] = (0, l.useState)(false), V2 = () => {
     I2 || L2 || B2 ? ie2(true) : g2();
   }, oe2 = fe(n2?.cells.K), H2 = n2?voucherForStudent(u2,oe2,n2.cells.F,n2.cells.G):null, se2 = c2.some((e3) => !e3.custom && fe(e3.AH) === oe2);
+  // The Payments ledger asks to open a CT/DEP whose original invoice is still
+  // missing: pick it in "Liên kết CT / DEP trên Hub", open that section and
+  // bring it into view, where its link is found and its invoices are read.
+  (0, l.useEffect)(() => {
+    let open = (e3) => {
+      let ct = J(e3?.detail?.ct);
+      if (!ct || !P2.includes(ct)) return;
+      N2(ct), k2(true), requestAnimationFrame(() => T2.current?.scrollIntoView({ behavior: `smooth`, block: `start` }));
+    };
+    return window.addEventListener(`promotion:open-hub-document`, open), () => window.removeEventListener(`promotion:open-hub-document`, open);
+  }, [P2.join(`|`)]);
   return (0, l.useEffect)(() => {
     ee2(false), R2(false), ae2(false), ie2(false), N2(``), k2(false), j2(false);
   }, [n2?.id]), (0, l.useEffect)(() => {

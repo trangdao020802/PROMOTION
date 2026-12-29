@@ -19,6 +19,13 @@ function TraceEvidence({refs=[]}:{refs?:any[]}){
  if(!refs.length)return <span className="moving-no-evidence">Chưa có căn cứ</span>;
  return <details className="moving-evidence"><summary>{refs.length} căn cứ nguồn</summary>{refs.map((ref,i)=><p key={i}><strong>{ref.file}</strong><br/>{ref.sheet} · dòng {ref.rows?.join(', ')??ref.row}</p>)}</details>;
 }
+// Asks the drawer's "Liên kết CT / DEP trên Hub" section to open this CT/DEP,
+// where its link is found and its Payment Info and invoices are read.
+export const openHubDocument=(ct:string)=>window.dispatchEvent(new CustomEvent('promotion:open-hub-document',{detail:{ct}}));
+const originHelp=(r:any)=>r.origin?<span className="ledger-origin">
+ {r.origin.reasons.length?r.origin.reasons.map((x:string)=><small key={x}>{x}</small>):<small>Chưa có hóa đơn gốc của {r.origin.ct} trong dữ liệu: chưa đọc Payment Info của CT này trên Hub, hoặc PaymentList tháng đó chưa được nạp.</small>}
+ <button type="button" className="ledger-origin-open" title={'Mở '+r.origin.ct+' trong Liên kết CT / DEP trên Hub để đọc Payment Info và hóa đơn'} onClick={e=>{e.stopPropagation();openHubDocument(r.origin.ct);}}>Đọc hóa đơn gốc</button>
+</span>:null;
 export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
  const data=paymentAllocations(row),ledger=paymentLedger(row,data),total=String(row.cells.contractTotal??'');
  const [hover,setHover]=useState<string|null>(null),hot=hover?ledgerHighlight(ledger,hover):new Set<string>();
@@ -49,10 +56,10 @@ export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
      <tbody onMouseLeave={()=>setHover(null)} onBlur={()=>setHover(null)}>{ledger.groups.flatMap((g:any,gi:number)=>g.rows.map((r:any,i:number)=>{const span=g.rows.length,allocation=(r:any)=>{const a=r.allocation;
      if(a.state==='counted')return a.amount==null?<span className="ledger-note" title="Nguồn tiền trộn nhiều hóa đơn; tổng vẫn tính theo phân bổ đã xác nhận">Chưa tách</span>:<strong>{money(a.amount)}</strong>;
      if(a.state==='unverified')return <span className="ledger-warning">Chưa xác minh</span>;
-     if(a.state==='pending')return <span className="ledger-warning">Chờ hóa đơn gốc</span>;
+     if(a.state==='pending')return <span className="ledger-warning">Chờ hóa đơn gốc{originHelp(r)}</span>;
      const differs=r.amountMismatch&&<small className="ledger-note" title="Số Transfer khác số tiền hóa đơn gốc; với Transfer điều này được chấp nhận và cộng theo số Transfer">Khác hóa đơn gốc {money(r.amountMismatch.invoice)} · chấp nhận theo Transfer</small>;
      if(a.state==='internal')return <span className="ledger-note">Chuyển nội bộ{differs}</span>;
-     if(a.state==='other-person')return <span className="ledger-other">Transfer từ người khác{a.pending?<small className="ledger-warning">Chưa cộng · chờ hóa đơn gốc</small>:differs}</span>;
+     if(a.state==='other-person')return <span className="ledger-other">Transfer từ người khác{a.pending?<small className="ledger-warning">Chưa cộng · chờ hóa đơn gốc{originHelp(r)}</small>:differs}</span>;
      return <span className="ledger-note" title="Không phân bổ vào CT này">—</span>;};
       return <tr key={r.key} className={[gi%2?'ledger-alt':'',g.master?'ledger-master':'',i===0?'ledger-first':'',hot.has(r.key)?'ledger-hot':'',g.otherPerson?'ledger-other-person':''].filter(Boolean).join(' ')} data-invoice={r.receipt?.id} data-contract={r.contract} onMouseEnter={()=>setHover(r.key)} onFocus={()=>setHover(r.key)}>
        {i===0&&<td rowSpan={span} className={'ledger-doc'+(g.rows.some((x:any)=>hot.has(x.key))?' ledger-hot-cell':'')}>{doc(g.contract,true)}{g.master&&<small>Contract tổng</small>}{g.otherPerson&&<small className="ledger-other">Học viên khác{g.owner?`: ${who(g.owner)}`:''}</small>}</td>}

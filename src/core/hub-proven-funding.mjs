@@ -15,6 +15,19 @@ const day=value=>typeof value==='number'?value:(Date.parse(String(value)+'T00:00
 const positive=value=>typeof value==='number'&&Number.isFinite(value)&&value>0;
 const signature=m=>JSON.stringify([m.from,m.to,Math.floor(m.date)]);
 const unique=a=>[...new Set(a)];
+// Says exactly why a Hub payment of an origin CT/DEP cannot be used as its
+// original invoice yet, so the reader knows what to read or check on Hub.
+const CONFLICT={number:'số hóa đơn',date:'ngày hóa đơn',amount:'số tiền hóa đơn'};
+function originMissing(p,{conflicts,amountDiffers}){
+ const code=p.code||'khoản thu',money=v=>Number(v).toLocaleString('vi-VN')+' đ';
+ if(p.complete!==true)return code+': Hub chưa ghi khoản này là Paid.';
+ if(!(Number.isFinite(p.amount)&&p.amount>0))return code+': số tiền Paid trên Hub bằng 0.';
+ if(!p.completeDate)return code+': Hub chưa có ngày hoàn tất thanh toán.';
+ if(!p.invoiceRef)return code+': chưa đọc được số hóa đơn / E-Invoice. Bấm Đọc lại chứng từ CT này trên Hub.';
+ if(conflicts.length)return code+': '+conflicts.map(c=>CONFLICT[c]??c).join(', ')+' khác giữa Hub và hóa đơn đã đọc.';
+ if(amountDiffers)return code+': hóa đơn ghi '+money(p.invoice.amount)+', khoản Paid '+money(p.amount)+'.';
+ return null;
+}
 export function hubFundingSources(input,{datasetId,facts=[],links=[]}={}){
  const urls=new Map(links.map(l=>[l.ct,l.url]));
  const parents=facts.filter(f=>f.datasetId===datasetId&&code(f.masterCt)?.includes('-CT-')&&f.student&&code(f.ct)&&
@@ -90,9 +103,11 @@ export function hubFundingSources(input,{datasetId,facts=[],links=[]}={}){
    // straight into the CT tổng keeps the strict amount check.
    const transferOrigin=f.ct!==f.masterCt,conflicts=(p.invoice?.conflicts??[]).filter(c=>!(transferOrigin&&c==='amount'));
    const amountDiffers=p.invoice?.amount!=null&&Math.abs(p.invoice.amount-p.amount)>1;
-   if(!p.invoiceRef||conflicts.length||amountDiffers&&!transferOrigin||p.complete!==true||!p.completeDate||!positive(p.amount)){
-    pending.push({origin:f.ct,paymentCode:p.code,reason:'Thiếu hóa đơn Paid gốc, ngày hoặc mã E-Invoice / VAT'});continue;
-   }
+   // An unpaid schedule line (an installment not yet due, a 0 đ row) is no
+   // original receipt and no missing evidence either.
+   if(p.complete===false&&!positive(p.amount))continue;
+   const missing=originMissing(p,{conflicts,amountDiffers:amountDiffers&&!transferOrigin});
+   if(missing){pending.push({origin:f.ct,paymentCode:p.code,reason:missing});continue;}
    if(!reaches(f.ct,f.masterCt)){pending.push({origin:f.ct,paymentCode:p.code,reason:'Chưa có đường Moving / Transfer về CT tổng'});continue;}
    const invoiceNo=paymentInvoiceNumber(p);
    addedCash.push({payment:p.code,contract:f.ct,student:'',vat:invoiceNo??p.invoiceRef,date:day(p.completeDate),amount:p.amount,paid:true,cancelled:false,

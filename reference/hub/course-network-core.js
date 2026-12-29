@@ -369,6 +369,17 @@ var PromotionHubCourseNetwork = (() => {
     const type = hubPaymentType(p);
     return outgoingHubPayment(p) || Number(p?.PaymentTypeId ?? p?.typeId) === 10 || /^other$/i.test(type) || /transfer|moving|deposit[\s-]+to[\s-]+contract/i.test(type) || internalMethod(String(p?.method ?? ""));
   }
+  var PAID_STATUS = /^(?:paid|completed?|done|success(?:ful)?|đã thanh toán|đã thu|hoàn thành|hoàn tất)$/i;
+  var UNPAID_STATUS = /^(?:unpaid|pending|waiting|cancel(?:l?ed)?|void|failed|chưa thanh toán|chờ thanh toán|đã hủy|hủy)$/i;
+  function hubPaymentPaid(raw) {
+    const flag = raw?.IsComplete ?? raw?.IsPaid ?? raw?.Complete;
+    if (flag === true || flag === 1 || /^(?:true|1)$/i.test(typeof flag === "string" ? flag.trim() : "")) return true;
+    if (flag === false || flag === 0 || /^(?:false|0)$/i.test(typeof flag === "string" ? flag.trim() : "")) return false;
+    const status = [raw?.StatusName, raw?.PaymentStatusName, raw?.Status, raw?.PaymentStatus].find((v) => typeof v === "string" && v.trim());
+    if (!status) return null;
+    const s = status.trim().replace(/\s+/g, " ");
+    return PAID_STATUS.test(s) ? true : UNPAID_STATUS.test(s) ? false : null;
+  }
 
   // src/core/hub-upgrade.mjs
   var HUB2 = "https://hub24.apollo.vn:7777";
@@ -658,7 +669,7 @@ var PromotionHubCourseNetwork = (() => {
   }
   function outgoingFromRaw(rows) {
     return mergeHubOutgoingPayments(rows.flatMap((p) => {
-      if (!outgoingHubPayment(p) || p.IsComplete !== true) return [];
+      if (!outgoingHubPayment(p) || hubPaymentPaid(p) !== true) return [];
       const code2 = paymentCode(p.PaymentCode), date2 = moveDay(p.TransferDate ?? p.CompleteDate ?? p.PaymentDate), amount2 = paidAmount(p);
       return code2 && date2 && amount2 > 0 ? [{ code: code2, amount: amount2, date: date2 }] : [];
     }));
@@ -672,7 +683,7 @@ var PromotionHubCourseNetwork = (() => {
       if (!id3(r.PaymentId) || paidAmount(r) === null) return null;
       const code2 = text3(r.PaymentCode);
       if (code2.length > 150 || code2 && !/^[A-Za-z0-9][A-Za-z0-9_.:/-]*$/.test(code2)) return null;
-      rows.push({ id: id3(r.PaymentId), code: code2, amount: paidAmount(r), totalAmount: number(r.TotalAmount), remaining: number(r.RemainAmount), typeId: id3(r.PaymentTypeId), type: hubPaymentType(r).slice(0, 200), method: text3(r.PaymentMethodTypeName || r.PaymentMethodName).slice(0, 200), scheduledDate: moveDay(r.ScheduledDate), completeDate: moveDay(r.CompleteDate ?? r.PaymentDate), complete: typeof r.IsComplete === "boolean" ? r.IsComplete : null, ...projectPaymentInvoice(r) });
+      rows.push({ id: id3(r.PaymentId), code: code2, amount: paidAmount(r), totalAmount: number(r.TotalAmount), remaining: number(r.RemainAmount), typeId: id3(r.PaymentTypeId), type: hubPaymentType(r).slice(0, 200), method: text3(r.PaymentMethodTypeName || r.PaymentMethodName).slice(0, 200), scheduledDate: moveDay(r.ScheduledDate), completeDate: moveDay(r.CompleteDate ?? r.PaymentDate), complete: hubPaymentPaid(r), ...projectPaymentInvoice(r) });
     }
     return new Set(rows.map((r) => r.id)).size === rows.length ? rows : null;
   }
@@ -715,7 +726,7 @@ var PromotionHubCourseNetwork = (() => {
     for (const p of [...paymentList(root, id3(root.ContractId ?? root.DepositId ?? root.Id)) ?? [], ...extraPayments]) {
       const type = hubPaymentType(p), other = contractCode(p.RelatedContractDepositNo ?? p.RelatedContractNo ?? p.RelatedDepositNo), amount2 = paidAmount(p), day2 = moveDay(p.TransferDate ?? p.CompleteDate ?? p.PaymentDate), reference = text3(p.PaymentCode);
       const direction = outgoingHubPayment(p) || ct2.includes("-DEP-") && /deposit[ -]+to[ -]+contract/i.test(type) ? "out" : "in";
-      if (!other || other === ct2 || p.IsComplete !== true || !(amount2 > 0) || !day2 || /refund/i.test(type)) continue;
+      if (!other || other === ct2 || hubPaymentPaid(p) !== true || !(amount2 > 0) || !day2 || /refund/i.test(type)) continue;
       if (direction === "in" && !internalHubPayment({ ...p, method: p.PaymentMethodTypeName || p.PaymentMethodName })) continue;
       if (reference && !/^[A-Za-z0-9][A-Za-z0-9_.:/-]*$/.test(reference)) continue;
       const from = direction === "out" ? ct2 : other, to = direction === "out" ? other : ct2;
@@ -1187,7 +1198,7 @@ var PromotionHubCourseNetwork = (() => {
         if (!plain3(raw) || raw.KidId != null && id4(raw.KidId) !== learner.kidId) continue;
         const explicit = code(raw.ContractDepositNo ?? raw.ContractNo ?? raw.DepositNo), owner = id4(raw.ContractDepositId ?? raw.ContractId ?? raw.DepositId);
         if (explicit && explicit !== ct2 || owner && owner !== contractId) continue;
-        const paymentCode2 = text5(raw.PaymentCode).toUpperCase(), paid = raw.IsComplete === true || raw.IsComplete !== false && /^paid$/i.test(text5(raw.StatusName || raw.Status || raw.PaymentStatusName));
+        const paymentCode2 = text5(raw.PaymentCode).toUpperCase(), paid = hubPaymentPaid(raw) === true;
         const paidAmount2 = amount(raw.PaidAmount ?? raw.Amount), completeDate = invoiceDay(raw.CompleteDate ?? raw.PaymentDate);
         if (!/^[A-Z0-9]+-PAY-[A-Z0-9-]{3,30}$/i.test(paymentCode2) || paidAmount2 === null) continue;
         const method = text5(raw.PaymentMethodTypeName || raw.PaymentMethodName).slice(0, 200), type = hubPaymentType(raw).slice(0, 200);

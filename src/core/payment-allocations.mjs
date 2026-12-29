@@ -110,12 +110,17 @@ export function paymentLedger(row,data=paymentAllocations(row)){
  }
  for(const h of data.hubReceipts??[])rows.push({key:'hub:'+h.origin+'|'+h.paymentCode,kind:'hub',receipt:h,contract:h.origin,payment:h.paymentCode,related:null,date:isoSerial(h.completeDate),
   type:'Payment',amount:amountOf(h.allocated),status:'Paid',verified:true,refs:[],student:null,allocation:{state:'counted',amount:amountOf(h.allocated)}});
+ // Why Promotion could not use the origin's invoice yet: what Hub said about
+ // the origin's payments, or that the origin has not been read from Hub.
+ const hubPending=row.reconciliation?.hubSupplement?.pending??row.account?.hubSupplement?.pending??[];
+ const originReasons=ct=>[...new Set(hubPending.filter(p=>p.origin===ct||p.from===ct).map(p=>String(p.reason)))].slice(0,6);
  for(const e of data.movements??[]){
   const from=id(e.fromStudent),to=id(e.toStudent)??(e.to===ct?owner:null),waiting=e.to===ct&&pending.has(key(e));
   const other=!!(from&&to&&from!==to);
   rows.push({key:'move:'+key(e),kind:'move',move:e,contract:e.to,payment:(e.transferPayments??[]).join(', ')||null,related:e.from,date:e.date,periodEnd:e.dateBasis==='period-end',
    type:e.kind||'Transfer',amount:amountOf(e.amount),status:e.invoiceBacked?'Paid':null,verified:!!e.invoiceBacked,refs:e.refs??[],student:to,
    ...(other?{from:person(from),to:person(to)}:{}),...(e.amountMismatch?{amountMismatch:e.amountMismatch}:{}),
+   ...(waiting&&e.from?{origin:{ct:e.from,reasons:originReasons(e.from)}}:{}),
    allocation:other?{state:'other-person',pending:waiting,from:person(from)}:{state:waiting?'pending':'internal'}});
  }
  const groups=new Map();

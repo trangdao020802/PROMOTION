@@ -1,7 +1,7 @@
 import {hubList,projectHubContract,projectHubLearner,mergeHubFinanceFacts,mergeHubOutgoingPayments,validateHubContract} from './hub-contract.mjs';
 import {hubDocumentCode} from './hub-document.mjs';
 import {invoiceDay,projectPaymentInvoice,mergePaymentInvoice} from './hub-invoice.mjs';
-import {hubPaymentType,internalHubPayment,outgoingHubPayment} from './hub-payment-kind.mjs';
+import {hubPaymentType,internalHubPayment,outgoingHubPayment,hubPaymentPaid} from './hub-payment-kind.mjs';
 import {upgradeEdges} from './hub-upgrade.mjs';
 const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const id=v=>/^[1-9]\d{0,14}$/.test(String(v??''))?String(v):null;
@@ -29,7 +29,7 @@ export function projectLearnerPaymentPage(value,root){
    if(!plain(raw)||raw.KidId!=null&&id(raw.KidId)!==learner.kidId)continue;
    const explicit=code(raw.ContractDepositNo??raw.ContractNo??raw.DepositNo),owner=id(raw.ContractDepositId??raw.ContractId??raw.DepositId);
    if(explicit&&explicit!==ct||owner&&owner!==contractId)continue;
-   const paymentCode=text(raw.PaymentCode).toUpperCase(),paid=raw.IsComplete===true||raw.IsComplete!==false&&/^paid$/i.test(text(raw.StatusName||raw.Status||raw.PaymentStatusName));
+   const paymentCode=text(raw.PaymentCode).toUpperCase(),paid=hubPaymentPaid(raw)===true;
    const paidAmount=amount(raw.PaidAmount??raw.Amount),completeDate=invoiceDay(raw.CompleteDate??raw.PaymentDate);
    if(!/^[A-Z0-9]+-PAY-[A-Z0-9-]{3,30}$/i.test(paymentCode)||paidAmount===null)continue;
    const method=text(raw.PaymentMethodTypeName||raw.PaymentMethodName).slice(0,200),type=hubPaymentType(raw).slice(0,200);

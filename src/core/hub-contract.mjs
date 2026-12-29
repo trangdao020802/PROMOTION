@@ -4,7 +4,7 @@ import {normalizeHubDiscount} from './hub-discount.mjs';
 import {hubDocumentCode} from './hub-document.mjs';
 import {projectUpgradeLinks,validUpgradeLinks,upgradeDate,upgradeAncestors,mergeUpgradeLinks} from './hub-upgrade.mjs';
 import {invoiceReference,paymentReceiptReference,projectPaymentInvoice,validateInvoice,eInvoiceKey,mergePaymentInvoice,invoiceKeyFromURL,HUB_FINANCE_REVISION} from './hub-invoice.mjs';
-import {hubPaymentType,internalHubPayment,outgoingHubPayment} from './hub-payment-kind.mjs';
+import {hubPaymentType,internalHubPayment,outgoingHubPayment,hubPaymentPaid} from './hub-payment-kind.mjs';
 export const HUB_CONTRACT_SCHEMA='apollo-hub-contract/v1';
 const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const text=v=>typeof v==='string'?v.trim().replace(/\s+/g,' '):'';
@@ -56,7 +56,7 @@ export function mergeHubOutgoingPayments(...lists){
 }
 function outgoingFromRaw(rows){
  return mergeHubOutgoingPayments(rows.flatMap(p=>{
-  if(!outgoingHubPayment(p)||p.IsComplete!==true)return [];
+  if(!outgoingHubPayment(p)||hubPaymentPaid(p)!==true)return [];
   const code=paymentCode(p.PaymentCode),date=moveDay(p.TransferDate??p.CompleteDate??p.PaymentDate),amount=paidAmount(p);
   return code&&date&&amount>0?[{code,amount,date}]:[];
  }));
@@ -68,7 +68,7 @@ export function projectContractPayments(value,contractId){
   if(outgoingHubPayment(r))continue;
   if(!id(r.PaymentId)||paidAmount(r)===null)return null;
   const code=text(r.PaymentCode);if(code.length>150||code&&!/^[A-Za-z0-9][A-Za-z0-9_.:/-]*$/.test(code))return null;
-  rows.push({id:id(r.PaymentId),code,amount:paidAmount(r),totalAmount:number(r.TotalAmount),remaining:number(r.RemainAmount),typeId:id(r.PaymentTypeId),type:hubPaymentType(r).slice(0,200),method:text(r.PaymentMethodTypeName||r.PaymentMethodName).slice(0,200),scheduledDate:moveDay(r.ScheduledDate),completeDate:moveDay(r.CompleteDate??r.PaymentDate),complete:typeof r.IsComplete==='boolean'?r.IsComplete:null,...projectPaymentInvoice(r)});
+  rows.push({id:id(r.PaymentId),code,amount:paidAmount(r),totalAmount:number(r.TotalAmount),remaining:number(r.RemainAmount),typeId:id(r.PaymentTypeId),type:hubPaymentType(r).slice(0,200),method:text(r.PaymentMethodTypeName||r.PaymentMethodName).slice(0,200),scheduledDate:moveDay(r.ScheduledDate),completeDate:moveDay(r.CompleteDate??r.PaymentDate),complete:hubPaymentPaid(r),...projectPaymentInvoice(r)});
  }
  return new Set(rows.map(r=>r.id)).size===rows.length?rows:null;
 }
@@ -107,7 +107,7 @@ export function projectHubMovements(root,extraPayments=[]){
  for(const p of [...(paymentList(root,id(root.ContractId??root.DepositId??root.Id))??[]),...extraPayments]){
   const type=hubPaymentType(p),other=contractCode(p.RelatedContractDepositNo??p.RelatedContractNo??p.RelatedDepositNo),amount=paidAmount(p),day=moveDay(p.TransferDate??p.CompleteDate??p.PaymentDate),reference=text(p.PaymentCode);
   const direction=outgoingHubPayment(p)||ct.includes('-DEP-')&&/deposit[ -]+to[ -]+contract/i.test(type)?'out':'in';
-  if(!other||other===ct||p.IsComplete!==true||!(amount>0)||!day||/refund/i.test(type))continue;
+  if(!other||other===ct||hubPaymentPaid(p)!==true||!(amount>0)||!day||/refund/i.test(type))continue;
   if(direction==='in'&&!internalHubPayment({...p,method:p.PaymentMethodTypeName||p.PaymentMethodName}))continue;
   if(reference&&!/^[A-Za-z0-9][A-Za-z0-9_.:/-]*$/.test(reference))continue;
   const from=direction==='out'?ct:other,to=direction==='out'?other:ct;
