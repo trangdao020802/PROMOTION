@@ -5948,7 +5948,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -5958,8 +5958,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -5990,7 +5990,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6000,8 +6000,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6032,7 +6032,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6042,8 +6042,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6074,7 +6074,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6084,8 +6084,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6116,7 +6116,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6126,8 +6126,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6158,7 +6158,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6168,8 +6168,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6200,7 +6200,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6210,8 +6210,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6242,7 +6242,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6252,8 +6252,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6284,7 +6284,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6294,8 +6294,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6326,7 +6326,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6336,8 +6336,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6368,7 +6368,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6378,8 +6378,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6410,7 +6410,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6420,8 +6420,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6452,7 +6452,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6462,8 +6462,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6494,7 +6494,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6504,8 +6504,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6536,7 +6536,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6546,8 +6546,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6578,7 +6578,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6588,8 +6588,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6620,7 +6620,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6630,8 +6630,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6662,7 +6662,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6672,8 +6672,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6704,7 +6704,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6714,8 +6714,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6746,7 +6746,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6756,8 +6756,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6788,7 +6788,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6798,8 +6798,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6830,7 +6830,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6840,8 +6840,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6872,7 +6872,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6882,8 +6882,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6914,7 +6914,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6924,8 +6924,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6956,7 +6956,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -6966,8 +6966,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -6998,7 +6998,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7008,8 +7008,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7040,7 +7040,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7050,8 +7050,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7082,7 +7082,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7092,8 +7092,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7124,7 +7124,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7134,8 +7134,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7166,7 +7166,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7176,8 +7176,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7208,7 +7208,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7218,8 +7218,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7250,7 +7250,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7260,8 +7260,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7292,7 +7292,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7302,8 +7302,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7334,7 +7334,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7344,8 +7344,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7376,7 +7376,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7386,8 +7386,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7418,7 +7418,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7428,8 +7428,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7460,7 +7460,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7470,8 +7470,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7502,7 +7502,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7512,8 +7512,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7544,7 +7544,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7554,8 +7554,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7586,7 +7586,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7596,8 +7596,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7628,7 +7628,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7638,8 +7638,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7670,7 +7670,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7680,8 +7680,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7712,7 +7712,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7722,8 +7722,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7754,7 +7754,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7764,8 +7764,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7796,7 +7796,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7806,8 +7806,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7838,7 +7838,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7848,8 +7848,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7880,7 +7880,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7890,8 +7890,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7922,7 +7922,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7932,8 +7932,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -7964,7 +7964,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -7974,8 +7974,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8006,7 +8006,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8016,8 +8016,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8048,7 +8048,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8058,8 +8058,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8090,7 +8090,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8100,8 +8100,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8132,7 +8132,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8142,8 +8142,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8174,7 +8174,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8184,8 +8184,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8216,7 +8216,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8226,8 +8226,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8258,7 +8258,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8268,8 +8268,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8300,7 +8300,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8310,8 +8310,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8342,7 +8342,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8352,8 +8352,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8384,7 +8384,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8394,8 +8394,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8426,7 +8426,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8436,8 +8436,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8468,7 +8468,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8478,8 +8478,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8510,7 +8510,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8520,8 +8520,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8552,7 +8552,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8562,8 +8562,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8594,7 +8594,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8604,8 +8604,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8636,7 +8636,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8646,8 +8646,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8678,7 +8678,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8688,8 +8688,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8720,7 +8720,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8730,8 +8730,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8762,7 +8762,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8772,8 +8772,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8804,7 +8804,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8814,8 +8814,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8846,7 +8846,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8856,8 +8856,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 1.000.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8888,7 +8888,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8898,8 +8898,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8930,7 +8930,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8940,8 +8940,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -8972,7 +8972,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -8982,8 +8982,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9014,7 +9014,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9024,8 +9024,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9056,7 +9056,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9066,8 +9066,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9098,7 +9098,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9108,8 +9108,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9140,7 +9140,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9150,8 +9150,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 53,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9182,7 +9182,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 4,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9192,8 +9192,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9224,7 +9224,7 @@
       "maxTerms": 12,
       "straight": 1,
       "loyalty": 3,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9234,8 +9234,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9266,7 +9266,7 @@
       "maxTerms": 9,
       "straight": 1,
       "loyalty": 2,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9276,8 +9276,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9308,7 +9308,7 @@
       "maxTerms": 6,
       "straight": 1,
       "loyalty": 0,
-      "referral": null,
+      "referral": 1,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9318,8 +9318,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và Referral/Sibling theo điều kiện riêng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Ưu đãi gói dài cộng gộp với trả thẳng tặng 1 tháng, tặng 4/3/2 tháng cho học viên hiện tại đã đóng trên 30 triệu (gói 36/24/18 tháng) và tặng 1 tháng cho New được giới thiệu / Sibling New.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9350,7 +9350,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9360,8 +9360,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9392,7 +9392,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9402,8 +9402,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",
@@ -9434,7 +9434,7 @@
       "maxTerms": 0,
       "straight": 0,
       "loyalty": 0,
-      "referral": null,
+      "referral": 0,
       "from": "2027-01-01",
       "to": "2027-12-31",
       "center": "*",
@@ -9444,8 +9444,8 @@
       "source": "2026 Price & Promotion - update 29.12.26.xlsx",
       "sheet": "New price from 1st Jan 2027",
       "row": 36,
-      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại.",
-      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi, trả thẳng.",
+      "approval": "Bảng học phí áp dụng từ 01/01/2027 cho học viên mới và hiện tại. Mức Referral/Sibling giữ như Q4/2026 (đã xác nhận 29/12/2026).",
+      "conditions": "Gói 9/6/3 tháng theo giá tháng, không có ưu đãi gói dài, trả thẳng. New được giới thiệu / Sibling New giảm 800.000 VND.",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 29.12.26.xlsx",

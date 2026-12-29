@@ -397,6 +397,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ref-2027",
+      "title": "Referral / Sibling 2027",
+      "from": "2027-01-01",
+      "to": "2027-12-31",
+      "state": "confirmed",
+      "match": [],
+      "benefit": "New được giới thiệu / Sibling New: gói 3/6/9 tháng giảm 1 triệu (Layer 1/2) hoặc 800 nghìn (Layer 3); gói 12 tháng trở lên tặng 1 tháng; gói 36 tháng chia đôi tặng 2 tuần.",
+      "conditions": [
+        "Cần học viên New và anh/chị/em ruột còn học hoặc ngừng chưa quá 120 ngày.",
+        "Sheet 2027 cho cộng gộp Referral/Sibling nhưng chỉ ghi mức cho gói chia đôi (B25); mức cho gói thường giữ như Q4/2026, đã xác nhận 29/12/2026."
+      ],
+      "stacking": "Cộng gộp với ưu đãi gói dài, trả thẳng và tháng tặng học viên hiện tại theo điều kiện riêng.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "New price from 1st Jan 2027",
+          "rows": [
+            24,
+            25
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+          "sheet": "Big bang promotion 6.10 - 31.12",
+          "rows": [
+            93,
+            94,
+            95,
+            98,
+            99,
+            100,
+            101
+          ]
+        }
+      ]
     }
   ],
   "rules": [

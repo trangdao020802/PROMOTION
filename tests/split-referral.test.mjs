@@ -16,9 +16,9 @@ const periods={
  2027:{date:'2027-01-15',cash:'2027 - Promotion Discount - 36/36 siblings',discount:.23},
  Q4:{date:'2026-12-04',cash:'2026 October - Promotion Discount - 36/36 siblings - From 06/10',discount:.3}
 };
-function record({period='2027',hours=4,pkg='18 months siblings',type='New',offers=[],method='Online Payments',cash}={}){
+function record({period='2027',hours=4,pkg='18 months siblings',type='New',offers=[],method='Online Payments',cash,layer=1}={}){
  const p=periods[period],day=parseDate(p.date),months=parseInt(pkg),monthly=hours===4?4300000:3225000,gross=monthly*months,label=[cash??p.cash,...offers].join(';'),net=gross-Math.round(gross*p.discount);
- const c={B:'CENTER KIỂM THỬ',C:'QA1',D:'QA-PAY-001',E:'QA2701-CT-001',R:'QA-SPLIT',S:'DỮ LIỆU GIẢ',O:day,P:'QA001',I:'Paid',F:'Payment',G:type,X:'ATLS',Z:'ATLS - New Price 2026 - Layer 1',AA:hours+' hrs/week',AB:pkg,AQ:label,AH:method,AJ:method==='Installment'?'12 month':'',AC:gross,AD:gross-net,AE:0,AF:net,AG:0},row={sourceKey:'p',sourceRow:2,cells:c};
+ const c={B:'CENTER KIỂM THỬ',C:'QA1',D:'QA-PAY-001',E:'QA2701-CT-001',R:'QA-SPLIT',S:'DỮ LIỆU GIẢ',O:day,P:'QA001',I:'Paid',F:'Payment',G:type,X:'ATLS',Z:'ATLS - New Price 2026 - Layer '+layer,AA:hours+' hrs/week',AB:pkg,AQ:label,AH:method,AJ:method==='Installment'?'12 month':'',AC:gross,AD:gross-net,AE:0,AF:net,AG:0},row={sourceKey:'p',sourceRow:2,cells:c};
  const bundle={kind:'source-bundle-v1',scope:{from:p.date,to:p.date,center:''},cutoff:day,records:[row],cash:[row],transfers:[],
   exports:[{sourceKey:'e',sourceRow:2,ct:c.E,student:c.R,target:net,paid:net,courseFee:c.Z,hoursPerWeek:c.AA,package:pkg,totalHours:0,contractType:type,center:c.C}],
   sources:['payment','export','transfer'].map((role,fileIndex)=>({key:['p','e','t'][fileIndex],role,fileIndex,fileName:role+'.csv',sheetName:'CSV',headerRow:1,rowCount:1}))};
@@ -76,7 +76,7 @@ test('the two reported December siblings get their hours: 225 + 2 straight weeks
  assert.deepEqual([r.cells.N,r.cells.Q,r.cells.extraHours,r.cells.R],[17415000,40635000,12,237]);
 });
 
-test('2027 regular packages: loyalty months can be approved; the 2027 sheet has no referral amount',()=>{
+test('2027 regular packages: the loyalty months of a current student can be approved',()=>{
  const cash='2027 - Promotion Discount - 36 months';
  for(const [pkg,months,total] of [['36 months',4,683],['24 months',3,467],['18 months',2,350]]){
   const f=record({pkg,type:'Renew',cash:cash.replace('36',parseInt(pkg))}),r=f.approve();
@@ -84,13 +84,36 @@ test('2027 regular packages: loyalty months can be approved; the 2027 sheet has 
  }
  const twelve=record({pkg:'12 months',type:'Renew',cash:'2027 - Promotion Discount - 12 months'});
  assert.ok(!twelve.read().reviewItems.some(i=>i.id==='loyalty'));assert.deepEqual(gifts(twelve.approve()),[['straight',1,0]]);
- for(const offer of ['Referral','Referral - Tặng 1 tháng']){
-  const r=record({pkg:'36 months',cash,offers:[offer]}).approve();
-  assert.equal(r.cells.Q,119196000,offer);assert.equal(r.cells.R,null,offer);
-  assert.ok(r.promotion.checks.some(c=>c.startsWith('CHECK - REFERRAL/SIBLING 2027')),offer);
+});
+
+test('2027 regular packages keep the Q4 referral amounts: 1 month from 12 months, cash for 3/6/9 months',()=>{
+ for(const [pkg,net,total] of [['36 months',119196000,633],['24 months',82560000,433],['18 months',65600000,333],['12 months',47600000,233]]){
+  const cash='2027 - Promotion Discount - '+pkg;
+  for(const offer of ['Referral','Referral - Tặng 1 tháng','Sibling New']){
+   const f=record({pkg,cash,offers:[offer]}),r=f.approve();
+   assert.deepEqual(gifts(r).sort(),[['referral',1,0],['straight',1,0]],pkg+' '+offer);
+   assert.deepEqual([r.cells.Q,r.cells.R],[net,total],pkg+' '+offer);
+   assert.ok(!r.promotion.checks.some(c=>c.startsWith('CHECK')),r.promotion.checks.join());
+   assert.equal(f.approve(['referral']).cells.R,null,'pending until approved');
+  }
+  assert.deepEqual(gifts(record({pkg,cash,offers:['Referral'],method:'Installment'}).approve()),[['referral',1,0]]);
+  assert.ok(!gifts(record({pkg,cash,offers:['Referral'],type:'Renew'}).approve()).some(([kind])=>kind==='referral'));
  }
- const short=record({pkg:'9 months',cash:'Referral'}).approve();
- assert.equal(short.cells.N,null);assert.ok(short.promotion.checks.some(c=>c.startsWith('CHECK - REFERRAL/SIBLING 2027')));
+ for(const [layer,amount,monthly] of [[1,1000000,4800000],[2,1000000,4600000],[3,800000,4400000]])for(const months of [3,6,9]){
+  const label='Siblings - Siblings '+(amount===800000?'800.000':'1.000.000')+' VND (AGLS/ATLS/IELTS)';
+  for(const offer of ['Referral','Sibling New',label]){
+   const r=record({layer,pkg:months+' months',cash:offer}).approve(),name=`Layer ${layer} ${months} ${offer}`;
+   assert.deepEqual([r.cells.M,r.cells.N,r.cells.Q],[monthly*months,amount,monthly*months-amount],name);
+   assert.ok(!r.promotion.checks.some(c=>c.startsWith('CHECK')),name+': '+r.promotion.checks);
+   assert.ok(record({layer,pkg:months+' months',cash:offer}).read().reviewItems.some(i=>i.id==='referral'),name);
+  }
+ }
+ const fixed='Siblings - Siblings 1.000.000 VND (AGLS/ATLS/IELTS)',checks=options=>record({cash:fixed,pkg:'6 months',...options}).approve().promotion.checks;
+ assert.ok(checks({layer:3}).includes('CHECK - SỐ TIỀN SIBLINGS KHÔNG ĐÚNG LAYER'));
+ assert.ok(checks({type:'Renew'}).some(c=>/^CHECK - SIBLINGS GIẢM TIỀN 2027 DÀNH CHO HỌC VIÊN NEW/.test(c)));
+ assert.ok(checks({cash:'2027 - Promotion Discount - 36 months;'+fixed,pkg:'36 months'}).some(c=>/^CHECK - SIBLINGS GIẢM TIỀN 2027: rule gói 3\/6\/9 tháng/.test(c)));
+ const jan=parseDate('2027-01-15');
+ for(const label of ['Referral','Sibling New - Tặng 1 tháng',fixed])assert.deepEqual(matchingPrograms(label,policy.programs,jan).map(p=>p.id),['ref-2027'],label);
 });
 
 test('a Q4 Contract uses the Q4 referral programme when the label names no period',()=>{
@@ -109,9 +132,9 @@ test('a Q4 Contract uses the Q4 referral programme when the label names no perio
  assert.deepEqual(matchingPrograms('Referral - Tặng 1 tháng',policy.programs,parseDate('2026-07-01')).map(p=>p.id),['ref-jun-aug']);
 });
 
-test('RULE shows the 2 referral weeks of the split package and no 2027 amount for other packages',()=>{
+test('RULE shows 2 referral weeks for the split package and 1 month for regular packages from 12 months',()=>{
  const rules=policyRuleCatalogue(policy),of=(regime,key)=>rules.filter(r=>r.regime===regime&&String(r.packageKey)===key);
  for(const regime of ['q4','y2027']){assert.ok(of(regime,'36 SPLIT').length);for(const r of of(regime,'36 SPLIT'))assert.match(r.benefit,/referral \+2 tuần/);}
- for(const r of of('y2027','36'))assert.match(r.benefit,/referral chưa xác định/);
- for(const r of of('q4','36'))assert.match(r.benefit,/referral \+1 tháng/);
+ for(const regime of ['q4','y2027'])for(const key of ['36','24','18','12']){assert.ok(of(regime,key).length);for(const r of of(regime,key))assert.match(r.benefit,/referral \+1 tháng/);}
+ for(const key of ['3','6','9'])for(const r of of('y2027',key))assert.match(r.conditions,/giảm (?:1\.000\.000|800\.000) VND/);
 });

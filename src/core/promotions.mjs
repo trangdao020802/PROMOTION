@@ -32,8 +32,10 @@ export function discountPolicyMatch(label,date,regime){
  if(weeks!==null)return {keys:['Tái phí tặng tuần',weeks+' tuần'],kind:'weeks',ruleKey:'RENEWAL_WEEK_GIFT',programIds:[],period:null,issues:[],addonWeeks:weeks};
  const fixedAmount=fixedSiblingAmount(offers[0]??label);
  if(fixedAmount!==null){
-  const q4=typeof date==='number'&&date>=serial('2026-10-06')&&date<serial('2027-01-01');
-  return {keys:['Sibling giảm tiền',fixedAmount+' VND'],kind:'sibling-cash',period:q4?'q4':null,ruleKey:'SIBLING_FIXED_'+fixedAmount,programIds:q4?['ref-q4']:[],issues:q4?[]:['CHECK - SIBLINGS GIẢM TIỀN: cần chính sách đúng thời kỳ; không tự áp quy tắc Q4 ngoài ngày 06/10–31/12/2026.'],siblings:true,siblingAddon:true,fixedAmount};
+  // The Q4 2026 amounts (rows 94-101) stay in force for 2027 Contracts.
+  const dated=(from,to)=>typeof date==='number'&&date>=serial(from)&&date<serial(to);
+  const period=dated('2026-10-06','2027-01-01')?'q4':dated('2027-01-01','2028-01-01')?'y2027':null;
+  return {keys:['Sibling giảm tiền',fixedAmount+' VND'],kind:'sibling-cash',period,ruleKey:'SIBLING_FIXED_'+fixedAmount,programIds:period?[period==='q4'?'ref-q4':'ref-2027']:[],issues:period?[]:['CHECK - SIBLINGS GIẢM TIỀN: cần chính sách đúng thời kỳ; không tự áp mức 06/10/2026–31/12/2027 cho ngày khác.'],siblings:true,siblingAddon:true,fixedAmount};
  }
  const text=discountLabelKey(label).replace(/\b(sep|sept|oct)(?=20\d{2}\b)/g,'$1 ').replace(/[–—_:·-]/g,' ').replace(/\s+/g,' '),keys=[];
  const sharedSepOct=/\bsep\s*\/\s*oct\s+2026\b/.test(text);
@@ -95,7 +97,7 @@ export function discountPolicyMatch(label,date,regime){
  if(requiresPeriod&&!issues.length)issues.push('XÁC MINH - KEY DISCOUNT: cần kỳ chính sách cho ưu đãi siblings; không tự coi giảm tiền/tặng tháng là referral.');
  const base=period!=='q4'&&(regime==='OCT_BASE'||regime==='OCT_DUYET'||regime===undefined&&typeof date==='number'&&date<serial('2026-10-06'));
  let ruleKey=null,programIds=[];
- if(period==='y2027'){ruleKey=kind2027==='months'?'PRICE27_LOYALTY':kind2027==='straight'?'PRICE27_STRAIGHT':kind2027==='referral'?'REF2027':'PRICE27_CASH';programIds=['price-2027'];}
+ if(period==='y2027'){ruleKey=kind2027==='months'?'PRICE27_LOYALTY':kind2027==='straight'?'PRICE27_STRAIGHT':kind2027==='referral'?'REF2027':'PRICE27_CASH';programIds=[kind2027==='referral'?'ref-2027':'price-2027'];}
  else if(period&&kind){
   if(period==='september'){if(kind==='cash')ruleKey='BBSEP26_CASH';else if(kind==='months'||kind==='straight')ruleKey='BBSEP26_STRAIGHT';programIds=['sep-bigbang'];}
   else {

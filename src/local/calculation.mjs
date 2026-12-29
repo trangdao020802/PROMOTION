@@ -70,11 +70,12 @@ class IndependentCalculator{
     for(const [i,m]of matches.entries())if(m.kind!=='sibling-cash')discountComponents.push({label:terms[i],ruleKey:m.ruleKey,kind:m.kind,amount:m.ruleKey==='BBSEP26_STRAIGHT'?cells.N:['months','straight','weeks'].includes(m.kind)||m.weekGift>0?0:m.kind==='cash'?cells.N:null});
     const fixed=[...new Map(matches.filter(m=>m.kind==='sibling-cash').map(m=>[m.ruleKey,m])).values()];
     if(fixed.length>1){cells.N=null;checks.push('CHECK - NHIỀU MỨC GIẢM SIBLINGS TRONG CÙNG HỒ SƠ');}
+    const siblingTerm=pricing.phase==='y2027'?'2027':'Q4';
     for(const m of fixed){
      discountComponents.push({label:terms[matches.indexOf(m)],ruleKey:m.ruleKey,kind:m.kind,amount:m.fixedAmount});
-     if(!/^new$/i.test(text(context.contractType)))checks.push('CHECK - SIBLINGS GIẢM TIỀN Q4 DÀNH CHO HỌC VIÊN NEW');
+     if(!/^new$/i.test(text(context.contractType)))checks.push('CHECK - SIBLINGS GIẢM TIỀN '+siblingTerm+' DÀNH CHO HỌC VIÊN NEW');
      if(m.fixedAmount!==(pricing.layer===3?800000:1000000))checks.push('CHECK - SỐ TIỀN SIBLINGS KHÔNG ĐÚNG LAYER');
-     if(pricing.phase==='q4'&&![3,6,9].includes(pricing.pkg))checks.push('CHECK - SIBLINGS GIẢM TIỀN Q4: rule gói 3/6/9 tháng; gói dài/chia đôi cần đối chiếu chính sách, không tự đổi sang tiền giảm.');
+     if(['q4','y2027'].includes(pricing.phase)&&![3,6,9].includes(pricing.pkg))checks.push('CHECK - SIBLINGS GIẢM TIỀN '+siblingTerm+': rule gói 3/6/9 tháng; gói dài/chia đôi cần đối chiếu chính sách, không tự đổi sang tiền giảm.');
      const v=patch.verification,proven=v?.siblingRelationship==='yes'&&text(v.partnerContract)&&text(v.partnerStudentId)&&v.evidenceIds?.length;
      if(!proven&&!reviewed('referral'))checks.push('XÁC MINH - REFERRAL/SIBLING: xác nhận học viên New, anh/chị/em đối ứng và thời điểm còn học/ngừng ≤120 ngày.');
     }
@@ -94,12 +95,6 @@ class IndependentCalculator{
       // Split package, B25: two weeks for the referred New student / Sibling New.
       if(approved)monthComponents.push({kind:'referral',weeks:pricing.referralWeeks});
       else referralPending='Chưa duyệt Referral / Sibling để chốt '+pricing.referralWeeks+' tuần tặng.';
-     }
-     else if(award&&pricing.phase==='y2027'&&!number(pricing.referral)){
-      // The 2027 sheet allows the combination but names no amount.
-      const issue='CHECK - REFERRAL/SIBLING 2027: bảng giá 2027 cho cộng Referral/Sibling nhưng chưa ghi mức thưởng cho gói này; cần căn cứ mức thưởng.';
-      checks.push(issue);referralPending='Chưa có mức thưởng Referral/Sibling 2027 cho gói này.';
-      if([3,6,9].includes(Number(pricing.pkg)))cells.N=null;
      }
      else if(award&&[3,6,9].includes(Number(pricing.pkg))){if(number(cells.N)&&approved&&!fixed.length)cells.N+=pricing.layer===3?800000:1000000;}
      else if(award&&pricing.referral>0){
