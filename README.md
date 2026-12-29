@@ -1,3 +1,12 @@
+## Học phí tháng 12/2026
+
+Đã đưa file **Học phí tháng 12_2026.xlsx** vào bộ chính sách, giống tháng 11:
+
+- 6 sheet (3 Layer × học viên mới / hiện tại) được lưu thành căn cứ `reference/policy-snapshots/tuition-2026-12.json`. File được ghi vào danh mục nguồn kèm mã SHA-256, và mục *Học phí tháng 12/2026* (01/12–31/12/2026) có trong danh sách chính sách.
+- 42 khóa giá Q4 trong Bảng giá chung / RULE có thêm căn cứ tháng 12 (ô giá tháng của sheet học viên mới và hiện tại).
+- Đối chiếu đủ 84 trường hợp (3 Layer × lớp 3 / 4 giờ × gói 36 / 24 / 18 / 12 / 9 / 6 / 3 tháng × học viên mới / hiện tại). Giá tháng, học bổng, số phải đóng, kỳ trả góp, tặng tháng trả thẳng và tặng tháng cho học viên hiện tại đều khớp bảng giá đang dùng, nên số tính của CT không đổi.
+- **2026 Price & Promotion - update 29.12.26.xlsx** được ghi vào danh mục nguồn. Các sheet 2026 khớp bản 10.10.26 tại 48 lộ trình giá. Sheet giá từ 01/01/2027 chưa được áp dụng.
+
 ## Đọc hóa đơn gốc của CT chuyển tiền · cầu nối 1.6.32
 
 Ví dụ Hub `contract/detail/742063`: CT tổng `AKH2612-CT-0057379` nhận 7.200.000 (Other) từ `AKH2611-CT-0052239` của cùng học viên, hóa đơn gốc nằm ở tháng 11.

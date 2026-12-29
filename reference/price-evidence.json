@@ -273,6 +273,46 @@
         "10.5 Layer 3 - HV New",
         "10.6 Layer 3 - HV Hiện tại đã p"
       ]
+    },
+    {
+      "file": "Học phí tháng 12_2026.xlsx",
+      "sha256": "efd542b8de5204a107d555494b87a4ed12789b14214883d39104f97a6d8a3a58",
+      "role": "monthly-tuition-policy",
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "sheets": [
+        "10.1 Layer 1 - HV New",
+        "10.2 Layer 1 - HV Hiện tại đã p",
+        "10.3 Layer 2 - HV New",
+        "10.4 Layer 2 - HV hiện tại đã p",
+        "10.5 Layer 3 - HV New",
+        "10.6 Layer 3 - HV Hiện tại đã p"
+      ]
+    },
+    {
+      "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+      "sha256": "addc283f5dedd8048e5f5fd2df7a21633dff9538613b9db29d18cf972c2f301d",
+      "role": "policy-and-reference",
+      "sheets": [
+        "2026 ATLS Price đến 3092026",
+        "Big bang promotion 6.10 - 31.12",
+        "New price from 1st Jan 2027",
+        "Thông tin khác (Trả góp,AHP,Đặc",
+        "Big bang promotion 1.9.2026 - 3",
+        "Upgrade gói 3 hoặc 2 tháng",
+        "Vững tin đồng hành 2026",
+        "Q & A about 2026 Price",
+        "IELTS Price & Promotion",
+        "ReferralSibling 14.6 - 31.8.202",
+        "ReferralSibling 1.9.2026 - 16.9",
+        "Premium Price",
+        "Cambridge Fee",
+        "Sponsor Policy",
+        "Competitor Price",
+        "Links for ECs",
+        "Sponsor của phòng Legal",
+        "Premium Price & Promotion"
+      ]
     }
   ],
   "roadmap": [
@@ -341,6 +381,22 @@
             "cell": "L8:L16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "L9:L16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "L8:L16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -465,6 +521,22 @@
             "cell": "M8:M16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "M9:M16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "M8:M16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -535,6 +607,22 @@
             "cell": "N8:N16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "N9:N16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "N8:N16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -605,6 +693,22 @@
             "cell": "O8:O16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "O9:O16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "O8:O16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -668,6 +772,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -731,6 +851,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -794,6 +930,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -864,6 +1016,22 @@
             "cell": "L8:L16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "L9:L16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "L8:L16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -988,6 +1156,22 @@
             "cell": "M8:M16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "M9:M16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "M8:M16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1058,6 +1242,22 @@
             "cell": "N8:N16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "N9:N16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "N8:N16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1128,6 +1328,22 @@
             "cell": "O8:O16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "O9:O16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "O8:O16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1191,6 +1407,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1254,6 +1486,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1317,6 +1565,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1387,6 +1651,22 @@
             "cell": "L8:L16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "L9:L16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "L8:L16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1511,6 +1791,22 @@
             "cell": "M8:M16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "M9:M16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "M8:M16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1581,6 +1877,22 @@
             "cell": "N8:N16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "N9:N16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "N8:N16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1651,6 +1963,22 @@
             "cell": "O8:O16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "O9:O16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "O8:O16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1714,6 +2042,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1777,6 +2121,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1840,6 +2200,22 @@
             "cell": "P8:P16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -1910,6 +2286,22 @@
             "cell": "C8:C16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "C9:C16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "C8:C16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2034,6 +2426,22 @@
             "cell": "D8:D16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "D9:D16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "D8:D16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2104,6 +2512,22 @@
             "cell": "E8:E16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "E9:E16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "E8:E16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2174,6 +2598,22 @@
             "cell": "F8:F16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "F9:F16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "F8:F16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2237,6 +2677,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2300,6 +2756,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2363,6 +2835,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2433,6 +2921,22 @@
             "cell": "C8:C16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "C9:C16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "C8:C16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2557,6 +3061,22 @@
             "cell": "D8:D16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "D9:D16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "D8:D16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2627,6 +3147,22 @@
             "cell": "E8:E16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "E9:E16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "E8:E16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2697,6 +3233,22 @@
             "cell": "F8:F16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "F9:F16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "F8:F16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2760,6 +3312,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2823,6 +3391,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2886,6 +3470,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -2956,6 +3556,22 @@
             "cell": "C8:C16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "C9:C16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "C8:C16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -3080,6 +3696,22 @@
             "cell": "D8:D16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "D9:D16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "D8:D16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -3150,6 +3782,22 @@
             "cell": "E8:E16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "E9:E16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "E8:E16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -3220,6 +3868,22 @@
             "cell": "F8:F16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "F9:F16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "F8:F16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -3283,6 +3947,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -3346,6 +4026,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -3409,6 +4105,22 @@
             "cell": "G8:G16",
             "from": "2026-11-01",
             "to": "2026-11-30"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
+          },
+          {
+            "file": "Học phí tháng 12_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-12-01",
+            "to": "2026-12-31"
           }
         ]
       },
@@ -16034,5 +16746,5 @@
   ],
   "checkedRows": 48,
   "conflicts": 0,
-  "scope": "48 lộ trình giá; đối chiếu giá tháng/Q4 và khoản tiền Big Bang Sep với văn bản gốc. Danh sách case không được dùng làm quy tắc chung. Đã đối chiếu học phí tháng 11/2026 cho 3 Layer, lớp 3/4 giờ và học viên mới/hiện tại, gồm 84 trường hợp thuộc 42 khóa giá Q4."
+  "scope": "48 lộ trình giá; đối chiếu giá tháng/Q4 và khoản tiền Big Bang Sep với văn bản gốc. Danh sách case không được dùng làm quy tắc chung. Đã đối chiếu học phí tháng 11/2026 cho 3 Layer, lớp 3/4 giờ và học viên mới/hiện tại, gồm 84 trường hợp thuộc 42 khóa giá Q4. Đã đối chiếu học phí tháng 12/2026 cho 3 Layer, lớp 3/4 giờ và học viên mới/hiện tại, gồm 84 trường hợp thuộc 42 khóa giá Q4; bản giá 29.12.26 khớp 48 lộ trình giá 2026."
 }
