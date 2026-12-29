@@ -1,3 +1,17 @@
+## Transfer khác số tiền hóa đơn gốc · cầu nối 1.6.31
+
+Ví dụ Hub `contract/detail/742165`: `LTT2603-CT-0012689` của học viên khác chuyển 36.346.667 sang `LTT2612-CT-0058012` (Transfer fee), rồi chuyển tiếp vào CT tổng `LTT2612-CT-0057438` (Other).
+
+- **Khoản đi qua Transfer:** số tiền chuyển được phép khác số tiền trên hóa đơn gốc. Promotion cộng theo số Transfer, kể cả khi hóa đơn gốc thuộc học viên khác, miễn là CT/DEP gốc có hóa đơn đã thanh toán:
+  - Hóa đơn gốc lớn hơn số chuyển: cộng phần đã chuyển, như trước.
+  - Hóa đơn gốc nhỏ hơn số chuyển: cộng đủ số chuyển. Chỉ áp dụng khi CT/DEP gốc chỉ chứa hóa đơn đã thanh toán của chính nó (không nhận tiền chuyển vào, không có khoản thu chưa có hóa đơn). Một hóa đơn không bao giờ nuôi hai lần chuyển; CT trung gian chỉ chuyển tiếp đúng số đã nhận.
+  - Tiền in trên hóa đơn PDF khác khoản Paid trên Hub: vẫn dùng làm hóa đơn gốc và ghi chú cả hai số.
+  - Bảng *Phân bổ vào hợp đồng* ghi *Khác hóa đơn gốc … · chấp nhận theo Transfer* ở dòng chuyển đó.
+- **Khoản thu thẳng vào CT tổng** (Payment / Deposit có số hóa đơn): vẫn phải khớp số tiền hóa đơn như cũ.
+- Phương thức **Bank transfer / Chuyển khoản** là cách học viên đã trả tiền, không còn bị hiểu là chuyển nội bộ, nên hóa đơn của khoản đó được đọc và cộng. Chỉ loại Transfer, Transfer fee, Moving, Other, Deposit to contract mới là chuyển nội bộ.
+
+Cập nhật cầu nối 1.6.31, tải lại Promotion và tab Hub, rồi bấm *Đọc lại hóa đơn* ở CT gốc.
+
 ## Số tiền đã đóng theo Hub · cầu nối 1.6.30
 
 Ô mới **Đã đóng theo Hub · Contract list** nằm ngay dưới *Tự lấy Input theo Contract*. Bấm **Đọc số đã đóng từ Hub** để đọc số tiền đã đóng của các hồ sơ đang lọc từ trang danh sách CT của Hub (`/contract/list`).

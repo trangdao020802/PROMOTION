@@ -73,7 +73,7 @@ function OriginNode({row,ct,parentCt,datasetId,hubLinks,onHubSaved,onRead,onFact
  const allocation=(p:any)=>p.original?allocations.find((r:any)=>r.receipt.payment.toUpperCase()===p.paymentCode.toUpperCase()&&
   Math.abs(r.receipt.amount-p.amount)<=1&&day(r.receipt.date)===p.proof.completeDate):null;
  const pending=(row?.reconciliation?.hubSupplement?.pending??[]).filter((p:any)=>p.origin===ct||p.from===ct&&p.to===parentCt);
- const notes=(row?.reconciliation?.hubSupplement?.notes??[]).filter((p:any)=>p.from===ct&&p.to===parentCt);
+ const notes=(row?.reconciliation?.hubSupplement?.notes??[]).filter((p:any)=>p.from===ct&&p.to===parentCt||p.origin===ct);
  const related=fact?.hubContract?.movements?.rows?.some((m:any)=>m.from===ct&&m.to===parentCt);
  const upgraded=upgradeEdges([fact?.hubContract,row.hubContract,...(row.hubContract?.relatedFinance??[])]).some((e:any)=>e.from===ct&&e.to===parentCt);
  const transfers=(row.reconciliation?.movementHistory??[]).filter((m:any)=>m.from===ct&&m.to===parentCt&&m.amount>0);

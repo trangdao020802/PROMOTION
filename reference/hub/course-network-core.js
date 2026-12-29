@@ -364,9 +364,10 @@ var PromotionHubCourseNetwork = (() => {
   // src/core/hub-payment-kind.mjs
   var hubPaymentType = (p) => String(p?.PaymentTypeName || p?.PaymentType || p?.type || "").trim();
   var outgoingHubPayment = (p) => Number(p?.PaymentTypeId ?? p?.typeId) === 8 || /\b(?:moving|transfer)[\s-]*out\b/i.test(hubPaymentType(p));
+  var internalMethod = (method) => /deposit[\s-]+to[\s-]+contract/i.test(method) || /^\s*(?:internal[\s-]+)?(?:transfer|moving)(?:[\s-]*(?:in|out|fee))?\s*$/i.test(method);
   function internalHubPayment(p) {
     const type = hubPaymentType(p);
-    return outgoingHubPayment(p) || Number(p?.PaymentTypeId ?? p?.typeId) === 10 || /^other$/i.test(type) || /transfer|moving|deposit[\s-]+to[\s-]+contract/i.test(type + " " + String(p?.method ?? ""));
+    return outgoingHubPayment(p) || Number(p?.PaymentTypeId ?? p?.typeId) === 10 || /^other$/i.test(type) || /transfer|moving|deposit[\s-]+to[\s-]+contract/i.test(type) || internalMethod(String(p?.method ?? ""));
   }
 
   // src/core/hub-upgrade.mjs

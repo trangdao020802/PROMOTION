@@ -11,13 +11,21 @@ export const invoiceEligible = row => Boolean(String(row.payment??'').trim()&&St
 // later day's receipt cannot validate an earlier unsupported movement. All
 // destinations from one origin/day need coverage; no arbitrary split priority.
 export function invoiceFunding(receipts,movements,links=[]){
- const balances=new Map(),roots=new Map(),funded=new Map();
+ const balances=new Map(),roots=new Map(),funded=new Map(),mismatch=new Map();
  const mapped=new Map();
  for(const origin of uniq(links.map(l=>l.origin))){
   const targets=uniq(links.filter(l=>l.origin===origin).map(l=>l.ct));
   if(!isCT(origin)&&targets.length===1&&links.some(l=>l.origin===origin&&l.cashLink)&&!movements.some(t=>t.from===origin||t.to===origin))mapped.set(origin,targets[0]);
  }
+ // Money of an origin is "all invoiced" while every positive receipt there has
+ // a paid invoice and nothing has moved in. Only then may a transfer differ
+ // from the invoice amount (see below).
+ const unproven=new Set(receipts.filter(r=>r.amount>0&&!invoiceEligible(r)).map(r=>mapped.get(r.contract)??r.contract));
+ // An intermediate CT/DEP only passes on what it received, so it never
+ // qualifies: the difference is accepted only where the original invoice is.
+ for(const t of movements)unproven.add(t.to);
  const add=(origin,amount,ids)=>{const balance=(balances.get(origin)??0)+amount;balances.set(origin,balance);roots.set(origin,balance>1?new Set([...(roots.get(origin)??[]),...ids]):new Set());};
+ const valid=list=>!list.some(t=>!Number.isFinite(t.out)||!Number.isFinite(t.amount)||t.out<0||t.amount<0||t.amount>t.out+1);
  const days=[...new Set([...receipts.map(r=>Math.floor(r.date)),...movements.map(t=>Math.floor(t.date))])].sort((a,b)=>a-b);
  for(const day of days){
   for(const r of receipts.filter(r=>Math.floor(r.date)===day&&invoiceEligible(r)))add(mapped.get(r.contract)??r.contract,r.amount,r.amount>0?[r.id]:[]);
@@ -27,11 +35,26 @@ export function invoiceFunding(receipts,movements,links=[]){
   while(changed){changed=false;
    for(const [origin,list]of groups){
     const need=list.reduce((n,t)=>n+t.out,0),available=balances.get(origin)??0,ids=[...(roots.get(origin)??[])];
-    if(!ids.length||available<need-1||list.some(t=>!Number.isFinite(t.out)||!Number.isFinite(t.amount)||t.out<0||t.amount<0||t.amount>t.out+1))continue;
+    if(!ids.length||available<need-1||!valid(list))continue;
     balances.set(origin,available-need);
     if(available-need<=1)roots.set(origin,new Set());
     for(const t of list){funded.set(t.id,ids);add(t.to,t.amount,ids);}
     groups.delete(origin);changed=true;
+   }
+   if(changed)continue;
+   // A Transfer moves the contract value Hub records, which need not equal
+   // the original invoice amount. When the origin holds only its own paid
+   // invoices (nothing moved in, no unpaid or un-invoiced receipt) and they
+   // are still unspent, its whole remaining balance carries the transfer at
+   // the transferred amount; later moves from that origin find no balance,
+   // so one invoice never funds two transfers. The difference is kept for
+   // display. Direct receipts never pass through here.
+   for(const [origin,list]of groups){
+    const need=list.reduce((n,t)=>n+t.out,0),available=balances.get(origin)??0,ids=[...(roots.get(origin)??[])];
+    if(!ids.length||available<=1||unproven.has(origin)||!valid(list))continue;
+    balances.set(origin,0);roots.set(origin,new Set());
+    for(const t of list){funded.set(t.id,ids);mismatch.set(t.id,{invoice:available,transfer:need});add(t.to,t.amount,ids);}
+    groups.delete(origin);changed=true;break;
    }
   }
   // A reported but unsupported outgoing movement cannot leave its money
@@ -43,6 +66,8 @@ export function invoiceFunding(receipts,movements,links=[]){
    if(!(balances.get(origin)>1))roots.set(origin,new Set());
   }
  }
+ // Callers read funded.has / funded.get; the amount differences ride along.
+ funded.amountMismatch=mismatch;
  return funded;
 }
 
@@ -118,7 +143,7 @@ export function buildAccounts(input,{contractSummaries=false}={}) {
     if(!invoiceEligible(r))warn(r.contract,`Payment ${r.payment}: thiếu hóa đơn VAT hợp lệ / chưa xác nhận đã thanh toán; chưa gộp số thu vào CT`);
   }
   for (const t of movements) {
-    const proof={invoiceBacked:funded.has(t.id),invoiceIds:funded.get(t.id)??[],...(t.dateBasis?{dateBasis:t.dateBasis}:{}),...(t.paymentCodes.length?{transferPayments:t.paymentCodes}:{})};
+    const proof={invoiceBacked:funded.has(t.id),invoiceIds:funded.get(t.id)??[],...(funded.amountMismatch?.has(t.id)?{amountMismatch:funded.amountMismatch.get(t.id)}:{}),...(t.dateBasis?{dateBasis:t.dateBasis}:{}),...(t.paymentCodes.length?{transferPayments:t.paymentCodes}:{})};
     if (isCT(t.from)) event(t.from, {kind:'Chuyển ra CT', amount:-t.out, date:t.date, payment:t.id, from:t.from, to:t.to, refs:t.refs,...proof});
     if (isCT(t.to)) event(t.to, {kind:isCT(t.from) ? 'Chuyển từ CT khác' : 'Phân bổ cọc vào CT', amount:t.amount, date:t.date, payment:t.id, from:t.from, to:t.to, refs:t.refs,...proof});
     if(!proof.invoiceBacked)for(const ct of [t.from,t.to].filter(isCT))warn(ct,`Chuyển ${t.from} → ${t.to}: chưa đủ hóa đơn thu gốc đã thanh toán tại ngày chuyển; chưa gộp vào tổng CT`);

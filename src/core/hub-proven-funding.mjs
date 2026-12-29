@@ -78,25 +78,33 @@ export function hubFundingSources(input,{datasetId,facts=[],links=[]}={}){
   for(let i=0;i<queue.length&&seen.size<200;i++){const ct=queue[i];if(ct===target)return true;if(seen.has(ct))continue;seen.add(ct);for(const m of allMoves)if(m.from===ct&&(positive(m.amount)||upgrades.includes(m)))queue.push(m.to);}
   return false;
  };
- const addedCash=[],meta={};
+ const addedCash=[],meta={},notes=[];
  for(const f of valid){
   if(f.hubContract.payments.state!=='read')continue;
   for(const [i,p]of f.hubContract.payments.rows.entries()){
    if(!p.code||existingCodes.has(p.code.toUpperCase())||internalHubPayment(p))continue;
-   if(!p.invoiceRef||p.invoice?.conflicts?.length||p.invoice?.amount!=null&&Math.abs(p.invoice.amount-p.amount)>1||p.complete!==true||!p.completeDate||!positive(p.amount)){
+   // Money from this document reaches the CT tổng only through Transfer /
+   // Moving / Upgrade. For a transfer the moved amount and the printed invoice
+   // amount may differ, so an amount difference does not reject the invoice:
+   // the Paid amount and the transfer path decide the funding. A receipt paid
+   // straight into the CT tổng keeps the strict amount check.
+   const transferOrigin=f.ct!==f.masterCt,conflicts=(p.invoice?.conflicts??[]).filter(c=>!(transferOrigin&&c==='amount'));
+   const amountDiffers=p.invoice?.amount!=null&&Math.abs(p.invoice.amount-p.amount)>1;
+   if(!p.invoiceRef||conflicts.length||amountDiffers&&!transferOrigin||p.complete!==true||!p.completeDate||!positive(p.amount)){
     pending.push({origin:f.ct,paymentCode:p.code,reason:'Thiếu hóa đơn Paid gốc, ngày hoặc mã E-Invoice / VAT'});continue;
    }
    if(!reaches(f.ct,f.masterCt)){pending.push({origin:f.ct,paymentCode:p.code,reason:'Chưa có đường Moving / Transfer về CT tổng'});continue;}
    const invoiceNo=paymentInvoiceNumber(p);
    addedCash.push({payment:p.code,contract:f.ct,student:'',vat:invoiceNo??p.invoiceRef,date:day(p.completeDate),amount:p.amount,paid:true,cancelled:false,
     ref:{file:'Hub · '+f.ct,sheet:'Payment Info · Paid',row:i+1,url:f.url}});
+   if(amountDiffers)notes.push({origin:f.ct,paymentCode:p.code,reason:'Hóa đơn '+(invoiceNo??p.invoiceRef)+' tại '+f.ct+' ghi '+p.invoice.amount.toLocaleString('vi-VN')+' đ, khoản Paid trên Hub '+p.amount.toLocaleString('vi-VN')+' đ; là nguồn của Transfer nên vẫn dùng làm hóa đơn gốc.'});
    meta[p.code]={method:p.method||null,term:null,invoiceNumber:invoiceNo,invoiceDate:p.invoice?.date??null,invoiceAmount:p.invoice?.amount??null,eInvoiceKey:p.eInvoiceKey??eInvoiceKey(p.invoiceRef),invoiceSource:p.invoice?.source??null,hubURL:f.url};
   }
  }
  const combined={...input,cashSources:[...(input.cashSources??[]),{rows:addedCash}],transferSources:[...transfers,{rows:addedMoves}]};
- const allocation=upgradeFunding(combined,upgrades);addedMoves.push(...allocation.moves);pending.push(...allocation.pending);
+ const allocation=upgradeFunding(combined,upgrades);addedMoves.push(...allocation.moves);pending.push(...allocation.pending);notes.push(...allocation.notes??[]);
  const observedPayments=unique(valid.flatMap(f=>f.hubContract.payments.rows.map(p=>f.ct+'|'+p.code)));
- return {input:combined,cash:addedCash,moves:addedMoves,pending,notes:allocation.notes,meta,observedPayments,changed:!!(addedCash.length||addedMoves.length||blocked.size||pending.length)};
+ return {input:combined,cash:addedCash,moves:addedMoves,pending,notes,meta,observedPayments,changed:!!(addedCash.length||addedMoves.length||blocked.size||pending.length)};
 }
 export function attachHubFunding(model,{datasetId,facts,links}){
  if(!model.input)return;

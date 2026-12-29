@@ -50,8 +50,9 @@ export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
      if(a.state==='counted')return a.amount==null?<span className="ledger-note" title="Nguồn tiền trộn nhiều hóa đơn; tổng vẫn tính theo phân bổ đã xác nhận">Chưa tách</span>:<strong>{money(a.amount)}</strong>;
      if(a.state==='unverified')return <span className="ledger-warning">Chưa xác minh</span>;
      if(a.state==='pending')return <span className="ledger-warning">Chờ hóa đơn gốc</span>;
-     if(a.state==='internal')return <span className="ledger-note">Chuyển nội bộ</span>;
-     if(a.state==='other-person')return <span className="ledger-other">Transfer từ người khác{a.pending&&<small className="ledger-warning">Chưa cộng · chờ hóa đơn gốc</small>}</span>;
+     const differs=r.amountMismatch&&<small className="ledger-note" title="Số Transfer khác số tiền hóa đơn gốc; với Transfer điều này được chấp nhận và cộng theo số Transfer">Khác hóa đơn gốc {money(r.amountMismatch.invoice)} · chấp nhận theo Transfer</small>;
+     if(a.state==='internal')return <span className="ledger-note">Chuyển nội bộ{differs}</span>;
+     if(a.state==='other-person')return <span className="ledger-other">Transfer từ người khác{a.pending?<small className="ledger-warning">Chưa cộng · chờ hóa đơn gốc</small>:differs}</span>;
      return <span className="ledger-note" title="Không phân bổ vào CT này">—</span>;};
       return <tr key={r.key} className={[gi%2?'ledger-alt':'',g.master?'ledger-master':'',i===0?'ledger-first':'',hot.has(r.key)?'ledger-hot':'',g.otherPerson?'ledger-other-person':''].filter(Boolean).join(' ')} data-invoice={r.receipt?.id} data-contract={r.contract} onMouseEnter={()=>setHover(r.key)} onFocus={()=>setHover(r.key)}>
        {i===0&&<td rowSpan={span} className={'ledger-doc'+(g.rows.some((x:any)=>hot.has(x.key))?' ledger-hot-cell':'')}>{doc(g.contract,true)}{g.master&&<small>Contract tổng</small>}{g.otherPerson&&<small className="ledger-other">Học viên khác{g.owner?`: ${who(g.owner)}`:''}</small>}</td>}
@@ -70,7 +71,7 @@ export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
     {data.invoices.length>0&&<details className="payment-ledger-flows"><summary>Luồng phân bổ theo hóa đơn ({data.invoices.length})</summary>{data.invoices.map((invoice:any)=>{const r=invoice.receipt;
      return <div className="payment-ledger-flow" key={invoice.id} data-invoice={invoice.id}>
       <p className="moving-history-title"><strong>Hóa đơn {invoiceLabel(r)||r.payment}</strong><span> · {r.contract} · {invoice.amount==null?'Chưa tách':money(invoice.amount)+' ₫'}</span></p>
-      {invoice.amount!==null&&Math.abs(invoice.amount-r.amount)>1&&<p className="moving-partial">Giá trị hóa đơn gốc: {money(r.amount)} ₫ · Phân bổ vào CT này: {money(invoice.amount)} ₫</p>}
+      {invoice.amount!==null&&Math.abs(invoice.amount-r.amount)>1&&<p className="moving-partial">Giá trị hóa đơn gốc: {money(r.amount)} ₫ · Phân bổ vào CT này: {money(invoice.amount)} ₫{invoice.transferDiffers&&' · Transfer khác số tiền hóa đơn, cộng theo số Transfer như Hub'}</p>}
       {invoice.paths.map((steps:any[],i:number)=>path(invoice,steps,i))}
       {invoice.warnings.map((warning:string)=><p className="moving-warning" key={warning}>{warning}</p>)}
      </div>;})}</details>}

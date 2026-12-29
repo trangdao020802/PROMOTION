@@ -45,7 +45,10 @@ export function originPaymentSummary(facts){
   for(const p of fact?.hubContract?.payments?.rows??[]){
    const key=String(fact.ct)+'|'+String(p.id??p.code);
    if(seen.has(key))continue;seen.add(key);
-   const internal=internalHubPayment(p),original=p.complete===true&&p.amount>0&&p.completeDate&&p.invoiceRef&&!(p.invoiceConflicts??p.invoice?.conflicts)?.length&&(p.invoice?.amount==null||Math.abs(p.invoice.amount-p.amount)<=1)&&!internal;
+   // An upstream CT/DEP funds the CT tổng only through a transfer, so the
+   // printed invoice amount may differ from the moved or Paid amount.
+   const conflicts=(p.invoiceConflicts??p.invoice?.conflicts??[]).filter(c=>c!=='amount');
+   const internal=internalHubPayment(p),original=p.complete===true&&p.amount>0&&p.completeDate&&p.invoiceRef&&!conflicts.length&&!internal;
    results.push({ct:fact.ct,paymentCode:p.code,amount:p.complete===true?p.amount:null,complete:p.complete===true,original:!!original,internal,proof:p});
   }
  }

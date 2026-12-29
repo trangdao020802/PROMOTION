@@ -74,7 +74,11 @@ test('printed invoice no, issue date and amount survive funding, recalculation a
  const retry=structuredClone(saved[0]);delete retry.hubContract.payments.rows[0].invoice;const merged=mergeChildFinancialFact(saved[0],retry);assert.equal(merged.hubContract.payments.rows[0].invoice.number,'0000424');
  const f=fixture();attachHubFunding(f.model,{datasetId,facts:saved,links:links(saved)});const after=row(f.model),receipt=after.receipts.find(r=>r.contract===roots[0]);
  assert.equal(after.cells.W,10800000);assert.equal(receipt.vat,'0000424');assert.equal(receipt.invoiceDate,'2025-06-27');assert.equal(receipt.invoiceAmount,4725000);assert.equal(receipt.eInvoiceKey,p.invoiceRef);
- const bad=structuredClone(saved);bad[0].hubContract.payments.rows[0].invoice.amount=5000000;const check=fixture();attachHubFunding(check.model,{datasetId,facts:bad,links:links(bad)});assert.equal(row(check.model).cells.W,6075000);
+ // The old CT only funds the CT tổng through a Transfer, so a printed invoice
+ // amount that differs from the Paid amount no longer rejects the invoice.
+ const bad=structuredClone(saved);bad[0].hubContract.payments.rows[0].invoice.amount=5000000;bad[0].hubContract.payments.rows[0].invoice.conflicts=['amount'];const check=fixture();attachHubFunding(check.model,{datasetId,facts:bad,links:links(bad)});
+ const checked=row(check.model);assert.equal(checked.cells.W,10800000);assert.ok(checked.reconciliation.hubSupplement.notes.some(n=>n.origin===roots[0]&&/ghi 5\.000\.000 đ/.test(n.reason)));
+ const torn=structuredClone(saved);torn[0].hubContract.payments.rows[0].invoice.conflicts=['number'];const other=fixture();attachHubFunding(other.model,{datasetId,facts:torn,links:links(torn)});assert.equal(row(other.model).cells.W,6075000);
 });
 test('one learner history read funds both multi-hop branches without reading unrelated learner courses',()=>{
  const f=fixture(),group=(ct,id,ListPayment)=>({ContractDepositNo:ct,ContractDepositId:id,ListPayment}),incoming=(code,from)=>({PaymentCode:code,Amount:4725000,PaymentDate:'2026-10-31',Status:'Paid',PaymentType:'Transfer fee',RelatedContractDepositNo:from});

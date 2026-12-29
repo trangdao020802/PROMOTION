@@ -72,7 +72,7 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
    unallocatedDeposit:0}:sourceAccount;
   if(ct)account.cashBefore=sum(cash.filter(r=>invoiceEligible(r)&&r.student===student&&r.date<Math.floor(cells.D)));
   const events=account.events;
-  const history=t=>({kind:t.type,amount:t.amount,date:t.date,...(t.dateBasis?{dateBasis:t.dateBasis}:{}),payment:t.id,...(t.paymentCodes.length?{transferPayments:t.paymentCodes}:{}),from:t.from,to:t.to,refs:t.refs,invoiceBacked:funded.has(t.id),invoiceIds:funded.get(t.id)??[],...people(t)});
+  const history=t=>({kind:t.type,amount:t.amount,date:t.date,...(t.dateBasis?{dateBasis:t.dateBasis}:{}),payment:t.id,...(t.paymentCodes.length?{transferPayments:t.paymentCodes}:{}),from:t.from,to:t.to,refs:t.refs,invoiceBacked:funded.has(t.id),invoiceIds:funded.get(t.id)??[],...(funded.amountMismatch?.has(t.id)?{amountMismatch:funded.amountMismatch.get(t.id)}:{}),...people(t)});
   if(sourceContracts.length){account.sourceContracts=sourceContracts;account.movementHistory=transfers.filter(t=>[ct,...sourceContracts].includes(t.from)||[ct,...sourceContracts].includes(t.to)).map(history);}
   // A wider read-only lineage must not widen the course-input candidates.
   // In particular, a pending invoice behind an old CT is history for review.

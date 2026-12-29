@@ -42,12 +42,15 @@ export function paymentAllocations(row){
   const reached=new Set(paths.map(p=>key(p.at(-1))));
   if(!paths.length||terminals.some(e=>!reached.has(key(e))))warnings.add('Chưa truy vết đủ đường từ hóa đơn gốc đến CT nhận tiền.');
   let amount=null;
+  // A Transfer funded from this invoice may carry a different amount than the
+  // invoice (reconciliation accepted it and kept both figures).
+  const transferDiffers=events.some(e=>e.invoiceIds?.includes(id)&&e.amountMismatch);
   if(receipt.verified&&terminals.length&&!warnings.size&&terminals.every(e=>e.invoiceIds.length===1)){
    const total=terminals.reduce((n,e)=>n+e.amount,0);
-   if(total<=receipt.amount+1)amount=total;
+   if(total<=receipt.amount+1||transferDiffers)amount=total;
    else warnings.add('Phân bổ liên quan vượt giá trị hóa đơn; không cộng lặp các vòng chuyển.');
   }
-  return {id,receipt,amount,paths,terminalKeys:terminals.map(key),warnings:[...warnings]};
+  return {id,receipt,amount,paths,terminalKeys:terminals.map(key),warnings:[...warnings],...(transferDiffers?{transferDiffers:true}:{})};
  }).sort((a,b)=>a.receipt.date-b.receipt.date||receipts.indexOf(a.receipt)-receipts.indexOf(b.receipt));
  // An entire invoice pool arriving at this CT proves each original amount.
  // A partial mixed pool has no FIFO/pro-rata rule: leave each share unknown.
@@ -112,7 +115,7 @@ export function paymentLedger(row,data=paymentAllocations(row)){
   const other=!!(from&&to&&from!==to);
   rows.push({key:'move:'+key(e),kind:'move',move:e,contract:e.to,payment:(e.transferPayments??[]).join(', ')||null,related:e.from,date:e.date,periodEnd:e.dateBasis==='period-end',
    type:e.kind||'Transfer',amount:amountOf(e.amount),status:e.invoiceBacked?'Paid':null,verified:!!e.invoiceBacked,refs:e.refs??[],student:to,
-   ...(other?{from:person(from),to:person(to)}:{}),
+   ...(other?{from:person(from),to:person(to)}:{}),...(e.amountMismatch?{amountMismatch:e.amountMismatch}:{}),
    allocation:other?{state:'other-person',pending:waiting,from:person(from)}:{state:waiting?'pending':'internal'}});
  }
  const groups=new Map();
