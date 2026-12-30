@@ -188,6 +188,8 @@
 .manual-hub-reports>summary{cursor:pointer;font-weight:650;font-size:.95rem}
 .manual-hub-reports ol{margin:.8rem 0;padding-left:1.4rem;list-style:decimal}
 .manual-hub-reports ol>li+li{margin-top:.55rem}
+.manual-hub-reports h4{margin:1rem 0 0;font-size:.9rem;font-weight:650}
+.manual-report-change{padding:0;border:0;background:none;color:#1b5c46;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .manual-report-next{display:inline-flex;text-decoration:none}
 .manual-report-other{margin:.8rem 0 0}
 .manual-report-other>summary{cursor:pointer;color:#1b5c46;font-size:.88rem}

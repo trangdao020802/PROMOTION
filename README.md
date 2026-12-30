@@ -45,7 +45,17 @@ Bộ tính dùng sheet **New price from 1st Jan 2027** (file 29.12.26) cho CT c�
 
 ## Dùng Promotion khi tổ chức chặn tiện ích trình duyệt
 
-Cầu nối không bắt buộc. Trong **Tải bộ nguồn → Lấy dữ liệu từ Hub** có phần *Trình duyệt chặn tiện ích? Lấy báo cáo bằng tay, không cần cầu nối* (tự mở khi chưa có cầu nối):
+Cầu nối không bắt buộc. Trong **Tải bộ nguồn → Lấy dữ liệu từ Hub** có phần *Trình duyệt chặn tiện ích? Lấy báo cáo không cần cầu nối* (tự mở khi chưa có cầu nối).
+
+**Tự động trên máy Windows**
+
+1. Tải `promotion-lay-bao-cao.ps1` (một lần), đăng nhập Hub sẵn trong Chrome / Edge.
+2. Chuột phải → *Run with PowerShell*, nhập tháng. Chương trình mở từng báo cáo, chờ bảng tải xong, sao chép và lưu `Hub_<báo cáo>_<tháng>.html` vào `Documents\Promotion-Hub`.
+3. Trong Promotion, chọn thư mục đó một lần. Web tự nhận file mới; mở lại trang thì chỉ tự nhận file lưu sau đó, file trong 2 giờ gần nhất có nút riêng.
+
+Mã nguồn: `reference/desktop/promotion-lay-bao-cao.ps1` (UTF-8 BOM, CRLF cho PowerShell 5.1), `src/local/report-folder.mjs`. Chương trình chỉ gửi Ctrl+A và Ctrl+C, chỉ khi cửa sổ trình duyệt ở trước và người dùng đã ngừng gõ; nội dung không đúng địa chỉ báo cáo đang chờ thì bỏ. Hub chuyển sang trang đăng nhập thì dừng lại hỏi. Bảng được coi là tải xong khi khớp tổng dòng Hub ghi và đứng yên hai lần đọc; trang không ghi tổng thì đứng yên ít nhất 15 giây; bảng trống phải trống liên tục 60 giây. Chương trình không đổi chính sách PowerShell: nếu tổ chức chặn script thì cần IT cho phép. Phần gọi Windows (cửa sổ, phím, bộ nhớ tạm) chưa chạy thử trên máy Windows; phần logic thử bằng `PWSH=/đường/dẫn/pwsh npm test`.
+
+**Sao chép từng báo cáo**
 
 1. Chọn tháng và báo cáo, bấm *Mở … trên Hub*. Link đã đặt sẵn tháng, miền North, center và 10.000 dòng một trang.
 2. Trên trang Hub bấm Ctrl+A, Ctrl+C rồi quay lại tab Promotion. Web tự nhận bảng vừa sao chép, thêm vào bộ nguồn và đưa ra báo cáo tiếp theo. Lần đầu trình duyệt hỏi quyền Clipboard. Nếu quyền này bị chặn: dán vào ô, hoặc chọn file `.html` đã lưu.
