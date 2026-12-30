@@ -11,7 +11,7 @@ Giữ số lẻ khi tính; chỉ làm tròn tổng giờ một lần theo Audit 
 
 Tháng trả thẳng, loyalty và referral lấy từ cùng bộ quy tắc giá đang dùng; mỗi quyền lợi được cộng một lần. Gói 36 chia đôi Q4 tặng đúng **2 tuần trả thẳng** cho từng CT khi đủ điều kiện sibling và full. Không dùng xấp xỉ 0,5 tháng của Audit/lộ trình để nhân 25/6. Giờ tặng là 6 giờ ở lớp 3 giờ/tuần hoặc 8 giờ ở lớp 4 giờ/tuần; Current đủ điều kiện còn được xét riêng 2 tháng loyalty của chính học viên đó. Nguồn chính sách Q4: `2026 Price & Promotion - update 10.10.26.xlsx`, sheet `Big bang promotion 6.10 - 31.12`, B24 (cộng gộp), B25/G111 (chia đôi), C39:F39 và C56:F56 (trả thẳng).
 
-Nhãn như `1 Months (Sep/Oct2026 - Tặng Tháng (TRẢ THẲNG) - All layer - Tặng 1 tháng)` mô tả một tháng tặng, không thay Package thành một tháng. Số tháng ghi trong nhãn được kiểm tra với rule; không tự cấp số tháng tùy ý từ nhãn. Nhãn Sep/Oct có cửa sổ tháng 9–10; không làm thay giá giảm tiền sang một kỳ khác.
+Nhãn như `1 Months (Sep/Oct2026 - Tặng Tháng (TRẢ THẲNG) - All layer - Tặng 1 tháng)` mô tả một tháng tặng, không thay Package thành một tháng. Số tháng ghi trong nhãn được kiểm tra với rule; không tự cấp số tháng tùy ý từ nhãn. Nhãn Sep/Oct có cửa sổ tháng 9–10, riêng nhãn tặng tháng TRẢ THẲNG còn hợp lệ cho CT 01/12–31/12/2026; không làm thay giá giảm tiền sang một kỳ khác.
 
 `0` là không có giờ tặng áp dụng đã xác định. Thiếu giờ/tuần, chưa chốt loyalty/sibling/ngày full, nhãn chưa có rule hoặc số tháng tặng trái quy tắc thì hiển thị `Chưa tính`. Duyệt kỳ trả góp không cấp quyền lợi trả thẳng; duyệt điều kiện không sửa được số tháng sai trong nhãn. Không ghi đè tổng giờ gốc từ PaymentList/Export; chênh lệch giờ tiếp tục xuất hiện trong đối chiếu.
 
