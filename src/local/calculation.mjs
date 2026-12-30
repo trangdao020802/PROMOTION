@@ -2,6 +2,7 @@ import {courseHourTotals,courseHoursExplanation} from '../core/course-hours.mjs'
 import {ContractEngine,packageKey} from '../core/contracts.mjs';
 import {financialResult} from '../core/reconcile.mjs';
 import {discountPolicyMatch,discountPolicyCheck,discountOffers,promotionResult,RENEWAL_WEEK_REVIEW} from '../core/promotions.mjs';
+import {referralBenefit,fixedReferralIssue,earlyRenewal} from '../core/addon-schedule.mjs';
 import {voucherCode,customVoucherIssue,withVoucherRegistry,voucherCenterApplies,voucherForStudent} from '../core/vouchers.mjs';
 import {dateSerial,fullPaymentDay} from '../core/verification.mjs';
 import {reviewAccepted,applyReviews,manualCheckKey} from '../core/reviews.mjs';
@@ -56,7 +57,11 @@ class IndependentCalculator{
   if(legacy){cells.N=legacy.amount;cells.AL=pricing.policyKey;checks.push(...legacy.checks);discountComponents.push(...legacy.components);}
   if(!hubActive&&!legacy&&label&&label!=='0'&&pricing&&!pricing.short){
    const terms=discountOffers(label),matches=terms.map(s=>customOffer?match:discountPolicyMatch(s,cells.D));
-   const typedOffer=pricing.discountLabels?.length&&discountOffers(label).every(offer=>pricing.discountLabels.some(known=>priceText(offer)===priceText(known)));
+   // Add-on offers (referral, siblings, early renewal, gift weeks) do not hide
+   // the package scholarship that the price row names.
+   const baseTerms=terms.filter((term,i)=>!['sibling-cash','renew-cash','referral','weeks'].includes(matches[i].kind));
+   const typedOffer=pricing.discountLabels?.length&&baseTerms.length>0&&baseTerms.every(offer=>pricing.discountLabels.some(known=>priceText(offer)===priceText(known)));
+   const addon=referralBenefit(pricing,cells.D);
    const base=/học bổng (đồng hành|ghi danh)|new price 2026.*(đồng hành|ghi danh)/i.test(label)&&pricing.phase==='base'||typedOffer;
    const september=pricing.policyKey==='BBSEP26_CASH';
    const special=/Special (?:30%|Support)/i.test(label)&&between(cells.D,'2026-06-24','2026-12-31');
@@ -67,15 +72,36 @@ class IndependentCalculator{
     cells.AL=special?'SPECIAL30':typedOffer?pricing.policyKey:base?'BASE2026':september?'BBSEP26_CASH':match.ruleKey||matches.find(m=>m.ruleKey)?.ruleKey||'OTHER';
     if(match.sharedSepOct&&pricing.phase==='base'&&match.kind==='straight')cells.AL='BBSEP26_STRAIGHT';
     if(match.sharedSepOct&&pricing.phase==='october'&&match.kind==='straight')cells.AL='OCT26_BASE';
-    for(const [i,m]of matches.entries())if(m.kind!=='sibling-cash')discountComponents.push({label:terms[i],ruleKey:m.ruleKey,kind:m.kind,amount:m.ruleKey==='BBSEP26_STRAIGHT'?cells.N:['months','straight','weeks'].includes(m.kind)||m.weekGift>0?0:m.kind==='cash'?cells.N:null});
+    for(const [i,m]of matches.entries())if(!['sibling-cash','renew-cash'].includes(m.kind))discountComponents.push({label:terms[i],ruleKey:m.ruleKey,kind:m.kind,amount:m.ruleKey==='BBSEP26_STRAIGHT'?cells.N:['months','straight','weeks'].includes(m.kind)||m.weekGift>0?0:m.kind==='cash'?cells.N:null});
     const fixed=[...new Map(matches.filter(m=>m.kind==='sibling-cash').map(m=>[m.ruleKey,m])).values()];
     if(fixed.length>1){cells.N=null;checks.push('CHECK - NHIỀU MỨC GIẢM SIBLINGS TRONG CÙNG HỒ SƠ');}
-    const siblingTerm=pricing.phase==='y2027'?'2027':'Q4';
+    // Early renewal: two months before the expiry, paid in full (current only).
+    const renewals=[...new Map(matches.filter(m=>m.kind==='renew-cash').map(m=>[m.ruleKey+(m.earlyAmount??''),m])).values()];
+    let renewalLast=0;
+    if(renewals.length){
+     const m=renewals[0],ielts=pricing.identity?.group==='IELTS',early=earlyRenewal(pricing,cells.D);
+     let amount=0;
+     if(renewals.length>1||matches.some(m=>m.kind==='weeks'))checks.push('CHECK - TÁI PHÍ SỚM CHỈ ĐƯỢC CHỌN MỘT ƯU ĐÃI: tặng tuần hoặc giảm tiền.');
+     if(/^new$/i.test(text(context.contractType)))checks.push('CHECK - TÁI PHÍ SỚM CHỈ DÀNH CHO HỌC VIÊN HIỆN TẠI');
+     else if(m.earlyRate){
+      if(!ielts)checks.push('CHECK - TÁI PHÍ SỚM: Early Renew 3% chỉ áp dụng khóa IELTS.');
+      else if(number(cells.N))amount=Math.round((cells.M-cells.N)*m.earlyRate);
+     }else if(early.reason)checks.push('CHECK - TÁI PHÍ SỚM: '+early.reason);
+     else{
+      amount=early.amount;
+      if(m.earlyAmount!==early.stated&&m.earlyAmount!==early.stated/2||m.earlyHours&&m.earlyHours!==pricing.hours)checks.push('CHECK - SỐ TIỀN TÁI PHÍ SỚM KHÔNG ĐÚNG GIỜ/TUẦN: lớp 4 giờ giảm 1.000.000, lớp 3 giờ giảm 750.000.');
+      if([24,36].includes(pricing.pkg)&&early.order==='after')checks.push('XÁC MINH - TÁI PHÍ SỚM: bản 25.05.26 cho gói 24 / 36 tháng ở dòng 27 nhưng ô C19 ghi Học bổng Đồng hành không cộng ưu đãi khác; cần căn cứ duyệt.');
+     }
+     if(number(cells.N)&&(m.earlyRate||early.order==='before'))cells.N+=amount;else renewalLast=amount;
+     discountComponents.push({label:terms[matches.indexOf(m)],ruleKey:m.ruleKey,kind:m.kind,amount});
+    }
+    const siblingTerm=addon.term||'Q4';
     for(const m of fixed){
+     const name=m.referralCash?'REFERRAL':'SIBLINGS';
      discountComponents.push({label:terms[matches.indexOf(m)],ruleKey:m.ruleKey,kind:m.kind,amount:m.fixedAmount});
-     if(!/^new$/i.test(text(context.contractType)))checks.push('CHECK - SIBLINGS GIẢM TIỀN '+siblingTerm+' DÀNH CHO HỌC VIÊN NEW');
-     if(m.fixedAmount!==(pricing.layer===3?800000:1000000))checks.push('CHECK - SỐ TIỀN SIBLINGS KHÔNG ĐÚNG LAYER');
-     if(['q4','y2027'].includes(pricing.phase)&&![3,6,9].includes(pricing.pkg))checks.push('CHECK - SIBLINGS GIẢM TIỀN '+siblingTerm+': rule gói 3/6/9 tháng; gói dài/chia đôi cần đối chiếu chính sách, không tự đổi sang tiền giảm.');
+     if(!/^new$/i.test(text(context.contractType)))checks.push(`CHECK - ${name} GIẢM TIỀN ${siblingTerm} DÀNH CHO HỌC VIÊN NEW`);
+     if(m.fixedAmount!==(pricing.layer===3?800000:1000000))checks.push(`CHECK - SỐ TIỀN ${name} KHÔNG ĐÚNG LAYER`);
+     if(m.period&&addon.type!=='cash')checks.push(`CHECK - ${name} GIẢM TIỀN ${siblingTerm}: `+fixedReferralIssue(addon));
      const v=patch.verification,proven=v?.siblingRelationship==='yes'&&text(v.partnerContract)&&text(v.partnerStudentId)&&v.evidenceIds?.length;
      if(!proven&&!reviewed('referral'))checks.push('XÁC MINH - REFERRAL/SIBLING: xác nhận học viên New, anh/chị/em đối ứng và thời điểm còn học/ngừng ≤120 ngày.');
     }
@@ -91,15 +117,19 @@ class IndependentCalculator{
      const award=matches.some(m=>m.kind==='referral'&&!(m.weekGift>0)),approved=proven||reviewed('referral');
      if(!proven)checks.push('XÁC MINH - REFERRAL/SIBLING: bổ sung CT đối ứng, quan hệ, ngày full và minh chứng.');
      if(!/^new$/i.test(text(context.contractType)))checks.push('CHECK - REFERRAL CẦN NEW VÀ XÁC NHẬN');
-     else if(pricing.referralWeeks>0){
-      // Split package, B25: two weeks for the referred New student / Sibling New.
-      if(approved)monthComponents.push({kind:'referral',weeks:pricing.referralWeeks});
-      else referralPending='Chưa duyệt Referral / Sibling để chốt '+pricing.referralWeeks+' tuần tặng.';
+     else if(addon.type==='weeks'){
+      // Split package from 06/10 (B25), or a 3/6/9-month package 01–16/09.
+      if(approved)monthComponents.push({kind:'referral',weeks:addon.weeks});
+      else referralPending='Chưa duyệt Referral / Sibling để chốt '+addon.weeks+' tuần tặng.';
      }
-     else if(award&&[3,6,9].includes(Number(pricing.pkg))){if(number(cells.N)&&approved&&!fixed.length)cells.N+=pricing.layer===3?800000:1000000;}
-     else if(award&&pricing.referral>0){
-      if(approved)awardMonths('referral',pricing.referral);
-      else referralPending='Chưa duyệt Referral / Sibling để chốt '+pricing.referral+' tháng tặng.';
+     else if(award&&addon.type==='cash'){if(number(cells.N)&&approved&&!fixed.length)cells.N+=addon.amount;}
+     else if(award&&addon.type==='months'){
+      if(approved)awardMonths('referral',addon.months);
+      else referralPending='Chưa duyệt Referral / Sibling để chốt '+addon.months+' tháng tặng.';
+     }
+     else if(addon.reason){
+      checks.push(`CHECK - REFERRAL/SIBLING ${addon.term}: `+addon.reason);
+      if(addon.type==='unknown')referralPending='Chưa có chính sách Referral / Sibling cho kỳ '+addon.term+'.';
      }
     }
     if(/On Top 5%/i.test(label)){
@@ -109,6 +139,8 @@ class IndependentCalculator{
      if(!proven)checks.push('XÁC MINH - ON TOP 5%: chưa đủ lịch sử học phí trên 100 triệu và căn cứ.');
     }
     // Fixed sibling money is subtracted after progressive offers (Flash row 19).
+    // Early renewal was "sau cùng" too in the 25.05 version.
+    if(renewalLast&&number(cells.N))cells.N+=renewalLast;
     if(fixed.length===1&&number(cells.N))cells.N+=fixed[0].fixedAmount;
     if((pricing.phase==='q4'&&['BBQ426_CASH','BBQ426_LOYALTY'].includes(cells.AL)&&[18,24,36,'36 SPLIT'].includes(pricing.pkg)||pricing.phase==='y2027'&&['PRICE27_CASH','PRICE27_LOYALTY'].includes(cells.AL)&&pricing.loyalty>0||pricing.override&&typedOffer&&pricing.loyalty>0)&&!/^new$/i.test(text(context.contractType))){
      const v=patch.verification,customProof=pricing.override&&v?.evidenceIds?.length&&number(v.priorFees)&&v.priorFees>30000000&&number(v.stoppedDays)&&v.stoppedDays<=120;

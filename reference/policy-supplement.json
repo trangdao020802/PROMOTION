@@ -113,6 +113,46 @@
     {
       "group": "ATLS/AGLS",
       "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 5000000,
+      "maxTerms": 6,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 1,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "18 SPLIT",
+      "months": 9,
+      "monthly": 4200000,
+      "gross": 37800000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 19,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        }
+      ],
+      "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-4"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
       "to": "2026-09-30",
       "straight": 0,
       "loyalty": 0,
@@ -135,14 +175,21 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
         }
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-4"
+      "from": "2026-09-01",
+      "id": "supplement-4-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -169,6 +216,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -176,7 +229,8 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-5"
+      "id": "supplement-5",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -203,6 +257,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -210,7 +270,53 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-6"
+      "id": "supplement-6",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 10320000,
+      "maxTerms": 12,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 1,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "24 SPLIT",
+      "months": 12,
+      "monthly": 4300000,
+      "gross": 51600000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 14,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        },
+        {
+          "file": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+          "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+          "row": 14
+        }
+      ],
+      "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-7"
     },
     {
       "group": "ATLS/AGLS",
@@ -237,6 +343,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -248,8 +360,9 @@
         }
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-7"
+      "from": "2026-09-01",
+      "id": "supplement-7-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -276,6 +389,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -288,7 +407,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-8"
+      "id": "supplement-8",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -315,6 +435,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -327,7 +453,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-9"
+      "id": "supplement-9",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -440,6 +567,46 @@
     {
       "group": "ATLS/AGLS",
       "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 3750000,
+      "maxTerms": 6,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 1,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "18 SPLIT",
+      "months": 9,
+      "monthly": 3150000.0,
+      "gross": 28350000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 19,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        }
+      ],
+      "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-13"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
       "to": "2026-09-30",
       "straight": 0,
       "loyalty": 0,
@@ -462,14 +629,21 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
         }
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-13"
+      "from": "2026-09-01",
+      "id": "supplement-13-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -496,6 +670,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -503,7 +683,8 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-14"
+      "id": "supplement-14",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -530,6 +711,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -537,7 +724,53 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-15"
+      "id": "supplement-15",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 7740000,
+      "maxTerms": 12,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 1,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "24 SPLIT",
+      "months": 12,
+      "monthly": 3225000.0,
+      "gross": 38700000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 14,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        },
+        {
+          "file": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+          "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+          "row": 14
+        }
+      ],
+      "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-16"
     },
     {
       "group": "ATLS/AGLS",
@@ -564,6 +797,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -575,8 +814,9 @@
         }
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-16"
+      "from": "2026-09-01",
+      "id": "supplement-16-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -603,6 +843,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -615,7 +861,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-17"
+      "id": "supplement-17",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -642,6 +889,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -654,7 +907,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-18"
+      "id": "supplement-18",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -767,6 +1021,46 @@
     {
       "group": "ATLS/AGLS",
       "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 5000000,
+      "maxTerms": 6,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 2,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "18 SPLIT",
+      "months": 9,
+      "monthly": 4000000,
+      "gross": 36000000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 19,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        }
+      ],
+      "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-22"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
       "to": "2026-09-30",
       "straight": 0,
       "loyalty": 0,
@@ -789,14 +1083,21 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
         }
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-22"
+      "from": "2026-09-01",
+      "id": "supplement-22-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -823,6 +1124,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -830,7 +1137,8 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-23"
+      "id": "supplement-23",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -857,6 +1165,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -864,7 +1178,53 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-24"
+      "id": "supplement-24",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 9840000,
+      "maxTerms": 12,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 2,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "24 SPLIT",
+      "months": 12,
+      "monthly": 4100000,
+      "gross": 49200000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 14,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        },
+        {
+          "file": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+          "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+          "row": 14
+        }
+      ],
+      "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-25"
     },
     {
       "group": "ATLS/AGLS",
@@ -891,6 +1251,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -902,8 +1268,9 @@
         }
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-25"
+      "from": "2026-09-01",
+      "id": "supplement-25-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -930,6 +1297,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -942,7 +1315,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-26"
+      "id": "supplement-26",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -969,6 +1343,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -981,7 +1361,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-27"
+      "id": "supplement-27",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1094,6 +1475,46 @@
     {
       "group": "ATLS/AGLS",
       "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 3750000,
+      "maxTerms": 6,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 2,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "18 SPLIT",
+      "months": 9,
+      "monthly": 3000000.0,
+      "gross": 27000000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 19,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        }
+      ],
+      "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-31"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
       "to": "2026-09-30",
       "straight": 0,
       "loyalty": 0,
@@ -1116,14 +1537,21 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
         }
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-31"
+      "from": "2026-09-01",
+      "id": "supplement-31-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1150,6 +1578,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1157,7 +1591,8 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-32"
+      "id": "supplement-32",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1184,6 +1619,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1191,7 +1632,53 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-33"
+      "id": "supplement-33",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 7380000,
+      "maxTerms": 12,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 2,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "24 SPLIT",
+      "months": 12,
+      "monthly": 3075000.0,
+      "gross": 36900000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 14,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        },
+        {
+          "file": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+          "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+          "row": 14
+        }
+      ],
+      "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-34"
     },
     {
       "group": "ATLS/AGLS",
@@ -1218,6 +1705,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1229,8 +1722,9 @@
         }
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-34"
+      "from": "2026-09-01",
+      "id": "supplement-34-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1257,6 +1751,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1269,7 +1769,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-35"
+      "id": "supplement-35",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1296,6 +1797,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1308,7 +1815,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-36"
+      "id": "supplement-36",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1421,6 +1929,46 @@
     {
       "group": "ATLS/AGLS",
       "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 5000000,
+      "maxTerms": 6,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 3,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "18 SPLIT",
+      "months": 9,
+      "monthly": 3800000,
+      "gross": 34200000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 19,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        }
+      ],
+      "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-40"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
       "to": "2026-09-30",
       "straight": 0,
       "loyalty": 0,
@@ -1443,14 +1991,21 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
         }
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-40"
+      "from": "2026-09-01",
+      "id": "supplement-40-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1477,6 +2032,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1484,7 +2045,8 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-41"
+      "id": "supplement-41",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1511,6 +2073,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1518,7 +2086,53 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-42"
+      "id": "supplement-42",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 9360000,
+      "maxTerms": 12,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 3,
+      "hours": 4,
+      "variant": "split",
+      "packageKey": "24 SPLIT",
+      "months": 12,
+      "monthly": 3900000,
+      "gross": 46800000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 14,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        },
+        {
+          "file": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+          "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+          "row": 14
+        }
+      ],
+      "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-43"
     },
     {
       "group": "ATLS/AGLS",
@@ -1545,6 +2159,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1556,8 +2176,9 @@
         }
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-43"
+      "from": "2026-09-01",
+      "id": "supplement-43-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1584,6 +2205,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1596,7 +2223,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-44"
+      "id": "supplement-44",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1623,6 +2251,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1635,7 +2269,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-45"
+      "id": "supplement-45",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1748,6 +2383,46 @@
     {
       "group": "ATLS/AGLS",
       "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 3750000,
+      "maxTerms": 6,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 3,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "18 SPLIT",
+      "months": 9,
+      "monthly": 2850000.0,
+      "gross": 25650000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 19,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        }
+      ],
+      "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-49"
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
       "to": "2026-09-30",
       "straight": 0,
       "loyalty": 0,
@@ -1770,14 +2445,21 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
         }
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-49"
+      "from": "2026-09-01",
+      "id": "supplement-49-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1804,6 +2486,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1811,7 +2499,8 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-50"
+      "id": "supplement-50",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1838,6 +2527,12 @@
       "row": 19,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 97,
+          "cell": "B97:B115"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1845,7 +2540,53 @@
       ],
       "conditions": "Gói 18 tháng chia hai CT, mỗi con 9 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-51"
+      "id": "supplement-51",
+      "issue": "CHECK - GÓI CHIA ĐÔI 18 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
+    },
+    {
+      "group": "ATLS/AGLS",
+      "year": 2026,
+      "to": "2026-08-31",
+      "straight": 0,
+      "loyalty": 0,
+      "referral": 0,
+      "discount": 7020000,
+      "maxTerms": 12,
+      "source": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+      "approval": "Theo bảng chính sách cung cấp; xét riêng điều kiện hồ sơ.",
+      "center": "*",
+      "contractType": "*",
+      "layer": 3,
+      "hours": 3,
+      "variant": "split",
+      "packageKey": "24 SPLIT",
+      "months": 12,
+      "monthly": 2925000.0,
+      "gross": 35100000,
+      "regime": "base",
+      "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+      "row": 14,
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
+          "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
+          "sheet": "Mục 6 · Gói chia đôi",
+          "row": 4
+        },
+        {
+          "file": "bang_tra_cuu_gia_promotion_apollo_2026.xlsx",
+          "sheet": "Bảng Tra Cứu Giá Promotion 2026",
+          "row": 14
+        }
+      ],
+      "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
+      "from": "2026-03-01",
+      "id": "supplement-52"
     },
     {
       "group": "ATLS/AGLS",
@@ -1872,6 +2613,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1883,8 +2630,9 @@
         }
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
-      "from": "2026-03-01",
-      "id": "supplement-52"
+      "from": "2026-09-01",
+      "id": "supplement-52-ended",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1911,6 +2659,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1923,7 +2677,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-01",
-      "id": "supplement-53"
+      "id": "supplement-53",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "ATLS/AGLS",
@@ -1950,6 +2705,12 @@
       "row": 14,
       "refs": [
         {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "row": 78,
+          "cell": "B78:B95"
+        },
+        {
           "file": "bao-cao-chinh-sach-gia-khuyen-mai-apollo-2026.pdf",
           "sheet": "Mục 6 · Gói chia đôi",
           "row": 4
@@ -1962,7 +2723,8 @@
       ],
       "conditions": "Gói 24 tháng chia hai CT, mỗi con 12 tháng. Xác minh hai học viên, quan hệ, full cùng ngày; không nhân số tháng của cả hai vào một CT.",
       "from": "2026-10-06",
-      "id": "supplement-54"
+      "id": "supplement-54",
+      "issue": "CHECK - GÓI CHIA ĐÔI 24 THÁNG CHỈ ÁP DỤNG ĐẾN 31/08/2026: từ 01/09/2026 chỉ còn gói 36 tháng chia đôi. Số tiền hiển thị để đối chiếu; cần căn cứ duyệt riêng."
     },
     {
       "group": "IELTS",
@@ -10051,6 +10813,10 @@
     {
       "kind": "confirmed-2027-split",
       "note": "Gói 36 tháng chia đôi từ 01/01/2027 giảm 23% (khối Có trả góp của gói 36 tháng, sheet New price from 1st Jan 2027) trên đơn giá gói 36 tháng × 18 tháng, theo xác nhận ngày 29/12/2026. Đoạn B25 ghi 30% là chữ chép từ sheet Q4, không dùng."
+    },
+    {
+      "kind": "primary-source",
+      "note": "Bản 01.09.26 (dòng 78 và 97, sheet 2026 ATLS Price) ghi gói chia đôi 24 và 18 tháng chỉ áp dụng đến 31/08/2026. Bảng tra cứu tổng hợp vẫn liệt kê hai gói này sau ngày đó; ưu tiên văn bản gốc, giữ số tiền và báo CHECK."
     }
   ]
 }

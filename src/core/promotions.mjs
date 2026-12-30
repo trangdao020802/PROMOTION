@@ -1,4 +1,5 @@
 import {regularMonthlyPrice} from './monthly-price.mjs';
+import {referralPeriod} from './addon-schedule.mjs';
 export const normalize = value => String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 const serial = value => value ? (Date.parse(value+'T00:00:00Z') - Date.UTC(1899,11,30)) / 86400000 : null;
 const inWindow = (p, date) => (p.from == null || date >= serial(p.from)) && (p.to == null || date < serial(p.to)+1);
@@ -20,6 +21,17 @@ export function fixedSiblingAmount(label){
  const match=/^siblings?\s*[-–—]\s*siblings?\s+(1[.,]000[.,]000|800[.,]000|1000000|800000)\s+vnd\s*\(\s*agls\s*\/\s*atls\s*\/\s*ielts\s*\)$/i.exec(discountLabelKey(label));
  return match?Number(match[1].replace(/[.,]/g,'')):null;
 }
+// Hub's cash label for a referred New student: same amounts as Siblings.
+export function fixedReferralAmount(label){
+ const match=/^referral\s*[-–—]\s*referral\s+for\s+new\s+(1[.,]000[.,]000|800[.,]000|1000000|800000)\s+vnd(?:\s*\(\s*agls\s*\/\s*atls(?:\s*\/\s*ielts)?\s*\))?$/.exec(discountLabelKey(label));
+ return match?Number(match[1].replace(/[.,]/g,'')):null;
+}
+// "Học bổng tái phí sớm - Giảm Tiền - Giảm 1.000.000 - Lớp 4h/tuần"
+export function earlyRenewalCash(label){
+ const match=/^hoc bong tai phi som\s*[-–—]\s*giam tien\s*[-–—]\s*giam\s+(1[.,]?000[.,]?000|(?:750|500|375)[.,]?000)(?:\s*(?:vnd|d))?(?:\s*[-–—]\s*lop\s+([34])\s*(?:h|gio)\s*\/\s*tuan)?$/.exec(discountLabelKey(label));
+ return match?{amount:Number(match[1].replace(/[.,]/g,'')),hours:match[2]?Number(match[2]):null}:null;
+}
+const ieltsEarlyRenewal=label=>/^ielts\s*[-–—]\s*early\s+renew(?:al)?\b/.test(discountLabelKey(label));
 export function discountPolicyMatch(label,date,regime){
  const offers=discountOffers(label);
  if(offers.length>1){
@@ -30,12 +42,15 @@ export function discountPolicyMatch(label,date,regime){
  }
  const weeks=renewalWeekGift(offers[0]??label);
  if(weeks!==null)return {keys:['Tái phí tặng tuần',weeks+' tuần'],kind:'weeks',ruleKey:'RENEWAL_WEEK_GIFT',programIds:[],period:null,issues:[],addonWeeks:weeks};
- const fixedAmount=fixedSiblingAmount(offers[0]??label);
+ const early=earlyRenewalCash(offers[0]??label);
+ if(early)return {keys:['Tái phí sớm giảm tiền',early.amount+' VND'],kind:'renew-cash',ruleKey:'EARLY_RENEW',programIds:['early-renew'],period:null,issues:[],earlyAmount:early.amount,earlyHours:early.hours};
+ if(ieltsEarlyRenewal(offers[0]??label))return {keys:['IELTS Early Renew','3%'],kind:'renew-cash',ruleKey:'IELTS_EARLY_RENEW',programIds:['ielts-early'],period:null,issues:[],earlyRate:.03};
+ const siblingAmount=fixedSiblingAmount(offers[0]??label),fixedAmount=siblingAmount??fixedReferralAmount(offers[0]??label);
  if(fixedAmount!==null){
+  // The amount depends on the Contract date and package: addon-schedule.mjs.
   // The Q4 2026 amounts (rows 94-101) stay in force for 2027 Contracts.
-  const dated=(from,to)=>typeof date==='number'&&date>=serial(from)&&date<serial(to);
-  const period=dated('2026-10-06','2027-01-01')?'q4':dated('2027-01-01','2028-01-01')?'y2027':null;
-  return {keys:['Sibling giảm tiền',fixedAmount+' VND'],kind:'sibling-cash',period,ruleKey:'SIBLING_FIXED_'+fixedAmount,programIds:period?[period==='q4'?'ref-q4':'ref-2027']:[],issues:period?[]:['CHECK - SIBLINGS GIẢM TIỀN: cần chính sách đúng thời kỳ; không tự áp mức 06/10/2026–31/12/2027 cho ngày khác.'],siblings:true,siblingAddon:true,fixedAmount};
+  const found=referralPeriod(date),period=found?.period??null,sibling=siblingAmount!==null;
+  return {keys:[sibling?'Sibling giảm tiền':'Referral giảm tiền',fixedAmount+' VND'],kind:'sibling-cash',period,ruleKey:(sibling?'SIBLING_FIXED_':'REFERRAL_FIXED_')+fixedAmount,programIds:found?.programId?[found.programId]:[],issues:period?[]:[`CHECK - ${sibling?'SIBLINGS':'REFERRAL'} GIẢM TIỀN: cần chính sách đúng thời kỳ; chỉ có mức cho CT từ 01/03/2026 đến 31/12/2027.`],siblings:sibling,siblingAddon:sibling,referralCash:!sibling,fixedAmount};
  }
  const text=discountLabelKey(label).replace(/\b(sep|sept|oct)(?=20\d{2}\b)/g,'$1 ').replace(/[–—_:·-]/g,' ').replace(/\s+/g,' '),keys=[];
  const sharedSepOct=/\bsep\s*\/\s*oct\s+2026\b/.test(text);
@@ -60,8 +75,10 @@ export function discountPolicyMatch(label,date,regime){
  // for validation; the approved schedule still supplies the actual entitlement.
  const awarded=/\b(?:tang|gift|bonus)\s+(\d+(?:[.,]\d+)?)\s*(?:months?|thang)\b/.exec(text);
  const prefix=/^(\d+(?:[.,]\d+)?)\s+months?\s*\(/.exec(text);
- const monthAddon=['straight','months','referral'].includes(kind)&&!!(awarded||prefix);
- const addonMonths=monthAddon?Number((awarded?.[1]??prefix[1]).replace(',','.')):null;
+ // "1 month add-on" is Hub's wording for the referral month.
+ const addOn=kind==='referral'?/\b(\d+(?:[.,]\d+)?)\s+months?\s+add\s+on\b/.exec(text):null;
+ const monthAddon=['straight','months','referral'].includes(kind)&&!!(awarded||prefix||addOn);
+ const addonMonths=monthAddon?Number((awarded??prefix??addOn)[1].replace(',','.')):null;
  if(kind)keys.unshift({cash:'Promotion Discount',months:'Promotion Month',straight:'Trả thẳng',referral:'Referral'}[kind]);
  const dated2026=typeof date==='number'&&date>=serial('2026-01-01')&&date<serial('2027-01-01');
  const currentYear=year2026||!years.length&&dated2026;
@@ -83,14 +100,14 @@ export function discountPolicyMatch(label,date,regime){
  const giftWeeks=/\b(?:tang|gift|bonus)\s+(\d{1,2})\s*(?:tuan|weeks?)\b/.exec(text);
  const money=/\d\s*%|\bvnd\b|\btrieu\b|\bnghin\b|\bgiam\b/.test(text);
  const weekGift=kind==='referral'&&giftWeeks&&!awarded&&!prefix&&!cash&&!money?Number(giftWeeks[1]):null;
- // Referral labels often name no period. The Contract date selects the
- // programme: Q4 rows 93-101, or 2027 row 24. Hub still lists the two-week
- // gift as "Referral - Promotion Sep"; its quantity is checked per package.
+ // Referral labels often name no period, or keep the name of an earlier one
+ // ("Promotion June & July", "Promotion Sep"). The Contract date selects the
+ // programme; the quantity in the label is checked against the package.
  const referralLabel=kind==='referral'&&!money&&(weekGift>0||!named2026)&&!issues.length;
- const datedQ4=typeof date==='number'&&date>=serial('2026-10-06')&&date<serial('2027-01-01');
- const referralPeriod=!referralLabel?null:currentYear&&datedQ4?'q4':year2027&&dated2027?'y2027':null;
- const period=referralPeriod??(currentYear&&!issues.length?(q4||fromOctober?'q4':october?'october':september&&/\bbig\s*bang\b/.test(text)?'september':null):year2027&&!named2026&&!issues.length&&kind2027?'y2027':null);
- if(period)keys.unshift(period==='q4'?'Q4/2026':period==='october'?'October 2026':period==='y2027'?'2027':'September 2026');
+ const dated=referralLabel?referralPeriod(date):null;
+ const labelPeriod=dated&&(dated.period==='y2027'?year2027:currentYear)?dated.period:null;
+ const period=labelPeriod??(currentYear&&!issues.length?(q4||fromOctober?'q4':october?'october':september&&/\bbig\s*bang\b/.test(text)?'september':null):year2027&&!named2026&&!issues.length&&kind2027?'y2027':null);
+ if(period)keys.unshift(period==='q4'?'Q4/2026':period==='october'?'October 2026':period==='y2027'?'2027':period==='september'?'September 2026':dated.term);
  if(period==='y2027'&&!dated2027)issues.push('CHECK - ƯU ĐÃI 2027 NGOÀI THỜI KỲ: chỉ áp dụng cho CT từ 01/01/2027.');
  if(fromOctober)keys.push('From 06/10');
  const requiresPeriod=siblings&&(cash||months)&&!period;
@@ -98,6 +115,7 @@ export function discountPolicyMatch(label,date,regime){
  const base=period!=='q4'&&(regime==='OCT_BASE'||regime==='OCT_DUYET'||regime===undefined&&typeof date==='number'&&date<serial('2026-10-06'));
  let ruleKey=null,programIds=[];
  if(period==='y2027'){ruleKey=kind2027==='months'?'PRICE27_LOYALTY':kind2027==='straight'?'PRICE27_STRAIGHT':kind2027==='referral'?'REF2027':'PRICE27_CASH';programIds=[kind2027==='referral'?'ref-2027':'price-2027'];}
+ else if(labelPeriod&&!['q4','october'].includes(period)){ruleKey='REFERRAL_2026';programIds=dated.programId?[dated.programId]:[];}
  else if(period&&kind){
   if(period==='september'){if(kind==='cash')ruleKey='BBSEP26_CASH';else if(kind==='months'||kind==='straight')ruleKey='BBSEP26_STRAIGHT';programIds=['sep-bigbang'];}
   else {
@@ -105,7 +123,7 @@ export function discountPolicyMatch(label,date,regime){
    programIds=kind==='referral'?['ref-q4']:[period==='q4'||!base?'q4':'oct-base'];
   }
  }
- if(siblingAddon&&period&&!['september','y2027'].includes(period)&&!programIds.includes('ref-q4'))programIds.push('ref-q4');
+ if(siblingAddon&&['q4','october'].includes(period)&&!programIds.includes('ref-q4'))programIds.push('ref-q4');
  if(sharedSepOct&&kind==='straight'&&typeof date==='number'&&date>=serial('2026-09-01')&&date<serial('2026-10-01'))programIds=['sep-bigbang'];
  return {keys,kind:period==='y2027'?kind2027:kind,period,ruleKey,programIds,issues,siblings,siblingAddon,monthAddon,addonMonths,sharedSepOct,...(weekGift>0?{weekGift}:{})};
 }
@@ -138,6 +156,7 @@ export function matchingPrograms(label, programs, date) {
   const offers=discountOffers(label);
   if(offers.length>1)return [...new Map(offers.flatMap(offer=>matchingPrograms(offer,programs,date)).map(p=>[p.id,p])).values()];
   const match=discountPolicyMatch(label,date),text=discountLabelKey(label).replace(/[–—_:-]/g,' ').replace(/\s+/g,' ');
+  if(match.kind==='renew-cash')return programs.filter(p=>match.programIds.includes(p.id));
   let found = programs.filter(p => p.match.some(pattern => new RegExp(pattern,'iu').test(label)||new RegExp(normalize(pattern).replace(/ - /g,' ').replace(/ /g,'\\s+'),'iu').test(text)));
   if(match.programIds.length){found=found.filter(p=>!['oct-base','q4','sep-bigbang'].includes(p.id));for(const id of match.programIds){const p=programs.find(p=>p.id===id);if(p&&!found.includes(p))found.push(p);}}
   // "siblings" in a Q4 price/month label describes the course, not a June/July

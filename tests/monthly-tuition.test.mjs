@@ -10,6 +10,8 @@ const policy=policyData();
 // Each month's tuition workbook (Học phí tháng MM_2026.xlsx) is kept as a
 // snapshot; every Contract price of that month must agree with all its cases.
 const months=[
+ // 01–05/10 uses the October base table, so the workbook starts on 06/10.
+ {month:'10',label:'October',day:'2026-10-18',from:'2026-10-06',to:'2026-10-31'},
  {month:'11',label:'November',day:'2026-11-18',from:'2026-11-01',to:'2026-11-30'},
  {month:'12',label:'December',day:'2026-12-18',from:'2026-12-01',to:'2026-12-31'}];
 for(const {month,label:monthLabel,day,from,to} of months){

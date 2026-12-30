@@ -171,9 +171,11 @@
       ]
     },
     {
-      "file": "12-H-c-ph-th-ng-10_2026.xlsx",
+      "file": "Học phí tháng 10_2026.xlsx",
       "sha256": "790ccd39086a2f8dc5e242adf900e5d050e50f8c077c89761bb52ece77aa8b29",
-      "role": "policy-and-reference",
+      "role": "monthly-tuition-policy",
+      "from": "2026-10-06",
+      "to": "2026-10-31",
       "sheets": [
         "10.1 Layer 1 - HV New",
         "10.2 Layer 1 - HV Hiện tại đã p",
@@ -313,6 +315,56 @@
         "Sponsor của phòng Legal",
         "Premium Price & Promotion"
       ]
+    },
+    {
+      "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+      "sha256": "aecc2fcfa5b3116f04c76daf0d5cb71491082f8fce0f8b6e381bf76c36422b9d",
+      "role": "policy-and-reference",
+      "sheets": [
+        "2026 ATLS Price",
+        "Big bang promotion 1.9.2026",
+        "Center Contest Sep 2026",
+        "EC Commission from 1 Sep 2026",
+        "Copy of Big bang promotion 1.9 ",
+        "Sheet21",
+        "Upgrade gói 3 hoặc 2 tháng",
+        "ReferralSibling 14.6 - 31.8.202",
+        "ReferralSibling 1.9.2026 - 16.9",
+        "IELTS Price & Promotion",
+        "Vững tin đồng hành 2026",
+        "Premium Price",
+        "Cambridge Fee",
+        "Sponsor Policy",
+        "Competitor Price",
+        "Q & A about 2026 Price",
+        "Links for ECs",
+        "Sponsor của phòng Legal",
+        "Premium Price & Promotion"
+      ]
+    },
+    {
+      "file": "2026 Price & Promotion - update 01.11.26.xlsx",
+      "sha256": "d7baf243c36653a052f222b111574faa35565f92ee7e7e06446fd662746aab53",
+      "role": "policy-and-reference",
+      "sheets": [
+        "2026 ATLS Price đến 3092026",
+        "Big bang promotion 6.10 - 31.12",
+        "Thông tin khác (Trả góp,AHP,Đặc",
+        "Big bang promotion 1.9.2026 - 3",
+        "Upgrade gói 3 hoặc 2 tháng",
+        "Vững tin đồng hành 2026",
+        "Q & A about 2026 Price",
+        "IELTS Price & Promotion",
+        "ReferralSibling 14.6 - 31.8.202",
+        "ReferralSibling 1.9.2026 - 16.9",
+        "Premium Price",
+        "Cambridge Fee",
+        "Sponsor Policy",
+        "Competitor Price",
+        "Links for ECs",
+        "Sponsor của phòng Legal",
+        "Premium Price & Promotion"
+      ]
     }
   ],
   "roadmap": [
@@ -344,7 +396,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "C15:C21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -353,7 +412,14 @@
             "cell": "C23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "C10:C17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -365,6 +431,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "L9:L16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "L8:L16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -430,7 +512,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 62,
+            "cell": "B58:B70"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -439,7 +528,14 @@
             "cell": "C23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 62,
+            "cell": "B58:B74"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -484,7 +580,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "D15:D21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -493,7 +596,14 @@
             "cell": "D23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "D10:D17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -505,6 +615,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "M9:M16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "M8:M16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -570,7 +696,14 @@
         "Z": 9
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "E15:E21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -579,7 +712,14 @@
             "cell": "E23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "E10:E17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -591,6 +731,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "N9:N16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "N8:N16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -656,7 +812,14 @@
         "Z": 6
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "F15:F21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -665,7 +828,14 @@
             "cell": "F23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "F10:F17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -677,6 +847,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "O9:O16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "O8:O16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -742,9 +928,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "G15:G21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "G10:G17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -756,6 +956,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -821,9 +1037,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "H15:H21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "H10:H17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -835,6 +1065,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -900,9 +1146,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "I15:I21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "I10:I17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -914,6 +1174,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -979,7 +1255,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "L15:L21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -988,7 +1271,14 @@
             "cell": "I23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "L10:L17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1000,6 +1290,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "L9:L16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "L8:L16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1065,7 +1371,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 62,
+            "cell": "B58:B70"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1074,7 +1387,14 @@
             "cell": "I23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 62,
+            "cell": "B58:B74"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1119,7 +1439,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "M15:M21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1128,7 +1455,14 @@
             "cell": "J23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "M10:M17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1140,6 +1474,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "M9:M16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "M8:M16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1205,7 +1555,14 @@
         "Z": 9
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "N15:N21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1214,7 +1571,14 @@
             "cell": "K23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "N10:N17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1226,6 +1590,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "N9:N16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "N8:N16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1291,7 +1671,14 @@
         "Z": 6
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "O15:O21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1300,7 +1687,14 @@
             "cell": "L23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "O10:O17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1312,6 +1706,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "O9:O16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "O8:O16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1377,9 +1787,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "P15:P21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "P10:P17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1391,6 +1815,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1456,9 +1896,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "Q15:Q21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "Q10:Q17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1470,6 +1924,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1535,9 +2005,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "R15:R21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "R10:R17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1549,6 +2033,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1614,7 +2114,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "U15:U21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1623,7 +2130,14 @@
             "cell": "O23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "U10:U17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1635,6 +2149,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "L9:L16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "L8:L16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1700,7 +2230,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 62,
+            "cell": "B58:B70"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1709,7 +2246,14 @@
             "cell": "O23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 62,
+            "cell": "B58:B74"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1754,7 +2298,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "V15:V21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1763,7 +2314,14 @@
             "cell": "P23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "V10:V17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1775,6 +2333,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "M9:M16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "M8:M16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1840,7 +2414,14 @@
         "Z": 9
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "W15:W21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1849,7 +2430,14 @@
             "cell": "Q23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "W10:W17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1861,6 +2449,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "N9:N16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "N8:N16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -1926,7 +2530,14 @@
         "Z": 6
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "X15:X21"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1935,7 +2546,14 @@
             "cell": "R23"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "X10:X17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -1947,6 +2565,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "O9:O16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "O8:O16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2012,9 +2646,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "Y15:Y21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "Y10:Y17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2026,6 +2674,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2091,9 +2755,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "Z15:Z21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "Z10:Z17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2105,6 +2783,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2170,9 +2864,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 19,
+            "cell": "AA15:AA21"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 15,
+            "cell": "AA10:AA17"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2184,6 +2892,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 36
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "P9:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "P8:P16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2249,7 +2973,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "C33:C39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2258,7 +2989,14 @@
             "cell": "C40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "C28:C35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2270,6 +3008,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "C9:C16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "C8:C16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2335,7 +3089,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 62,
+            "cell": "B58:B70"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2344,7 +3105,14 @@
             "cell": "C40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 62,
+            "cell": "B58:B74"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2389,7 +3157,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "D33:D39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2398,7 +3173,14 @@
             "cell": "D40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "D28:D35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2410,6 +3192,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "D9:D16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "D8:D16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2475,7 +3273,14 @@
         "Z": 9
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "E33:E39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2484,7 +3289,14 @@
             "cell": "E40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "E28:E35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2496,6 +3308,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "E9:E16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "E8:E16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2561,7 +3389,14 @@
         "Z": 6
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "F33:F39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2570,7 +3405,14 @@
             "cell": "F40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "F28:F35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2582,6 +3424,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "F9:F16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "F8:F16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2647,9 +3505,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "G33:G39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "G28:G35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2661,6 +3533,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2726,9 +3614,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "H33:H39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "H28:H35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2740,6 +3642,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2805,9 +3723,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "I33:I39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "I28:I35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2819,6 +3751,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.1 Layer 1 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2884,7 +3832,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "L33:L39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2893,7 +3848,14 @@
             "cell": "I40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "L28:L35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2905,6 +3867,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "C9:C16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "C8:C16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -2970,7 +3948,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 62,
+            "cell": "B58:B70"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -2979,7 +3964,14 @@
             "cell": "I40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 62,
+            "cell": "B58:B74"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3024,7 +4016,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "M33:M39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3033,7 +4032,14 @@
             "cell": "J40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "M28:M35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3045,6 +4051,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "D9:D16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "D8:D16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3110,7 +4132,14 @@
         "Z": 9
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "N33:N39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3119,7 +4148,14 @@
             "cell": "K40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "N28:N35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3131,6 +4167,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "E9:E16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "E8:E16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3196,7 +4248,14 @@
         "Z": 6
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "O33:O39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3205,7 +4264,14 @@
             "cell": "L40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "O28:O35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3217,6 +4283,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "F9:F16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "F8:F16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3282,9 +4364,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "P33:P39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "P28:P35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3296,6 +4392,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3361,9 +4473,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "Q33:Q39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "Q28:Q35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3375,6 +4501,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3440,9 +4582,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "R33:R39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "R28:R35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3454,6 +4610,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.3 Layer 2 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3519,7 +4691,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "U33:U39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3528,7 +4707,14 @@
             "cell": "O40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "U28:U35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3540,6 +4726,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "C9:C16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "C8:C16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3605,7 +4807,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 62,
+            "cell": "B58:B70"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3614,7 +4823,14 @@
             "cell": "O40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 62,
+            "cell": "B58:B74"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3659,7 +4875,14 @@
         "Z": 12
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "V33:V39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3668,7 +4891,14 @@
             "cell": "P40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "V28:V35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3680,6 +4910,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "D9:D16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "D8:D16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3745,7 +4991,14 @@
         "Z": 9
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "W33:W39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3754,7 +5007,14 @@
             "cell": "Q40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "W28:W35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3766,6 +5026,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "E9:E16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "E8:E16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3831,7 +5107,14 @@
         "Z": 6
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "X33:X39"
+          }
+        ],
         "september": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3840,7 +5123,14 @@
             "cell": "R40"
           }
         ],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "X28:X35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3852,6 +5142,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "F9:F16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "F8:F16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3917,9 +5223,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "Y33:Y39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "Y28:Y35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -3931,6 +5251,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -3996,9 +5332,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "Z33:Z39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "Z28:Z35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -4010,6 +5360,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -4075,9 +5441,23 @@
         "Z": 0
       },
       "refs": {
-        "base": [],
+        "base": [
+          {
+            "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+            "sheet": "2026 ATLS Price",
+            "row": 37,
+            "cell": "AA33:AA39"
+          }
+        ],
         "september": [],
-        "october": [],
+        "october": [
+          {
+            "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+            "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+            "row": 33,
+            "cell": "AA28:AA35"
+          }
+        ],
         "q4": [
           {
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -4089,6 +5469,22 @@
             "file": "2026 Price & Promotion - update 10.10.26.xlsx",
             "sheet": "Big bang promotion 6.10 - 31.12",
             "row": 53
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.5 Layer 3 - HV New",
+            "row": 9,
+            "cell": "G9:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
+          },
+          {
+            "file": "Học phí tháng 10_2026.xlsx",
+            "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+            "row": 8,
+            "cell": "G8:G16",
+            "from": "2026-10-06",
+            "to": "2026-10-31"
           },
           {
             "file": "Học phí tháng 11_2026.xlsx",
@@ -16746,5 +18142,5 @@
   ],
   "checkedRows": 48,
   "conflicts": 0,
-  "scope": "48 lộ trình giá; đối chiếu giá tháng/Q4 và khoản tiền Big Bang Sep với văn bản gốc. Danh sách case không được dùng làm quy tắc chung. Đã đối chiếu học phí tháng 11/2026 cho 3 Layer, lớp 3/4 giờ và học viên mới/hiện tại, gồm 84 trường hợp thuộc 42 khóa giá Q4. Đã đối chiếu học phí tháng 12/2026 cho 3 Layer, lớp 3/4 giờ và học viên mới/hiện tại, gồm 84 trường hợp thuộc 42 khóa giá Q4; bản giá 29.12.26 khớp 48 lộ trình giá 2026."
+  "scope": "48 lộ trình giá; đối chiếu giá tháng/Q4 và khoản tiền Big Bang Sep với văn bản gốc. Danh sách case không được dùng làm quy tắc chung. Đã đối chiếu học phí tháng 11/2026 cho 3 Layer, lớp 3/4 giờ và học viên mới/hiện tại, gồm 84 trường hợp thuộc 42 khóa giá Q4. Đã đối chiếu học phí tháng 12/2026 cho 3 Layer, lớp 3/4 giờ và học viên mới/hiện tại, gồm 84 trường hợp thuộc 42 khóa giá Q4; bản giá 29.12.26 khớp 48 lộ trình giá 2026. Đã đối chiếu 390 cột giá (1.170 phép so) của các bản 25.05, 24.07, 01.09, 10.10, 01.11 và 29.12.26 với bảng giá nền, tháng 10 và Big Bang Sep: khớp hoàn toàn. Học phí tháng 10/2026 trùng từng ô với tháng 12/2026."
 }

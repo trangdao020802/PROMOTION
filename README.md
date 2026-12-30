@@ -1,3 +1,25 @@
+## Đối chiếu 12 file giá và chính sách 2026
+
+Đã so 390 cột giá (1.170 phép so) của các bản 25.05, 24.07, 01.09, 10.10, 01.11 và 29.12.26 với bộ tính: khớp hoàn toàn. Học phí tháng 10/2026 trùng từng ô với tháng 12/2026. Hai bản 01.09.26, 01.11.26 và bảng tháng 10 được thêm vào danh mục nguồn.
+
+**Referral / Sibling New theo ngày CT** (`src/core/addon-schedule.mjs`, chỉ học viên New, cần tích duyệt):
+
+| Ngày CT | Gói | Quyền lợi |
+|---|---|---|
+| 01/03–14/06 | 6 / 9 / 12 / 18 tháng, IELTS | Giảm 1.000.000 (Layer 3: 800.000) |
+| 15/06–31/08 | 6 tháng trở lên | Tặng 1 tháng |
+| 15/06–31/08 | 3–4 tháng, chia đôi, IELTS | Giảm 1.000.000 (Layer 3: 800.000) |
+| 01–16/09 | 3 / 6 / 9 tháng, IELTS | Tặng 2 tuần; Big Bang Sep không cộng |
+| 17–30/09 | ATLS | Không có bảng: CHECK, giữ nguyên khoản giảm nền. IELTS vẫn giảm tiền theo tab IELTS |
+| 01–05/10 | 3 / 6 / 9 tháng; từ 12 tháng | Giảm tiền như trên; tặng 1 tháng. Chia đôi không cộng |
+| Từ 06/10 và 2027 | Như Q4 | Không đổi |
+
+- **Tái phí sớm giảm tiền** (25/05–05/10/2026): 1.000.000 lớp 4 giờ, 750.000 lớp 3 giờ. Đến 23/07 trừ sau cùng; từ 24/07 trừ trước khi tính %, nên gói 36 / 24 tháng thực giảm 770.000 / 800.000. Chia đôi chỉ 24/07–31/08, mỗi con một nửa. Không cộng với Big Bang Sep, Q4 và giá 2027.
+- **IELTS:** nhãn Siblings / Referral giảm tiền không còn làm mất học bổng của khóa; `IELTS - Early Renew` giảm thêm 3% sau học bổng.
+- **Gói chia đôi 24 và 18 tháng** hết hạn 31/08/2026: CT từ 01/09 vẫn hiện số tiền và báo CHECK.
+- Upgrade, đặc quyền cụm, sponsor, trả góp extra và 2 tuần hè nằm trong tab Chương trình / RULE để tra cứu; chưa tự tính.
+- Hai danh sách học sinh upgrade chỉ là hồ sơ đối chiếu, không đưa dữ liệu học sinh vào web.
+
 ## Học phí từ 01/01/2027
 
 Bộ tính dùng sheet **New price from 1st Jan 2027** (file 29.12.26) cho CT có ngày từ 01/01/2027 đến 31/12/2027. CT đến hết 31/12/2026 vẫn tính theo Big Bang Q4.

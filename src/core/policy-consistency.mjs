@@ -1,5 +1,6 @@
 import {discountOffers,discountPolicyMatch,discountLabelKey} from './promotions.mjs';
 import {dateSerial,fullPaymentDay} from './verification.mjs';
+import {referralBenefit} from './addon-schedule.mjs';
 const text=x=>String(x??'').trim();
 const num=x=>typeof x==='number'&&Number.isFinite(x);
 const window=(d,a,b)=>num(d)&&d>=dateSerial(a)&&d<dateSerial(b)+1;
@@ -7,6 +8,7 @@ const center=value=>/^(?:[A-Z0-9]+[._-])?(RGI|TPU|LNQ|LBB)$/i.exec(text(value))?
 
 export function offerConsistencyChecks(cells,context,pricing){
  const offers=discountOffers(cells.L),matches=offers.map(s=>discountPolicyMatch(s,cells.D)),checks=[];
+ const addon=referralBenefit(pricing,cells.D);
  if(!context.hubRules&&offers.length>4)checks.push('CHECK - QUÁ 4 ƯU ĐÃI');
  const cash=matches.filter(m=>m.kind==='cash'&&m.ruleKey);
  if(!context.hubRules&&cash.length>1)checks.push('CHECK - NHIỀU ƯU ĐÃI GIẢM NỀN: chỉ một mức giảm theo gói; cần điều chỉnh các nhãn trùng/xung đột.');
@@ -17,12 +19,12 @@ export function offerConsistencyChecks(cells,context,pricing){
   if(/\bvtdh\b|\bvung tin dong hanh\b/.test(label)&&pricing?.identity?.variant!=='vtdh')checks.push('CHECK - GÓI VTDH TRONG DISCOUNT KHÁC COURSE FEE KOC / PACKAGE');
   if(m.siblingAddon&&pricing?.pkg==='36 SPLIT')checks.push('XÁC MINH - REFERRAL/SIBLING: gói 36 chia đôi tặng Sibling New 2 tuần (B25), không tặng theo tháng; cần căn cứ quan hệ.');
   if(m.monthAddon&&pricing&&!context.customPolicy){
-   const expected=m.kind==='months'?pricing.loyalty:m.kind==='referral'?pricing.referral:m.sharedSepOct&&pricing.regime==='base'?pricing.row?.M:pricing.straight;
-   if(!num(expected)||m.addonMonths!==expected)checks.push('CHECK - SỐ THÁNG TẶNG KHÁC RULE CỦA GÓI: '+offers[i]);
+   const expected=m.kind==='months'?pricing.loyalty:m.kind==='referral'?addon.months??0:m.sharedSepOct&&pricing.regime==='base'?pricing.row?.M:pricing.straight;
+   if(!(m.kind==='referral'&&addon.type==='unknown')&&(!num(expected)||m.addonMonths!==expected))checks.push('CHECK - SỐ THÁNG TẶNG KHÁC RULE CỦA GÓI: '+offers[i]);
    if(m.kind==='months'&&/^new$/i.test(text(context.contractType)))checks.push('CHECK - THÁNG LOYALTY CHỈ DÀNH CHO HỌC VIÊN CURRENT ĐỦ ĐIỀU KIỆN');
   }
-  if(m.weekGift>0&&m.ruleKey&&pricing&&!context.customPolicy&&m.weekGift!==(pricing.referralWeeks||0))checks.push('CHECK - SỐ TUẦN TẶNG REFERRAL KHÁC RULE CỦA GÓI: '+offers[i]);
-  if(['sibling-cash','referral'].includes(m.kind)||/on\s*top|flash\s*sale/.test(label))continue;
+  if(m.weekGift>0&&m.ruleKey&&pricing&&!context.customPolicy&&addon.type!=='unknown'&&m.weekGift!==(addon.weeks||0))checks.push('CHECK - SỐ TUẦN TẶNG REFERRAL KHÁC RULE CỦA GÓI: '+offers[i]);
+  if(['sibling-cash','renew-cash','referral'].includes(m.kind)||/on\s*top|flash\s*sale/.test(label))continue;
   const layer=/\blayer\s*([123])\b/.exec(label),hours=/\b([34])\s*(?:hrs?|hours?|gio)\s*\/\s*(?:week|tuan)\b/.exec(label);
   if(layer&&Number(layer[1])!==pricing?.layer)checks.push('CHECK - LAYER TRONG DISCOUNT KHÁC COURSE FEE KOC: '+offers[i]);
   if(hours&&Number(hours[1])!==pricing?.hours)checks.push('CHECK - GIỜ TRONG DISCOUNT KHÁC HOUR/WEEK: '+offers[i]);

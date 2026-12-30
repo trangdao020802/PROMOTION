@@ -8,7 +8,7 @@
     "PaymentList / Report: dữ liệu thực tế để so sánh"
   ],
   "stacking": {
-    "base": "Một ưu đãi nền; referral/sibling và tái phí sớm chỉ khi văn bản cho phép; gói lẻ 1–2 tháng không có ưu đãi tự động.",
+    "base": "Một ưu đãi nền; Referral/Sibling và tái phí sớm theo đúng kỳ và gói; gói lẻ 1–2 tháng không có ưu đãi tự động.",
     "september": "Giảm tiền Big Bang Sep; trả thẳng cộng tháng theo gói; On Top 5% cần lịch sử >100 triệu. Ngoài ra không tự cộng ưu đãi khác.",
     "october": "Dùng giá nền tháng 10 trong 01–05/10. Giữ chính sách cũ sau 06/10 cần căn cứ riêng.",
     "q4": "Một mức giảm Q4 + trả thẳng + loyalty đúng từng học viên + referral/sibling đúng loại gói. Không nhân đôi khi nhiều nhãn mô tả cùng khoản giảm."
@@ -135,6 +135,114 @@
             23,
             118,
             119
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuition-2026-10",
+      "title": "Học phí tháng 10/2026",
+      "from": "2026-10-06",
+      "to": "2026-10-31",
+      "state": "confirmed",
+      "match": [],
+      "benefit": "Đã đối chiếu 84 trường hợp với bảng Q4. Gói 36 / 24 / 18 / 12 tháng được giảm 30% / 27% / 15% / 10%, trả góp tối đa 12 / 12 / 9 / 6 tháng. Gói 9 / 6 / 3 tháng theo giá thường và trả thẳng.",
+      "conditions": [
+        "Áp dụng 06/10–31/10/2026 cho 3 Layer, lớp Mẫu giáo 3 giờ/tuần và Thiếu nhi/Thiếu niên 4 giờ/tuần. Ngày 01–05/10 dùng giá nền tháng 10.",
+        "Học viên mới cần đủ điều kiện học bổng ghi danh trong ngày kiểm tra trình độ.",
+        "Học viên hiện tại đối chiếu lịch sử thanh toán và điều kiện Q4 trước khi tính tháng loyalty 4 / 3 / 2 cho gói 36 / 24 / 18 tháng.",
+        "Gói từ 12 tháng được tặng 1 tháng khi trả thẳng. Referral xét theo điều kiện giới thiệu trong nguồn và hồ sơ từng học viên."
+      ],
+      "stacking": "Một mức giảm Q4 + trả thẳng + loyalty đúng từng học viên + referral/sibling đúng loại gói. Không nhân đôi khi nhiều nhãn mô tả cùng khoản giảm.",
+      "refs": [
+        {
+          "file": "Học phí tháng 10_2026.xlsx",
+          "sheet": "10.1 Layer 1 - HV New",
+          "rows": [
+            3,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            18
+          ]
+        },
+        {
+          "file": "Học phí tháng 10_2026.xlsx",
+          "sheet": "10.2 Layer 1 - HV Hiện tại đã p",
+          "rows": [
+            3,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            18
+          ]
+        },
+        {
+          "file": "Học phí tháng 10_2026.xlsx",
+          "sheet": "10.3 Layer 2 - HV New",
+          "rows": [
+            3,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            18
+          ]
+        },
+        {
+          "file": "Học phí tháng 10_2026.xlsx",
+          "sheet": "10.4 Layer 2 - HV hiện tại đã p",
+          "rows": [
+            3,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            18
+          ]
+        },
+        {
+          "file": "Học phí tháng 10_2026.xlsx",
+          "sheet": "10.5 Layer 3 - HV New",
+          "rows": [
+            3,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            18
+          ]
+        },
+        {
+          "file": "Học phí tháng 10_2026.xlsx",
+          "sheet": "10.6 Layer 3 - HV Hiện tại đã p",
+          "rows": [
+            3,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            18
           ]
         }
       ]
@@ -434,6 +542,351 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ref-base",
+      "title": "Referral / Sibling 01/03–14/06/2026",
+      "from": "2026-03-01",
+      "to": "2026-06-14",
+      "state": "confirmed",
+      "match": [],
+      "benefit": "New được giới thiệu / Sibling New đóng gói từ 6 tháng: giảm 1 triệu (Layer 1/2) hoặc 800 nghìn (Layer 3), trừ sau cùng.",
+      "conditions": [
+        "Gói 24 / 36 tháng có Học bổng Đồng hành không cộng ưu đãi này.",
+        "Gói chia đôi không giảm thêm cho học viên New.",
+        "IELTS: 1 triệu / 800 nghìn cho học viên New theo tab IELTS."
+      ],
+      "stacking": "Cộng với Học bổng ghi danh; trừ sau cùng.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 25.05.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            19,
+            48,
+            65
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 25.05.26.xlsx",
+          "sheet": "IELTS Price & Promotion",
+          "rows": [
+            29,
+            30,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ref-jun-aug",
+      "title": "Referral / Sibling 15/06–31/08/2026",
+      "from": "2026-06-15",
+      "to": "2026-08-31",
+      "state": "confirmed",
+      "match": [
+        "Referral",
+        "Sibling"
+      ],
+      "benefit": "New được giới thiệu / Sibling New: gói 6 / 9 / 12 / 18 / 24 / 36 tháng tặng 1 tháng; gói 3–4 tháng, IELTS và gói chia đôi 18 / 24 / 36 giảm 1 triệu (Layer 1/2) hoặc 800 nghìn (Layer 3).",
+      "conditions": [
+        "Không áp dụng cho học phí hè.",
+        "Người giới thiệu nhận 1 tháng hoặc điểm khi tái phí; không chuyển cho học viên khác.",
+        "Nhân viên giới thiệu áp dụng như Referral.",
+        "Bản 24.07 ghi kết thúc 31/07; bản 01.09 trở đi ghi 31/08/2026.",
+        "Chương trình lịch sử: không dùng làm căn cứ tự áp dụng cho tháng 10."
+      ],
+      "stacking": "Cộng với Học bổng ghi danh, Đồng hành 24 / 36 tháng, chia đôi, tái phí sớm và 2 tuần hè.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "ReferralSibling 14.6 - 31.8.202",
+          "rows": [
+            2,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "file": "Hỗ trợ Sale_Renew Tháng 6 & 7_2026.xlsx",
+          "sheet": "Summary",
+          "rows": [
+            4,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ref-sep",
+      "title": "Referral / Sibling 01–16/09/2026",
+      "from": "2026-09-01",
+      "to": "2026-09-16",
+      "state": "confirmed",
+      "match": [],
+      "benefit": "New được giới thiệu / Sibling New: gói 3 / 6 / 9 tháng hoặc IELTS không dùng Big Bang tặng 2 tuần. Gói 12 / 18 / 24 / 36 Big Bang không cộng thêm.",
+      "conditions": [
+        "Người giới thiệu nhận 1 tháng (New đóng Big Bang) hoặc 2 tuần (gói 3 / 6 / 9 tháng).",
+        "Ngày 17–30/09/2026 không có bảng Referral/Sibling: báo CHECK, cần căn cứ duyệt riêng."
+      ],
+      "stacking": "Cộng với ưu đãi hiện hành, trừ Big Bang Sep.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "ReferralSibling 1.9.2026 - 16.9",
+          "rows": [
+            2,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ref-q4",
+      "title": "Referral / Sibling 01/10–31/12/2026",
+      "from": "2026-10-01",
+      "to": "2026-12-31",
+      "benefit": "New được giới thiệu / Sibling New: gói 3/6/9 tháng giảm 1 triệu (Layer 1/2) hoặc 800 nghìn (Layer 3); gói 12 tháng trở lên tặng 1 tháng; gói 36 tháng chia đôi tặng 2 tuần từ 06/10.",
+      "conditions": [
+        "Cần học viên New và anh/chị/em ruột còn học hoặc ngừng chưa quá 120 ngày.",
+        "01–05/10: gói 36 tháng chia đôi không cộng thêm cho học viên New.",
+        "Người giới thiệu nhận 1 tháng cho lần đầu, 2 tháng từ lần thứ hai trong năm 2026; cộng vào lần tái phí sau.",
+        "Chia đôi, tặng tháng và loyalty tiếp tục kiểm tra điều kiện riêng; nhãn khoản giảm không thay thế căn cứ."
+      ],
+      "stacking": "Q4 cho phép cộng gộp Referral/Sibling theo đúng loại ưu đãi và gói được quy định.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+          "sheet": "Big bang promotion 6.10 - 31.12",
+          "rows": [
+            24,
+            25,
+            93,
+            94,
+            95,
+            98,
+            99,
+            100,
+            101
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+          "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+          "rows": [
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            70
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Big bang promotion 6.10 - 31.12",
+          "rows": [
+            25,
+            93,
+            94,
+            95,
+            98,
+            100,
+            101,
+            117
+          ]
+        }
+      ],
+      "state": "confirmed",
+      "match": [
+        "^Siblings? - Siblings? (?:1[.,]000[.,]000|800[.,]000|1000000|800000)"
+      ]
+    },
+    {
+      "id": "early-renew",
+      "title": "Tái phí sớm trước 2 tháng",
+      "from": "2026-05-25",
+      "to": "2026-10-05",
+      "state": "confirmed",
+      "match": [],
+      "benefit": "Học viên hiện tại đóng đủ trước ngày hết phí 2 tháng, gói 6 / 9 / 12 / 18 / 24 / 36 tháng: giảm 1 triệu (4 giờ/tuần) hoặc 750 nghìn (3 giờ/tuần). Từ 24/07 được chọn tặng 2 tuần thay cho giảm tiền.",
+      "conditions": [
+        "25/05–23/07: trừ sau cùng; không áp dụng gói chia đôi.",
+        "Từ 24/07: trừ trước rồi mới tính %, nên gói 36 / 24 tháng thực giảm 770 / 800 nghìn (3 giờ: 577,5 / 600 nghìn).",
+        "24/07–31/08 gói chia đôi: mỗi con 500 nghìn (3 giờ: 375 nghìn) hoặc 1 tuần. Từ 01/09 gói chia đôi không có ưu đãi này.",
+        "24–31/07: EPP tháng 8 cũng được áp dụng.",
+        "Không áp dụng gói 3 tháng; không cộng với Big Bang Sep và Big Bang Q4.",
+        "Bản 24.07 ghi 557K cho gói 36 tháng 3 giờ; phép tính 750.000 × 77% ra 577.500.",
+        "Trước 25/05/2026 chưa có bản giá ghi ưu đãi này; Q&A dòng 36 trả lời không còn áp dụng."
+      ],
+      "stacking": "Cộng với Học bổng ghi danh / Đồng hành; Referral/Sibling trừ sau cùng.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 25.05.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            27,
+            43
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 24.07.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            28,
+            44
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            27,
+            28,
+            45,
+            46,
+            68
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+          "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+          "rows": [
+            24,
+            42,
+            68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ielts-early",
+      "title": "IELTS Early Renew 3%",
+      "from": "2026-03-01",
+      "to": "2026-12-31",
+      "state": "confirmed",
+      "match": [],
+      "benefit": "Giảm thêm 3% lũy tiến sau học bổng của khóa IELTS.",
+      "conditions": [
+        "Học viên IELTS hiện tại, đóng đủ trước ngày hết phí 2 tháng."
+      ],
+      "stacking": "Sau học bổng theo số khóa; Referral/Sibling trừ sau cùng.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "IELTS Price & Promotion",
+          "rows": [
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "summer-2w",
+      "title": "Tặng 2 tuần hè 2026",
+      "from": "2026-05-01",
+      "to": "2026-07-31",
+      "state": "partial",
+      "match": [],
+      "benefit": "Học viên mới hoặc hiện tại đóng gói 12 / 9 / 6 tháng thông thường được tặng 2 tuần học.",
+      "conditions": [
+        "Bản 25.05 ghi tháng 5; bản 24.07 ghi tháng 5–6; bản 01.09 ghi tháng 5–7.",
+        "Chưa có tên ưu đãi này trong danh mục Discount của Hub: cần đối chiếu và nhập theo hồ sơ."
+      ],
+      "stacking": "Chỉ cộng với Học bổng ghi danh, Referral/Sibling và tái phí sớm; không cộng Học bổng Local.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 25.05.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            28,
+            44
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 24.07.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            29
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upgrade",
+      "title": "Upgrade gói 2–3 tháng",
+      "from": "2026-07-24",
+      "to": null,
+      "state": "partial",
+      "match": [
+        "upgrade"
+      ],
+      "benefit": "Nâng lên gói 18 / 24 / 36 tháng hoặc chia đôi; đóng thêm = học phí gói mới − số tiền gói cũ đã đóng.",
+      "conditions": [
+        "Học viên New đóng gói 2 hoặc 3 tháng nguyên giá, đúng loại 3 / 4 giờ, đã enroll và sang tháng sau mới nâng gói.",
+        "Gói 6 tháng không được upgrade (Q&A dòng 121–122); câu trả lời dòng 116 ghi 2, 3, 6 tháng nên trường hợp 6 tháng cần căn cứ duyệt.",
+        "Gói 6 tháng chưa sử dụng có thể chuyển như khoản đặt cọc.",
+        "Phần đóng thêm trả góp 3 hoặc 6 tháng.",
+        "Chưa học và quá 30 ngày: New overdue. Đã học, trong 30 ngày: New upsell. Đã học, ngoài 30 ngày: Renew normal."
+      ],
+      "stacking": "Theo học phí gói đích đúng thời kỳ; ngày kết thúc chưa được công bố trong sheet.",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Upgrade gói 3 hoặc 2 tháng",
+          "rows": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Big bang promotion 6.10 - 31.12",
+          "rows": [
+            116,
+            121,
+            122
+          ]
+        }
+      ]
     }
   ],
   "rules": [
@@ -446,7 +899,7 @@
       "from": "2026-10-06",
       "to": "2026-12-31",
       "benefit": "+2 / +3 / +4 tháng; chia đôi: chỉ Current đủ điều kiện +2 tháng/con.",
-      "conditions": "Current; học phí trước đợt này >30 triệu; ngừng học ≤120 ngày. Đúng 30 triệu cần xác minh. New không nhận loyalty; không lấy lịch sử học viên đối ứng thay cho học viên này.",
+      "conditions": "Current; học phí trước đợt này >30 triệu; ngừng học ≤120 ngày. Đúng 30 triệu cần xác minh. New không nhận loyalty; không lấy lịch sử học viên đối ứng thay cho học viên này. Mốc 30 triệu có thể tính cả khoản cọc chưa dùng cho CT này, hoặc phí Spring Camp và lệ phí thi Cambridge.",
       "stacking": "Cộng Q4 và trả thẳng; không cộng lặp khi có cả nhãn Promotion Discount và Promotion Month.",
       "requiredEvidence": "Lịch sử học phí, ngày ngừng học, minh chứng theo đúng Student ID.",
       "status": "ready",
@@ -461,6 +914,13 @@
             114,
             118
           ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Big bang promotion 6.10 - 31.12",
+          "rows": [
+            120
+          ]
         }
       ]
     },
@@ -473,8 +933,8 @@
       "from": "2026-10-06",
       "to": "2026-12-31",
       "benefit": "Giá tháng của gói 36 × 18; giảm 30%; trả thẳng +2 tuần theo B25/G111; loyalty xét riêng.",
-      "conditions": "Hai con ruột, hai Student ID, hai CT và cùng ngày full. Không ghép ATLS với IELTS. Package phải ghi rõ 18 months siblings hoặc 36 SPLIT (18 tháng/con). Không suy chia đôi từ nhãn Discount 36/36 siblings hay số tiền thu; Package 36 months vẫn là 36 tháng.",
-      "stacking": "Sibling New tặng thêm trên gói chia đôi có câu hỏi chưa có trả lời ở dòng 112; phải có căn cứ riêng.",
+      "conditions": "Hai con ruột, hai Student ID, hai CT và cùng ngày full. Không ghép ATLS với IELTS. Package phải ghi rõ 18 months siblings hoặc 36 SPLIT (18 tháng/con). Không suy chia đôi từ nhãn Discount 36/36 siblings hay số tiền thu; Package 36 months vẫn là 36 tháng. Một con trả thẳng, một con trả góp: chỉ con trả thẳng được 2 tuần.",
+      "stacking": "New được giới thiệu / Sibling New được tặng thêm 2 tuần (B25, bản 01.11 và 29.12.26).",
       "requiredEvidence": "CT và học viên đối ứng; quan hệ; chương trình; ngày full; chứng từ.",
       "status": "ready",
       "refs": [
@@ -487,6 +947,14 @@
             112,
             114,
             115
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Big bang promotion 6.10 - 31.12",
+          "rows": [
+            25,
+            119
           ]
         }
       ]
@@ -526,9 +994,9 @@
       "to": "2026-12-31",
       "benefit": "New gói 3/6/9 giảm 1 triệu / 800 nghìn; từ 12 tháng +1 tháng. Người giới thiệu hưởng theo lần giới thiệu và đợt tái phí.",
       "conditions": "Phân biệt người giới thiệu và người được giới thiệu; không chuyển tháng thưởng sang học viên khác. Sibling New theo dòng 99–101.",
-      "stacking": "Cộng theo chương trình hiện hành; không dùng kỳ tháng 6–8 cho tháng 10.",
+      "stacking": "Cộng theo chương trình hiện hành; không dùng kỳ tháng 6–8 cho tháng 10. 01–05/10 gói chia đôi không cộng thêm.",
       "requiredEvidence": "Vai trò, học viên đối ứng, số lần giới thiệu, thời điểm thưởng.",
-      "status": "manual-policy",
+      "status": "ready",
       "refs": [
         {
           "file": "2026 Price & Promotion - update 10.10.26.xlsx",
@@ -541,6 +1009,19 @@
             97,
             98,
             117
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+          "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+          "rows": [
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            70
           ]
         }
       ]
@@ -704,34 +1185,210 @@
       "id": "rule-ref-history",
       "ruleKey": "REFERRAL_HISTORY",
       "regimeLabel": "Referral / Sibling lịch sử",
-      "group": "ATLS / IELTS theo nguồn",
-      "package": "Gói thường / chia đôi",
-      "from": "2026-06-15",
-      "to": "2026-09-16",
-      "benefit": "Từng gói tặng tháng hoặc 1 triệu / 800 nghìn; ngày 17–30/09 chưa có kỳ được xác nhận.",
-      "conditions": "Chọn đúng bản 14/06–31/08 hoặc 01–16/09. Không dùng quan sát Siblings trên Report làm căn cứ cho khoảng trống chính sách.",
+      "group": "ATLS / IELTS",
+      "package": "Theo từng kỳ",
+      "from": "2026-03-01",
+      "to": "2026-09-30",
+      "benefit": "01/03–14/06: gói từ 6 tháng giảm 1 triệu / 800 nghìn. 15/06–31/08: gói từ 6 tháng tặng 1 tháng; gói 3–4 tháng, IELTS và chia đôi giảm 1 triệu / 800 nghìn. 01–16/09: gói 3 / 6 / 9 tháng tặng 2 tuần; Big Bang không cộng.",
+      "conditions": "Chỉ học viên New. 17–30/09/2026 không có bảng: báo CHECK. Học bổng Đồng hành 24 / 36 tháng không cộng trước 15/06. Không dùng quan sát Siblings trên Report làm căn cứ cho khoảng trống chính sách.",
       "stacking": "Theo bảng từng giai đoạn; không tự kéo dài ngày hiệu lực.",
       "requiredEvidence": "Quan hệ/giới thiệu, vai trò, ngày full, đúng kỳ.",
-      "status": "manual-policy",
+      "status": "ready",
       "refs": [
         {
-          "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+          "file": "2026 Price & Promotion - update 25.05.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            19,
+            48,
+            65
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
           "sheet": "ReferralSibling 14.6 - 31.8.202",
           "rows": [
             2,
-            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "ReferralSibling 1.9.2026 - 16.9",
+          "rows": [
+            2,
+            6,
+            7,
             8,
             9,
             10
           ]
+        }
+      ]
+    },
+    {
+      "id": "rule-early-renew",
+      "ruleKey": "EARLY_RENEW",
+      "regimeLabel": "Tái phí sớm",
+      "group": "ATLS",
+      "package": "6 / 9 / 12 / 18 / 24 / 36; chia đôi 24/07–31/08",
+      "from": "2026-05-25",
+      "to": "2026-10-05",
+      "benefit": "Học viên hiện tại đóng đủ trước ngày hết phí 2 tháng, gói 6 / 9 / 12 / 18 / 24 / 36 tháng: giảm 1 triệu (4 giờ/tuần) hoặc 750 nghìn (3 giờ/tuần). Từ 24/07 được chọn tặng 2 tuần thay cho giảm tiền.",
+      "conditions": "25/05–23/07: trừ sau cùng; không áp dụng gói chia đôi. Từ 24/07: trừ trước rồi mới tính %, nên gói 36 / 24 tháng thực giảm 770 / 800 nghìn (3 giờ: 577,5 / 600 nghìn). 24/07–31/08 gói chia đôi: mỗi con 500 nghìn (3 giờ: 375 nghìn) hoặc 1 tuần. Từ 01/09 gói chia đôi không có ưu đãi này. 24–31/07: EPP tháng 8 cũng được áp dụng. Không áp dụng gói 3 tháng; không cộng với Big Bang Sep và Big Bang Q4. Bản 24.07 ghi 557K cho gói 36 tháng 3 giờ; phép tính 750.000 × 77% ra 577.500. Trước 25/05/2026 chưa có bản giá ghi ưu đãi này; Q&A dòng 36 trả lời không còn áp dụng.",
+      "stacking": "Cộng với Học bổng ghi danh / Đồng hành; Referral/Sibling trừ sau cùng.",
+      "requiredEvidence": "Ngày hết phí, ngày đóng đủ, đúng học viên hiện tại.",
+      "status": "ready",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 25.05.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            27,
+            43
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 24.07.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            28,
+            44
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            27,
+            28,
+            45,
+            46,
+            68
+          ]
         },
         {
           "file": "2026 Price & Promotion - update 10.10.26.xlsx",
-          "sheet": "ReferralSibling 1.9.2026 - 16.9",
+          "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
           "rows": [
+            24,
+            42,
+            68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rule-split-ended",
+      "ruleKey": "SPLIT_24_18",
+      "regimeLabel": "Chia đôi 24 / 18 tháng",
+      "group": "ATLS",
+      "package": "Mỗi con 12 / 9 tháng",
+      "from": "2026-03-01",
+      "to": "2026-08-31",
+      "benefit": "Gói 24 tháng: giảm 20% đơn giá gói 24 × 12 tháng/con. Gói 18 tháng: giảm 5 triệu (3 giờ: 3,75 triệu)/con.",
+      "conditions": "Hai con ruột đóng đủ cùng ngày. Hai gia đình rủ nhau từ tháng 5/2026 cần RCM/GCM và HoB duyệt. ATLS + IELTS không dùng giá chia đôi theo bản 01.09.",
+      "stacking": "Referral/Sibling 15/06–31/08; tái phí sớm 24/07–31/08.",
+      "requiredEvidence": "Hai CT, hai học viên, quan hệ hoặc phê duyệt rủ nhau, ngày đóng đủ.",
+      "status": "ready",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 01.09.26.xlsx",
+          "sheet": "2026 ATLS Price",
+          "rows": [
+            74,
+            76,
+            78,
+            86,
+            95,
+            97,
+            103,
+            105,
+            115
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rule-extra-installment",
+      "ruleKey": "EXTRA_INSTALLMENT",
+      "regimeLabel": "Trả góp extra",
+      "group": "ATLS",
+      "package": "Gói có trả góp",
+      "from": "2026-03-01",
+      "to": "2026-12-31",
+      "benefit": "Trả góp thêm 3 tháng: đóng thêm 2% số tiền phải đóng; thêm 6 tháng: đóng thêm 4%. Tối đa 12 tháng.",
+      "conditions": "Cần HoB phê duyệt.",
+      "stacking": "Khoản đóng thêm là phí, không phải khoản giảm.",
+      "requiredEvidence": "Phê duyệt HoB và chứng từ khoản 2% / 4%.",
+      "status": "manual-policy",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+          "rows": [
+            87,
+            88,
+            89
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rule-cluster",
+      "ruleKey": "CLUSTER_SCHOLARSHIP",
+      "regimeLabel": "Đặc quyền cụm",
+      "group": "ATLS / IELTS",
+      "package": "17/03–04/09: 6 / 9 tháng; 05/09–31/12: 6 / 9 / 12 tháng",
+      "from": "2026-03-17",
+      "to": "2026-12-31",
+      "benefit": "Giải nhì 20% ATLS / 40% IELTS; giải ba 15% ATLS / 35% IELTS. Suất trả góp thêm 3 tháng theo cụm.",
+      "conditions": "Số suất theo tháng và theo cụm; RCM cấp đúng học viên.",
+      "stacking": "Sheet không ghi quyền cộng gộp; theo phê duyệt của mã.",
+      "requiredEvidence": "Suất của cụm trong tháng, mã đúng học viên.",
+      "status": "manual-policy",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+          "rows": [
+            98,
+            99
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rule-sponsor",
+      "ruleKey": "SPONSOR",
+      "regimeLabel": "Sponsor",
+      "group": "ATLS / IELTS",
+      "package": "6 / 9 tháng; 1 hoặc 2 level IELTS",
+      "from": "2026-03-01",
+      "to": null,
+      "benefit": "Cháu ruột nhân viên: 50% gói 6 tháng (cháu thứ ba 30%), 50% cho 1 level IELTS. Con đối tác VIP: 30% gói 6 / 9 tháng. Apollo Event: 30% / 20% / 15% ATLS, 45% / 40% / 35% IELTS. Trường đối tác: 15% ATLS, 35% IELTS đến 28/02/2027.",
+      "conditions": "Tính trên giá niêm yết. Trường hợp mới từ 05/09/2026 chỉ gói 6 / 9 tháng hoặc hai lần gói 6 / 9, 1 hoặc 2 level IELTS.",
+      "stacking": "Không cộng ưu đãi khác; không trả góp.",
+      "requiredEvidence": "Mã và phê duyệt tài trợ đúng học viên.",
+      "status": "manual-policy",
+      "refs": [
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Sponsor Policy",
+          "rows": [
+            1,
             2,
+            3,
             4,
-            8,
+            5,
+            6,
+            7,
             9,
             10
           ]
@@ -780,22 +1437,23 @@
       "ruleKey": "UPGRADE",
       "regimeLabel": "Upgrade",
       "group": "ATLS",
-      "package": "Gói ngắn lên 18 / 24 / 36",
+      "package": "Gói 2 / 3 tháng lên 18 / 24 / 36, gồm chia đôi",
       "from": "2026-07-24",
       "to": null,
-      "benefit": "Giá gói đích trừ phần học phí đủ điều kiện; không trừ transfer thêm lần nữa.",
-      "conditions": "Theo thời kỳ và lịch sử gói cũ; file danh sách học viên chỉ xác nhận case, không tạo rule chung.",
+      "benefit": "Nâng lên gói 18 / 24 / 36 tháng hoặc chia đôi; đóng thêm = học phí gói mới − số tiền gói cũ đã đóng.",
+      "conditions": "Học viên New đóng gói 2 hoặc 3 tháng nguyên giá, đúng loại 3 / 4 giờ, đã enroll và sang tháng sau mới nâng gói. Gói 6 tháng không được upgrade (Q&A dòng 121–122); câu trả lời dòng 116 ghi 2, 3, 6 tháng nên trường hợp 6 tháng cần căn cứ duyệt. Gói 6 tháng chưa sử dụng có thể chuyển như khoản đặt cọc. Phần đóng thêm trả góp 3 hoặc 6 tháng. Chưa học và quá 30 ngày: New overdue. Đã học, trong 30 ngày: New upsell. Đã học, ngoài 30 ngày: Renew normal.",
       "stacking": "Đối chiếu chính sách gói đích và loại contract theo ngày học/thu.",
       "requiredEvidence": "CT cũ/đích, ngày thu và ngày bắt đầu học; danh sách được duyệt.",
       "status": "manual-policy",
       "refs": [
         {
-          "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
           "sheet": "Upgrade gói 3 hoặc 2 tháng",
           "rows": [
             3,
             4,
             5,
+            6,
             7,
             8,
             9,
@@ -803,10 +1461,12 @@
           ]
         },
         {
-          "file": "2026 Price & Promotion - update 10.10.26.xlsx",
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
           "sheet": "Big bang promotion 6.10 - 31.12",
           "rows": [
-            116
+            116,
+            121,
+            122
           ]
         }
       ]
