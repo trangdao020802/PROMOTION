@@ -43,6 +43,20 @@ Bộ tính dùng sheet **New price from 1st Jan 2027** (file 29.12.26) cho CT c�
 - **2026 Price & Promotion - update 29.12.26.xlsx** được ghi vào danh mục nguồn. Các sheet 2026 khớp bản 10.10.26 tại 48 lộ trình giá.
 - Nhãn `Sep/Oct 2026 - Tặng Tháng (TRẢ THẲNG)` cũng hợp lệ cho CT đóng 01/12–31/12/2026 (đã xác nhận 30/12/2026), ngoài kỳ gốc 01/09–31/10. Số tháng/tuần tặng vẫn theo rule trả thẳng Q4 của gói; trả góp vẫn báo CHECK. CT tháng 11 và nhãn giảm tiền Sep/Oct không được mở thêm.
 
+## Dùng Promotion khi tổ chức chặn tiện ích trình duyệt
+
+Cầu nối không bắt buộc. Trong **Tải bộ nguồn → Lấy dữ liệu từ Hub** có phần *Trình duyệt chặn tiện ích? Lấy báo cáo bằng tay, không cần cầu nối* (tự mở khi chưa có cầu nối):
+
+1. Chọn tháng và báo cáo, bấm link báo cáo. Link đã đặt sẵn tháng, miền North, center và 10.000 dòng một trang.
+2. Trên trang Hub bấm Ctrl+A, Ctrl+C; quay lại dán vào ô của Promotion. Bảng quá dài thì lưu trang (Ctrl+S) rồi chọn file `.html`.
+3. Lưu bộ nguồn như bình thường, kể cả thêm báo cáo lẻ vào bộ nguồn đang mở.
+
+`src/core/pasted-report.mjs` dùng chung quy tắc cột, tháng và số dòng với cầu nối (`reference/hub/report-core.js`). Bảng thiếu tiêu đề, lẫn nhiều tháng, có dòng gộp ô hoặc ít dòng hơn tổng Hub ghi trên trang đều bị từ chối. Trang không ghi tổng thì web nhắc so số dòng. Sheet *Nguồn* ghi rõ báo cáo do người dùng sao chép và miền chưa được kiểm tra.
+
+Vẫn cần cầu nối: tự gắn link hàng loạt, tự lấy Input / Giftcode No từ trang CT, đọc hóa đơn từ trang CT trên Hub và *Đã đóng theo Hub*. Không có cầu nối thì gắn link và nhập Voucher bằng tay trong chi tiết hồ sơ.
+
+Chính sách Chrome chặn toàn bộ tiện ích (`ExtensionInstallBlocklist = *`) luôn chặn tiện ích cài kiểu *Load unpacked*, kể cả khi ID có trong danh sách cho phép; IT cần bản đóng gói có chữ ký. Xem <https://chromeenterprise.google/policies/extension-install-blocklist/>.
+
 ## Đọc hóa đơn gốc của CT chuyển tiền · cầu nối 1.6.32
 
 Ví dụ Hub `contract/detail/742063`: CT tổng `AKH2612-CT-0057379` nhận 7.200.000 (Other) từ `AKH2611-CT-0052239` của cùng học viên, hóa đơn gốc nằm ở tháng 11.

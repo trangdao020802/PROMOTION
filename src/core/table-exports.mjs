@@ -6,7 +6,8 @@ export async function reconciliationWorkbook(records,columns,date){
  return tableWorkbook([{name:'Bảng đối chiếu',headers,rows}]);
 }
 export async function reportWorkbook(payload,report,month,definition){
- const metadata=[['Source URL',payload.url],['Captured at',payload.capturedAt],['Region','North (1)'],['Date filter',definition.dateField],['Month',month],['Detail records',payload.total]];
+ // A report handed over by the user carries no page address or region proof.
+ const metadata=[['Source URL',payload.manual?'Người dùng sao chép / lưu từ trang báo cáo Hub':payload.url],['Captured at',payload.capturedAt],['Region',payload.manual?'Theo bộ lọc trên trang Hub, chưa kiểm tra':'North (1)'],...(payload.manual?[['Row count',payload.proven?'Khớp số dòng Hub ghi trên trang':'Trang không có tổng số dòng để đối chiếu']]:[]),['Date filter',definition.dateField],['Month',month],['Detail records',payload.total]];
  const bytes=await tableWorkbook([{name:definition.label,headers:payload.headers,rows:payload.rows},{name:'Nguồn',headers:['Thông tin','Giá trị'],rows:metadata,numbers:false}]);
  return {fileName:'Hub_'+definition.path.split('/').at(-1)+'_'+month+'.xlsx',bytes,type:XLSX_MIME,report,month,total:payload.total,url:payload.url};
 }

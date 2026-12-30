@@ -146,3 +146,5 @@ var PromotionHubReports = (() => {
   }
   return __toCommonJS(hub_report_core_exports);
 })();
+// Also readable when the website bundles this file as a module.
+globalThis.PromotionHubReports = PromotionHubReports;
