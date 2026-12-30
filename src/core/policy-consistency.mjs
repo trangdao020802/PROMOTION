@@ -31,7 +31,10 @@ export function offerConsistencyChecks(cells,context,pricing){
    const split=/^(12|18|24|36) SPLIT$/.exec(String(pricing.pkg)),allowed=split?[Number(split[1])/2,Number(split[1])]:[Number(pricing.pkg)];
    if(!allowed.includes(Number(duration[1])))checks.push('CHECK - GÓI TRONG DISCOUNT KHÁC PACKAGE: '+offers[i]);
   }
-  if(m.sharedSepOct&&!window(cells.D,'2026-09-01','2026-10-31'))checks.push('CHECK - ƯU ĐÃI TẶNG THÁNG SEP/OCT NGOÀI THỜI KỲ 01/09–31/10/2026');
+  // The straight-payment gift label is also confirmed for December 2026
+  // Contracts (30/12/2026). November and the cash labels are not.
+  const lateGift=m.kind==='straight'&&window(cells.D,'2026-12-01','2026-12-31');
+  if(m.sharedSepOct&&!window(cells.D,'2026-09-01','2026-10-31')&&!lateGift)checks.push('CHECK - ƯU ĐÃI TẶNG THÁNG SEP/OCT NGOÀI THỜI KỲ 01/09–31/10/2026'+(m.kind==='straight'?' VÀ 01/12–31/12/2026':''));
   if(m.kind==='straight'&&/installment/i.test(text(context.method)))checks.push('CHECK - TẶNG THÁNG TRẢ THẲNG KHÔNG ÁP DỤNG TRẢ GÓP');
   if(m.ruleKey==='BBSEP26_STRAIGHT'&&/installment/i.test(text(context.method)))checks.push('CHECK - BIG BANG SEP TẶNG THÁNG YÊU CẦU TRẢ THẲNG');
   if(['BBSEP26_CASH','BBSEP26_STRAIGHT'].includes(m.ruleKey)&&pricing&&![12,18,24,36,'36 SPLIT'].includes(pricing.pkg))checks.push('CHECK - BIG BANG SEP CHỈ ÁP DỤNG GÓI 12 / 18 / 24 / 36 THÁNG VÀ 36 CHIA ĐÔI');

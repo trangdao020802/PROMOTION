@@ -19,6 +19,7 @@ Bộ tính dùng sheet **New price from 1st Jan 2027** (file 29.12.26) cho CT c�
 - 42 khóa giá Q4 trong Bảng giá chung / RULE có thêm căn cứ tháng 12 (ô giá tháng của sheet học viên mới và hiện tại).
 - Đối chiếu đủ 84 trường hợp (3 Layer × lớp 3 / 4 giờ × gói 36 / 24 / 18 / 12 / 9 / 6 / 3 tháng × học viên mới / hiện tại). Giá tháng, học bổng, số phải đóng, kỳ trả góp, tặng tháng trả thẳng và tặng tháng cho học viên hiện tại đều khớp bảng giá đang dùng, nên số tính của CT không đổi.
 - **2026 Price & Promotion - update 29.12.26.xlsx** được ghi vào danh mục nguồn. Các sheet 2026 khớp bản 10.10.26 tại 48 lộ trình giá.
+- Nhãn `Sep/Oct 2026 - Tặng Tháng (TRẢ THẲNG)` cũng hợp lệ cho CT đóng 01/12–31/12/2026 (đã xác nhận 30/12/2026), ngoài kỳ gốc 01/09–31/10. Số tháng/tuần tặng vẫn theo rule trả thẳng Q4 của gói; trả góp vẫn báo CHECK. CT tháng 11 và nhãn giảm tiền Sep/Oct không được mở thêm.
 
 ## Đọc hóa đơn gốc của CT chuyển tiền · cầu nối 1.6.32
 

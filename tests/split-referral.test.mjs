@@ -16,11 +16,11 @@ const periods={
  2027:{date:'2027-01-15',cash:'2027 - Promotion Discount - 36/36 siblings',discount:.23},
  Q4:{date:'2026-12-04',cash:'2026 October - Promotion Discount - 36/36 siblings - From 06/10',discount:.3}
 };
-function record({period='2027',hours=4,pkg='18 months siblings',type='New',offers=[],method='Online Payments',cash,layer=1}={}){
- const p=periods[period],day=parseDate(p.date),months=parseInt(pkg),monthly=hours===4?4300000:3225000,gross=monthly*months,label=[cash??p.cash,...offers].join(';'),net=gross-Math.round(gross*p.discount);
+function record({period='2027',hours=4,pkg='18 months siblings',type='New',offers=[],method='Online Payments',cash,layer=1,date=periods[period].date,total=0}={}){
+ const p=periods[period],day=parseDate(date),months=parseInt(pkg),monthly=hours===4?4300000:3225000,gross=monthly*months,label=[cash??p.cash,...offers].join(';'),net=gross-Math.round(gross*p.discount);
  const c={B:'CENTER KIỂM THỬ',C:'QA1',D:'QA-PAY-001',E:'QA2701-CT-001',R:'QA-SPLIT',S:'DỮ LIỆU GIẢ',O:day,P:'QA001',I:'Paid',F:'Payment',G:type,X:'ATLS',Z:'ATLS - New Price 2026 - Layer '+layer,AA:hours+' hrs/week',AB:pkg,AQ:label,AH:method,AJ:method==='Installment'?'12 month':'',AC:gross,AD:gross-net,AE:0,AF:net,AG:0},row={sourceKey:'p',sourceRow:2,cells:c};
- const bundle={kind:'source-bundle-v1',scope:{from:p.date,to:p.date,center:''},cutoff:day,records:[row],cash:[row],transfers:[],
-  exports:[{sourceKey:'e',sourceRow:2,ct:c.E,student:c.R,target:net,paid:net,courseFee:c.Z,hoursPerWeek:c.AA,package:pkg,totalHours:0,contractType:type,center:c.C}],
+ const bundle={kind:'source-bundle-v1',scope:{from:date,to:date,center:''},cutoff:day,records:[row],cash:[row],transfers:[],
+  exports:[{sourceKey:'e',sourceRow:2,ct:c.E,student:c.R,target:net,paid:net,courseFee:c.Z,hoursPerWeek:c.AA,package:pkg,totalHours:total,contractType:type,center:c.C}],
   sources:['payment','export','transfer'].map((role,fileIndex)=>({key:['p','e','t'][fileIndex],role,fileIndex,fileName:role+'.csv',sheetName:'CSV',headerRow:1,rowCount:1}))};
  const engine=new AuditEngine(buildModel(bundle,policy)),read=(patch={})=>engine.calculate({id:'CT::'+c.E},patch);
  return {read,net,approve:(except=[],patch={})=>{const first=read(patch);return read({...patch,reviews:Object.fromEntries(first.reviewItems.filter(i=>!except.includes(i.id)).map(i=>[i.id,{approved:true,scope:i.scope}]))});}};
@@ -74,6 +74,19 @@ for(const period of ['2027','Q4']){
 test('the two reported December siblings get their hours: 225 + 2 straight weeks + 2 referral weeks',()=>{
  const r=record({period:'Q4',hours:3,offers:['Referral - Promotion Sep - Tặng 2 tuần','Sep/Oct 2026 - Tặng Tháng (TRẢ THẲNG) - All layer - Tặng 2 tuần (36 tháng chia đôi)']}).approve();
  assert.deepEqual([r.cells.N,r.cells.Q,r.cells.extraHours,r.cells.R],[17415000,40635000,12,237]);
+ assert.deepEqual(r.promotion.checks,[]);
+});
+
+test('the Sep/Oct straight-payment gift label is valid on September, October and December 2026 Contracts',()=>{
+ const gift='Sep/Oct 2026 - Tặng Tháng (TRẢ THẲNG) - All layer - Tặng 1 tháng',late=checks=>checks.filter(c=>/SEP\/OCT NGOÀI THỜI KỲ/.test(c)).length;
+ const read=(date,offer=gift,options={})=>record({period:'Q4',date,pkg:'36 months',cash:'2026 October - Promotion Discount - 36 months - From 06/10',offers:[offer],...options}).approve();
+ for(const date of ['2026-10-06','2026-10-31','2026-12-01','2026-12-31'])assert.equal(late(read(date).promotion.checks),0,date);
+ for(const date of ['2026-11-01','2026-11-30','2027-01-01'])assert.equal(late(read(date).promotion.checks),1,date);
+ const r=read('2026-12-15');assert.deepEqual([gifts(r),r.cells.Q,r.cells.R,r.promotion.checks],[[['straight',1,0]],108360000,617,[]]);
+ // December is confirmed for the straight-payment gift only; its other rules stay.
+ assert.ok(read('2026-12-15',gift,{method:'Installment'}).promotion.checks.includes('CHECK - TẶNG THÁNG TRẢ THẲNG KHÔNG ÁP DỤNG TRẢ GÓP'));
+ assert.ok(read('2026-12-15',gift.replace('Tặng 1 tháng','Tặng 2 tháng')).promotion.checks.some(c=>c.startsWith('CHECK - SỐ THÁNG TẶNG KHÁC RULE CỦA GÓI')));
+ assert.equal(late(read('2026-12-15','Sep/Oct 2026 - Promotion Discount - 36 months').promotion.checks),1);
 });
 
 test('2027 regular packages: the loyalty months of a current student can be approved',()=>{
