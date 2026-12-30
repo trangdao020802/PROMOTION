@@ -15,6 +15,21 @@ export function manualReportLinks(month,history=0,reports=['transfer','export','
  return hubReportPlan(month,history,reports).map(({report,month})=>({report,month,label:HUB_REPORTS[report].label,url:reportURL(report,month,MAX_REPORT_ROWS)}));
 }
 
+/** First report of the plan that has not been received; taken: report+month keys. */
+export const nextReportLink=(links,taken)=>links.find(l=>!taken.includes(l.report+l.month))??null;
+
+/**
+ * What to do with the copied content when the user returns from Hub: only a
+ * table that has not been looked at yet is read; other content is left alone.
+ */
+export function copiedStep({html='',text=''},seen){
+ const source=/<table[\s>]/i.test(html)?html:/\t/.test(text)?text:'';
+ if(!source)return {kind:'none',signature:''};
+ let hash=2166136261;for(let i=0;i<source.length;i++)hash=Math.imul(hash^source.charCodeAt(i),16777619);
+ const signature=source.length+':'+(hash>>>0);
+ return {kind:signature===seen?'same':'read',signature};
+}
+
 /** Tab-separated text, for a clipboard that carries no HTML table. */
 export function textTables(text){
  const lines=String(text??'').split(/\r?\n/),rows=lines.filter(l=>l.includes('\t'));

@@ -188,7 +188,11 @@
 .manual-hub-reports>summary{cursor:pointer;font-weight:650;font-size:.95rem}
 .manual-hub-reports ol{margin:.8rem 0;padding-left:1.4rem;list-style:decimal}
 .manual-hub-reports ol>li+li{margin-top:.55rem}
-.manual-report-links{margin:.35rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
+.manual-report-next{display:inline-flex;text-decoration:none}
+.manual-report-other{margin:.8rem 0 0}
+.manual-report-other>summary{cursor:pointer;color:#1b5c46;font-size:.88rem}
+.manual-report-other .manual-report-paste{margin-top:.6rem}
+.manual-report-links{margin:.6rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem 1.1rem}
 .manual-report-links a{color:#1b5c46;text-decoration:underline;text-underline-offset:2px}
 .manual-report-done{color:#1b5c46;font-weight:650}
 .manual-hub-reports kbd{padding:.05rem .35rem;border:1px solid #b9c9c2;border-radius:4px;background:#fff;font:inherit;font-size:.82rem}

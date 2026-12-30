@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {inflateRawSync} from 'node:zlib';
-import {readPastedReport,textTables,manualReportLinks} from '../src/core/pasted-report.mjs';
+import {readPastedReport,textTables,manualReportLinks,copiedStep,nextReportLink} from '../src/core/pasted-report.mjs';
 import {reportWorkbook} from '../src/core/table-exports.mjs';
 import {HUB_REPORTS} from '../src/core/hub-report-rules.mjs';
 import {hubReportFile} from '../src/core/source-composition.mjs';
@@ -83,4 +83,20 @@ test('manual links open the exact month, region and centers with every row on on
  assert.deepEqual(['fromDate','toDate','region','ps'].map(k=>url.searchParams.get(k)),['2026-12-01','2026-12-31','1','10000']);
  assert.equal(url.searchParams.get('centers').split('_').length,14);
  assert.deepEqual(manualReportLinks('',0,['payment']),[]);
+});
+
+test('coming back to Promotion reads a newly copied table once and ignores anything else',()=>{
+ const table='<table><tr><td>Payment code</td></tr></table>',first=copiedStep({html:table,text:'Payment code'},'');
+ assert.equal(first.kind,'read');
+ assert.equal(copiedStep({html:table,text:'Payment code'},first.signature).kind,'same');
+ assert.equal(copiedStep({html:table.replace('code','no'),text:'Payment no'},first.signature).kind,'read');
+ assert.equal(copiedStep({html:'',text:'a\tb\nc\td'},'').kind,'read');
+ for(const other of [{html:'',text:''},{html:'<p>note</p>',text:'mật khẩu riêng'},{html:'',text:'một dòng chữ'}])assert.deepEqual(copiedStep(other,''),{kind:'none',signature:''});
+});
+
+test('the next report to open is the first one not received yet',()=>{
+ const links=manualReportLinks('2026-12',0,['transfer','export','payment']);
+ assert.equal(nextReportLink(links,[]).report,links[0].report);
+ assert.equal(nextReportLink(links,[links[0].report+links[0].month]).report,links[1].report);
+ assert.equal(nextReportLink(links,links.map(l=>l.report+l.month)),null);
 });

@@ -47,9 +47,11 @@ Bộ tính dùng sheet **New price from 1st Jan 2027** (file 29.12.26) cho CT c�
 
 Cầu nối không bắt buộc. Trong **Tải bộ nguồn → Lấy dữ liệu từ Hub** có phần *Trình duyệt chặn tiện ích? Lấy báo cáo bằng tay, không cần cầu nối* (tự mở khi chưa có cầu nối):
 
-1. Chọn tháng và báo cáo, bấm link báo cáo. Link đã đặt sẵn tháng, miền North, center và 10.000 dòng một trang.
-2. Trên trang Hub bấm Ctrl+A, Ctrl+C; quay lại dán vào ô của Promotion. Bảng quá dài thì lưu trang (Ctrl+S) rồi chọn file `.html`.
+1. Chọn tháng và báo cáo, bấm *Mở … trên Hub*. Link đã đặt sẵn tháng, miền North, center và 10.000 dòng một trang.
+2. Trên trang Hub bấm Ctrl+A, Ctrl+C rồi quay lại tab Promotion. Web tự nhận bảng vừa sao chép, thêm vào bộ nguồn và đưa ra báo cáo tiếp theo. Lần đầu trình duyệt hỏi quyền Clipboard. Nếu quyền này bị chặn: dán vào ô, hoặc chọn file `.html` đã lưu.
 3. Lưu bộ nguồn như bình thường, kể cả thêm báo cáo lẻ vào bộ nguồn đang mở.
+
+Web chỉ đọc nội dung sao chép sau khi người dùng mở báo cáo từ khung này; nội dung không phải bảng thì bỏ qua, bảng đã xem không đọc lại. Trang web không thể tự bấm hay đọc trong tab Hub (trình duyệt tách hai trang); việc đó cần code chạy trong trang Hub, tức là cầu nối.
 
 `src/core/pasted-report.mjs` dùng chung quy tắc cột, tháng và số dòng với cầu nối (`reference/hub/report-core.js`). Bảng thiếu tiêu đề, lẫn nhiều tháng, có dòng gộp ô hoặc ít dòng hơn tổng Hub ghi trên trang đều bị từ chối. Trang không ghi tổng thì web nhắc so số dòng. Sheet *Nguồn* ghi rõ báo cáo do người dùng sao chép và miền chưa được kiểm tra.
 
