@@ -49,11 +49,13 @@ Cầu nối không bắt buộc. Trong **Tải bộ nguồn → Lấy dữ liệ
 
 **Tự động trên máy Windows**
 
-1. Tải `promotion-lay-bao-cao.ps1` (một lần), đăng nhập Hub sẵn trong Chrome / Edge.
+1. Tải `promotion-lay-bao-cao.ps1` (bản 2), đăng nhập Hub sẵn trong Chrome / Edge.
 2. Chuột phải → *Run with PowerShell*, nhập tháng. Chương trình mở từng báo cáo, chờ bảng tải xong, sao chép và lưu `Hub_<báo cáo>_<tháng>.html` vào `Documents\Promotion-Hub`.
 3. Trong Promotion, chọn thư mục đó một lần. Web tự nhận file mới; mở lại trang thì chỉ tự nhận file lưu sau đó, file trong 2 giờ gần nhất có nút riêng.
 
-Mã nguồn: `reference/desktop/promotion-lay-bao-cao.ps1` (UTF-8 BOM, CRLF cho PowerShell 5.1), `src/local/report-folder.mjs`. Chương trình chỉ gửi Ctrl+A và Ctrl+C, chỉ khi cửa sổ trình duyệt ở trước và người dùng đã ngừng gõ; nội dung không đúng địa chỉ báo cáo đang chờ thì bỏ. Hub chuyển sang trang đăng nhập thì dừng lại hỏi. Bảng được coi là tải xong khi khớp tổng dòng Hub ghi và đứng yên hai lần đọc; trang không ghi tổng thì đứng yên ít nhất 15 giây; bảng trống phải trống liên tục 60 giây. Chương trình không đổi chính sách PowerShell: nếu tổ chức chặn script thì cần IT cho phép. Phần gọi Windows (cửa sổ, phím, bộ nhớ tạm) chưa chạy thử trên máy Windows; phần logic thử bằng `PWSH=/đường/dẫn/pwsh npm test`.
+Mã nguồn: `reference/desktop/promotion-lay-bao-cao.ps1` (UTF-8 BOM, CRLF cho PowerShell 5.1), `src/local/report-folder.mjs`. Mỗi báo cáo mở trong một cửa sổ riêng. Khi tiêu đề cửa sổ chưa có tên trang (Hub còn đang chuẩn bị) thì chương trình không gửi phím nào. Khi trang sẵn sàng, chương trình đưa cửa sổ đó lên lúc người dùng ngừng gõ và chỉ gửi Ctrl+A, Ctrl+C, Tab, F6 vào đúng cửa sổ đó; nội dung không đúng báo cáo, tháng, vùng đang chờ thì bỏ. Hub chuyển sang trang đăng nhập thì dừng lại hỏi. Đủ số dòng Hub ghi thì lưu ngay; trang không ghi tổng thì số dòng phải đứng yên ít nhất 10 giây; bảng trống phải trống liên tục 60 giây.
+
+Bản 1 chờ hết 35 phút khi con trỏ nằm trong ô lọc trống của trang: Ctrl+A, Ctrl+C không chép được gì và bị hiểu là "Hub đang tải". Bản 2 bấm Tab để ra khỏi ô lọc (không đổi giá trị lọc), bỏ cuộc sau khoảng 3 phút nếu trang đã mở mà không chép được, giới hạn 10 phút cho Transfer / Payment By Course và 35 phút cho PaymentList. Lý do dừng hiện trên màn hình và ghi vào `Documents\Promotion-Hub\nhat-ky.txt` (tên cột, số dòng; không có dữ liệu học viên). Chương trình không đổi chính sách PowerShell: nếu tổ chức chặn script thì cần IT cho phép. Phần gọi Windows (cửa sổ, phím, bộ nhớ tạm) chưa chạy thử trên máy Windows; phần logic thử bằng `PWSH=/đường/dẫn/pwsh npm test`.
 
 **Sao chép từng báo cáo**
 

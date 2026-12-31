@@ -14,27 +14,45 @@ Check 'partial' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url (Table 50 1500
 Check 'other report' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url.Replace('2026-12','2026-11') (Table 3 3))) $item).State -eq 'other')
 Check 'other site' ((Get-CopyState (ConvertFrom-CfHtml (Cf 'https://mail.example.com/' (Table 3 3))) $item).State -eq 'other')
 Check 'login page' ((Get-CopyState (ConvertFrom-CfHtml (Cf 'https://hub24.apollo.vn:7777/account/login' '<html><body>x</body></html>')) $item).State -eq 'login')
-Check 'input box' ((Get-CopyState ([pscustomobject]@{Source='';Html=$null}) $item).State -eq 'login')
+Check 'text box or address bar has the cursor' ((Get-CopyState ([pscustomobject]@{Source='';Html=$null;Text='01/12/2026'}) $item).State -eq 'field')
+Check 'login with a return address' ((Get-CopyState (ConvertFrom-CfHtml (Cf 'https://hub24.apollo.vn:7777/account/login?returnUrl=/report/PaymentList' '<html><body>x</body></html>')) $item).State -eq 'login')
+Check 'extra filter in the address' ((Get-CopyState (ConvertFrom-CfHtml (Cf ($item.Url+'&page=1') (Table 3 3))) $item).State -eq 'ready')
+Check 'other region' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url.Replace('region=1','region=2') (Table 3 3))) $item).State -eq 'other')
+Check 'pending titles' ((Test-HubPending '') -and (Test-HubPending 'Untitled - Google Chrome') -and (Test-HubPending 'hub24.apollo.vn:7777/report/PaymentList - Google Chrome') -and -not (Test-HubPending 'Payment List - Hub24 - Google Chrome'))
 Check 'nothing' ((Get-CopyState $null $item).State -eq 'none')
 Check 'param order' ((Get-CopyState (ConvertFrom-CfHtml (Cf ($HubOrigin+'/report/PaymentList?ps=10000&region=1&toDate=2026-12-31&fromDate=2026-12-01&centers=87_66_27_59_74_78_36_95_67_44_45_99_70_23') (Table 3 3))) $item).State -eq 'ready')
 $none='<html><body><table><tr><th>Payment code</th><th>VAT Invoice No.</th></tr><tr><td>No data available in table</td></tr></table></body></html>'
 Check 'empty' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url $none)) $item).State -eq 'empty')
 Check 'header only = loading' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url (Table 0 -1))) $item).State -eq 'loading')
-# simulated run
-function Run($script:copies,$fronts,$idles){
- $script:t=[datetime]'2026-12-30T08:00:00';$script:said=@();$script:opened=0;$script:asked=0;$script:n=0;$script:sent=0;$script:k=0;$script:fr=$fronts;$script:id=$idles
- $p=@{Say={param($x)$script:said+=$x};Ask={param($x)$script:asked++;$script:t=$script:t.AddSeconds(40)};Now={$script:t};Sleep={param($s)$script:t=$script:t.AddSeconds($s);$script:k++};Open={param($u)$script:opened++}
-  Front={if($script:fr -and $script:k -le $script:fr.Count){$script:fr[$script:k-1]}else{'chrome'}};Idle={if($script:id -and $script:k -le $script:id.Count){$script:id[$script:k-1]}else{9000}}
-  Copy={$script:sent++;$c=$script:copies[[Math]::Min($script:n,$script:copies.Count-1)];$script:n++;if($null -eq $c){return $null};if($c -is [string]){return ConvertFrom-CfHtml (Cf $item.Url $c)};return $c}}
- Wait-HubReport $item $p
+# simulated run: $copies are the successive copies, $titles/$fronts the state at each look
+function Run($script:copies,$script:titles=@('Hub24 - Chrome'),$script:fronts=@('')){
+ $script:t=[datetime]'2026-12-30T08:00:00';$script:said=@();$script:opened=0;$script:asked=0;$script:n=0;$script:k=0;$script:tabs=0;$script:f6=0;$script:f=0
+ $p=@{Say={param($x)$script:said+=$x};Log={param($x)};Ask={param($x)$script:asked++;$script:t=$script:t.AddSeconds(40)};Now={$script:t};Sleep={param($s)$script:t=$script:t.AddSeconds($s)};Open={param($u)$script:opened++}
+  Title={$x=$script:titles[[Math]::Min($script:k,$script:titles.Count-1)];$script:k++;return $x}
+  Front={$x=$script:fronts[[Math]::Min($script:f,$script:fronts.Count-1)];$script:f++;return $x}
+  Nudge={param($bar)if($bar){$script:f6++}else{$script:tabs++}}
+  Copy={param($wait)$c=$script:copies[[Math]::Min($script:n,$script:copies.Count-1)];$script:n++;if($null -eq $c){$script:t=$script:t.AddSeconds($wait);return $null};$script:t=$script:t.AddSeconds(2);if($c -is [string]){return ConvertFrom-CfHtml (Cf $item.Url $c)};return $c}}
+ $r=Wait-HubReport $item $p;$script:took=($script:t-[datetime]'2026-12-30T08:00:00').TotalSeconds;return $r
 }
-$r=Run @($null,$none,(Table 0 -1),(Table 3 3),(Table 3 3)) @() @();Check 'blank -> no data -> rows: saves the rows, not the early empty table' ($r.Ok -and $r.Total -eq 3 -and -not $r.Empty)
-$r=Run @((Table 2 -1),(Table 5 -1),(Table 9 -1),(Table 9 -1),(Table 9 -1),(Table 9 -1)) @() @();Check 'growing table without a total waits until it stops' ($r.Ok -and $r.Rows -eq 10 -and $script:sent -eq 6)
-$r=Run @($none) @() @();Check 'empty only after a minute' ($r.Ok -and $r.Empty -and $script:sent -ge 13)
-$r=Run @((Table 50 1500)) @() @();Check 'partial refused' (-not $r.Ok -and $r.Why -match '1500')
-$r=Run @([pscustomobject]@{Source='';Html=$null},(Table 3 3)) @() @();Check 'login asks once and reopens' ($r.Ok -and $script:asked -eq 1 -and $script:opened -eq 2)
-$r=Run @((Table 3 3)) @('excel','excel','chrome') @(9000,9000,300);Check 'no key sent to another window or while the user types' ($r.Ok -and $script:sent -eq 2 -and $script:k -eq 5)
-$r=Run @($null) @() @();Check 'gives up after 35 minutes' (-not $r.Ok -and $r.Why -match '35')
+$field=[pscustomobject]@{Source='';Html=$null;Text='01/12/2026'};$bar=[pscustomobject]@{Source='';Html=$null;Text=$item.Url}
+$login=ConvertFrom-CfHtml (Cf 'https://hub24.apollo.vn:7777/account/login' '<html><body>x</body></html>')
+$r=Run @((Table 300 300));Check 'a complete table is saved on the first copy' ($r.Ok -and $r.Total -eq 300 -and $script:n -eq 1 -and $script:took -lt 10)
+$r=Run @($null,$null,(Table 3 3));Check 'cursor in empty filter boxes: leaves them and copies within half a minute' ($r.Ok -and $script:tabs -eq 2 -and $script:took -lt 30 -and $script:asked -eq 0)
+$r=Run @($field,(Table 3 3));Check 'cursor in a filled filter box is not taken for a login page' ($r.Ok -and $script:tabs -eq 1 -and $script:asked -eq 0)
+$r=Run @($bar,(Table 3 3));Check 'cursor in the address bar goes back to the page' ($r.Ok -and $script:f6 -eq 1 -and $script:tabs -eq 0)
+$r=Run @((Table 3 3)) (@('Untitled - Google Chrome')*15+@('Hub24 - Chrome'));Check 'no key is pressed while Hub is still preparing the page' ($r.Ok -and $script:n -eq 1 -and $script:f -eq 1 -and $script:took -lt 45)
+$r=Run @((Table 3 3)) @('Untitled - Google Chrome');Check 'a page without a title is still tried after 45 seconds' ($r.Ok -and $script:took -ge 45 -and $script:took -lt 60)
+$r=Run @($null);Check 'gives up in under four minutes when the page cannot be copied, and says so' (-not $r.Ok -and $script:took -lt 240 -and $r.Why -match 'sao chép')
+$r=Run @('<html><body><table><tr><th>Center</th><th>Total</th></tr><tr><td>A</td></tr></table></body></html>');Check 'says which columns were seen when the report table is missing' (-not $r.Ok -and $r.Why -match 'Center' -and $r.Why -notmatch '<')
+$r=Run @($none,(Table 0 -1),(Table 3 3));Check 'an early empty table is not saved' ($r.Ok -and $r.Total -eq 3 -and -not $r.Empty)
+$r=Run @((Table 2 -1),(Table 5 -1),(Table 9 -1));Check 'growing table without a total waits until it stops' ($r.Ok -and $r.Rows -eq 10 -and $script:n -ge 5)
+$r=Run @($none);Check 'empty only after a minute' ($r.Ok -and $r.Empty -and $script:took -ge 60 -and $script:took -lt 90)
+$r=Run @((Table 50 1500));Check 'partial refused' (-not $r.Ok -and $r.Why -match '1500')
+$r=Run @($login,(Table 3 3));Check 'login asks once and reopens' ($r.Ok -and $script:asked -eq 1 -and $script:opened -eq 2)
+$r=Run @((Table 3 3)) @('Hub24') @('busy','busy','');Check 'waits while the user is typing or elsewhere' ($r.Ok -and $script:n -eq 1 -and $script:f -eq 3)
+$r=Run @((Table 3 3)) @($null,'Hub24');Check 'a closed window is reopened' ($r.Ok -and $script:opened -eq 2)
+$r=Run @((Table 3 3)) @($null);Check 'but not for ever' (-not $r.Ok -and $script:opened -eq 3)
+$small=@(Get-HubPlan '2026-12' 0 @('transfer'))[0];Check 'limits' ($small.Limit -eq 10 -and $item.Limit -eq 35)
 $dir=Join-Path ([IO.Path]::GetTempPath()) ('ph'+[guid]::NewGuid());[void](New-Item -ItemType Directory $dir);$path=Save-HubReport $item (Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url (Table 3 3))) $item).Html $dir
 Check 'file' ((Split-Path $path -Leaf) -eq 'Hub_PaymentList_2026-12.html' -and @(Get-ChildItem $dir).Count -eq 1);"FILE $path"
 Add-Type -TypeDefinition $WindowsCode;Check 'windows code compiles' ([bool]('PromotionWindows' -as [type]))
