@@ -1,13 +1,12 @@
 // Read-only payment lineage. Traversal never creates a receipt, a CT identity,
 // a funded movement or an eligibility decision.
+import {rowIndex} from './row-index.mjs';
 const order=(a,b)=>a.date-b.date||String(a.payment??a.id??'').localeCompare(String(b.payment??b.id??''));
-export function upstreamTransfers(ct,movements){
- const incoming=new Map();
- for(const movement of movements){const list=incoming.get(movement.to)??[];list.push(movement);incoming.set(movement.to,list);}
+export function upstreamTransfers(ct,movements,incoming=rowIndex(movements,movement=>movement.to)){
  const seen=new Set(),queue=[ct],result=[];
  for(let i=0;i<queue.length;i++){
   const code=queue[i];if(seen.has(code))continue;seen.add(code);
-  for(const movement of incoming.get(code)??[]){result.push(movement);if(!seen.has(movement.from))queue.push(movement.from);}
+  for(const movement of incoming.get(code)){result.push(movement);if(!seen.has(movement.from))queue.push(movement.from);}
  }
  return result.sort(order);
 }

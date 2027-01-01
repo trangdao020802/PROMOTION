@@ -8,6 +8,7 @@ import {upstreamTransfers} from './payment-trace.mjs';
 import {contractSettlements} from './contract-settlements.mjs';
 import {auditPackageKey} from './audit-policy.mjs';
 import {packageIdentity} from './pricing-key.mjs';
+import {rowIndex,inListOrder,linesByContract} from './row-index.mjs';
 
 const fields=['H','I','J','K','L'];
 const rawFields={A:'B',B:'C',C:'E',D:'O',E:'P',F:'R',G:'S',H:'Z',I:'AA',J:'AB',K:'AO',L:'AQ',T:'AC',U:'AD',V:'AE',X:'AG'};
@@ -30,6 +31,9 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
  const cash=unionReceipts(input.cashSources).rows.filter(r=>!r.cancelled&&r.date<input.cutoff+1);
  const transfers=unionTransfers(input.transferSources).rows.filter(r=>r.date<input.cutoff+1);
  const funded=invoiceFunding(cash,transfers,input.links);
+ // Every CT below needs its own lines only.
+ const rawByContract=rowIndex(rawRows,r=>raw['E'+r]),cashByContract=rowIndex(cash,r=>r.contract),cashByStudent=rowIndex(cash,r=>r.student),cashById=rowIndex(cash,r=>r.id),cashByPayment=rowIndex(cash,r=>r.payment),cashOrder=inListOrder(cash);
+ const transfersFrom=rowIndex(transfers,t=>t.from),transfersTo=rowIndex(transfers,t=>t.to),transferOrder=inListOrder(transfers);
  // Display-only owner labels for Transfer rows (Transfer has IDs, not names).
  const studentNames=new Map();
  for(const r of rawRows){const id=text(raw['R'+r]),name=text(raw['S'+r]);if(id&&name&&!studentNames.has(id))studentNames.set(id,name);}
@@ -38,6 +42,7 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
  const people=t=>{const out={};for(const [k,v]of [['fromStudent',t.fromStudent],['toStudent',t.toStudent]]){const id=text(v);if(id){out[k]=id;const name=studentNames.get(id);if(name)out[k+'Name']=name;}}return out;};
  const aliases=data.contractSettlements??contractSettlements(input,data.extensions.accounts,{cash,transfers,funded});
  data.contractSettlements=aliases;
+ const aliasesTo=rowIndex(Object.keys(aliases),code=>aliases[code].target);
  const atContract=(record,ct)=>{const a=data.extensions.accounts.records[record.id];return a.ct===ct||a.candidates?.length===1&&a.candidates[0]===ct;};
  const destination=account=>{const candidates=account.ct?[account.ct]:account.candidates??[],resolved=uniq(candidates.map(ct=>aliases[ct]?.target??ct));return resolved.length===1&&candidates.every(ct=>ct===resolved[0]||aliases[ct])?resolved[0]:null;};
  const buckets=new Map();
@@ -49,10 +54,10 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
  return [...buckets].map(([id,members])=>{
   const first=members[0],ct=destination(data.extensions.accounts.records[first.id]);
   const anchor=members.find(r=>main['C'+r.sheetRow]===ct)??members.find(r=>atContract(r,ct))??first;
-  const sourceContracts=ct?Object.keys(aliases).filter(code=>aliases[code].target===ct):[];
+  const sourceContracts=ct?[...aliasesTo.get(ct)]:[];
   const sourceAccount=(ct?data.extensions.accounts.contracts?.[ct]:null)??data.extensions.accounts.records[anchor.id];
   const student=sourceAccount.paid?.student??main['F'+anchor.sheetRow];
-  const ctRows=ct?rawRows.filter(r=>raw['E'+r]===ct&&raw['R'+r]===student):[];
+  const ctRows=ct?rawByContract.get(ct).filter(r=>raw['R'+r]===student):[];
   const rawRow=ctRows.includes(anchor.rawRow)?anchor.rawRow:ctRows[0]??anchor.rawRow;
   const warnings=[],contractContext={},cells=Object.fromEntries(Object.entries(rawFields).map(([c,r])=>[c,raw[r+rawRow]??null]));
   if(ct){
@@ -70,30 +75,30 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
   const account=ct?{...sourceAccount,ct,candidates:[ct],scope:'contract',origin:ct,contribution:sourceAccount.net,otherPayments:0,
    warnings:uniq([...(sourceContracts.length?sourceAccount.warnings:[]),...members.filter(r=>!sourceContracts.length||atContract(r,ct)).flatMap(r=>data.extensions.accounts.records[r.id].contractWarnings??data.extensions.accounts.records[r.id].warnings)]),
    unallocatedDeposit:0}:sourceAccount;
-  if(ct)account.cashBefore=sum(cash.filter(r=>invoiceEligible(r)&&r.student===student&&r.date<Math.floor(cells.D)));
+  if(ct)account.cashBefore=sum(cashByStudent.get(student).filter(r=>invoiceEligible(r)&&r.date<Math.floor(cells.D)));
   const events=account.events;
   const history=t=>({kind:t.type,amount:t.amount,date:t.date,...(t.dateBasis?{dateBasis:t.dateBasis}:{}),payment:t.id,...(t.paymentCodes.length?{transferPayments:t.paymentCodes}:{}),from:t.from,to:t.to,refs:t.refs,invoiceBacked:funded.has(t.id),invoiceIds:funded.get(t.id)??[],...(funded.amountMismatch?.has(t.id)?{amountMismatch:funded.amountMismatch.get(t.id)}:{}),...people(t)});
-  if(sourceContracts.length){account.sourceContracts=sourceContracts;account.movementHistory=transfers.filter(t=>[ct,...sourceContracts].includes(t.from)||[ct,...sourceContracts].includes(t.to)).map(history);}
+  if(sourceContracts.length){account.sourceContracts=sourceContracts;const codes=[ct,...sourceContracts];account.movementHistory=transferOrder([...transfersFrom.any(codes),...transfersTo.any(codes)]).map(history);}
   // A wider read-only lineage must not widen the course-input candidates.
   // In particular, a pending invoice behind an old CT is history for review.
   const courseDepositOrigins=uniq([...(account.movementHistory??[]),...events].filter(e=>e.from&&!isCT(e.from)).map(e=>e.from));
   const courseDocument=d=>ct?(d.contract===ct||sourceContracts.includes(d.contract)||courseDepositOrigins.includes(d.contract)||events.some(e=>e.invoiceIds?.includes(d.id)||e.payment===d.payment&&e.vat===d.vat)):members.some(m=>m.id===d.payment);
   if(ct&&paymentTrace){
-   account.movementHistory=upstreamTransfers(ct,transfers).map(history);
+   account.movementHistory=upstreamTransfers(ct,transfers,transfersTo).map(history);
    account.transferIn=events.filter(e=>e.to===ct&&e.from&&e.invoiceBacked).reduce((total,event)=>total+event.amount,0);
   }
   const depositOrigins=uniq([...(account.movementHistory??[]),...events].filter(e=>e.from&&!isCT(e.from)).map(e=>e.from));
   if(ct)account.unallocatedDeposit=depositOrigins.reduce((total,origin)=>total+Math.max(0,
-   sum(cash.filter(d=>d.contract===origin&&invoiceEligible(d)))+sum(transfers.filter(t=>t.to===origin&&funded.has(t.id)))-
-   transfers.filter(t=>t.from===origin).reduce((n,t)=>n+t.out,0)-
+   sum(cashByContract.get(origin).filter(invoiceEligible))+sum(transfersTo.get(origin).filter(t=>funded.has(t.id)))-
+   transfersFrom.get(origin).reduce((n,t)=>n+t.out,0)-
    sum(events.filter(e=>e.from===origin&&e.kind==='Thu cọc gắn CT'))),0);
   const traceOrigins=paymentTrace?uniq((account.movementHistory??[]).map(event=>event.from)):[];
-  const included=cash.filter(d=>ct?(d.contract===ct||sourceContracts.includes(d.contract)||traceOrigins.includes(d.contract)||depositOrigins.includes(d.contract)||events.some(e=>e.invoiceIds?.includes(d.id)||e.payment===d.payment&&e.vat===d.vat)):members.some(m=>m.id===d.payment));
+  const included=ct?cashOrder([...cashByContract.any([ct,...sourceContracts,...traceOrigins,...depositOrigins]),...cashById.any(events.flatMap(e=>e.invoiceIds??[])),...events.flatMap(e=>cashByPayment.get(e.payment).filter(d=>d.vat===e.vat))]):cashByPayment.any(members.map(m=>m.id));
   const receipts=included.map(d=>{
    let allocated=null;
    if(ct&&invoiceEligible(d)&&(d.contract===ct||events.some(e=>e.invoiceBacked&&e.payment===d.payment&&e.vat===d.vat)))allocated=d.amount;
    else if(ct&&invoiceEligible(d)){
-    const documents=cash.filter(r=>r.contract===d.contract),out=transfers.filter(t=>t.from===d.contract),incoming=transfers.filter(t=>t.to===d.contract);
+    const documents=cashByContract.get(d.contract),out=transfersFrom.get(d.contract),incoming=transfersTo.get(d.contract);
     const credited=events.filter(e=>e.from===d.contract&&e.to===ct&&e.invoiceBacked).reduce((n,e)=>n+e.amount,0);
     if(credited&&documents.length===1&&!incoming.length)allocated=credited;
     else if(credited&&!incoming.length&&out.every(t=>t.to===ct)&&Math.abs(sum(documents)-sum(out.map(t=>({amount:t.out}))))<=1)allocated=d.amount;
@@ -127,7 +132,7 @@ export function buildContractGroups(data,input,{paymentTrace=false}={}){
    const candidates=uniq([...ctRows,...members.filter(r=>!sourceContracts.length||atContract(r,ct)).map(r=>r.rawRow),...included.filter(d=>courseDocument(d)&&!sourceContracts.length&&!isCT(d.contract)&&d.student===student).map(d=>rawByPayment.get(d.payment)).filter(Boolean)]);
    group.noCTInvoice=!ctRows.length;
    group.courseCandidates=candidates.map(r=>({...Object.fromEntries(fields.map(k=>[k,raw[rawFields[k]+r]??null])),fallback:raw['E'+r]!==ct,ref:{file:data.source,sheet:data.importInfo?.sheetName??'RAW_REPORT',row:data.sourceRows?.[r]??r}}));
-   group.transferCourseCandidates=rawRows.filter(r=>sourceContracts.includes(raw['E'+r])&&String(raw['R'+r])===String(student)).map(r=>({...Object.fromEntries(fields.map(k=>[k,raw[rawFields[k]+r]??null])),contract:raw['E'+r],ref:{file:data.source,sheet:data.importInfo?.sheetName??'RAW_REPORT',row:data.sourceRows?.[r]??r,contract:raw['E'+r]}}));
+   group.transferCourseCandidates=rawByContract.any(sourceContracts).filter(r=>String(raw['R'+r])===String(student)).map(r=>({...Object.fromEntries(fields.map(k=>[k,raw[rawFields[k]+r]??null])),contract:raw['E'+r],ref:{file:data.source,sheet:data.importInfo?.sheetName??'RAW_REPORT',row:data.sourceRows?.[r]??r,contract:raw['E'+r]}}));
    applyCourseInfo(data,group);
   }
   return group;
@@ -141,17 +146,19 @@ function ledgerFields(raw,r){
  return {paymentType:text(raw['F'+r]),status:text(raw['I'+r]),student:text(raw['R'+r]),studentName:text(raw['S'+r])};
 }
 export class ContractEngine{
- constructor(data){this.data=data;this.groups=new Map(data.contractGroups.map(g=>[g.id,g]));this.engine=new WorkbookEngine(data);this.patches=new Map();}
- setPatches(patches){this.patches=new Map(Object.entries(patches));}
+ constructor(data){this.data=data;this.groups=new Map(data.contractGroups.map(g=>[g.id,g]));this.engine=new WorkbookEngine(data);this.setPatches({});}
+ // `partnered` holds only the edits that name a partner CT.
+ setPatches(patches){this.patches=new Map();this.partnered=new Map();for(const [id,patch]of Object.entries(patches))this.setPatch(id,patch);}
+ setPatch(id,patch){this.patches.set(id,patch);if(patch?.verification?.partnerContract)this.partnered.set(id,patch);else this.partnered.delete(id);}
  setVouchers(vouchers){this.data=withVoucherRegistry(this.data,vouchers);this.engine=new WorkbookEngine(this.data);}
  setCourseSources(sources){withCourseSources(this.data,sources);}
  updateCourseSource(source){const prior=this.data.extensions.hubCourseSources??[],sources=[...prior.filter(s=>s.ct!==source.ct||s.student!==source.student),source];this.data.extensions.hubCourseSources=sources;for(const group of this.groups.values())if(String(group.cells.F)===source.student&&(group.ct===source.ct||group.sourceContracts?.includes(source.ct)))applyCourseInfo(this.data,group,sources);}
- dependentIds(id){const ct=this.groups.get(id)?.ct;return [...this.patches].filter(([key,p])=>key!==id&&ct&&String(p.verification?.partnerContract??'').toUpperCase()===ct.toUpperCase()).map(([key])=>key);}
+ dependentIds(id){const ct=this.groups.get(id)?.ct;return [...this.partnered].filter(([key,p])=>key!==id&&ct&&String(p.verification?.partnerContract??'').toUpperCase()===ct.toUpperCase()).map(([key])=>key);}
  calculate(record,patch={}){
   // Resolve geometry from trusted source, never from the client-supplied row.
   const group=this.groups.get(record.id);if(!group)throw new Error('Không tìm thấy Contract tổng. Hãy tải lại trang.');
   const {anchor,kind,receipts}=group;
-  this.patches.set(group.id,patch);
+  this.setPatch(group.id,patch);
   if(kind==='unlinked'){
    return {...anchor,id:group.id,paymentCode:group.paymentCode,kind,memberIds:group.memberIds,receipts,groupWarnings:group.warnings,errors:[],
     cells:{...group.cells,H:null,I:null,J:null,receiptCount:receipts.length,W:group.cells.W??receipts[0]?.amount??null,contractTotal:'',ctNet:null,ctCheck:'XÁC MINH - LIÊN KẾT CT',AF:'CHECK',AG:'',AN:'Chưa gắn CT duy nhất: giữ chứng từ thu, chưa gắn khóa học hoặc tính học phí.'},
@@ -193,7 +200,7 @@ export class ContractEngine{
    const diffs=['Z','AA','AB','AC'].every(k=>typeof c[k]==='number'&&Math.abs(c[k])<=tolerance)&&typeof c.AD==='number'&&Math.abs(c.AD)<=1;
    if(diffs&&['BD','BO','AE'].every(k=>c[k]==='OK')&&['OK','NO GIFTCODE'].includes(c.CI)&&c.CH==='OK'&&!row.reconciliation.blocking&&!row.promotion.blocking)row.cells.AF='OK';
   }
-  const suggestions=(this.data.extensions.courseEvidence??[]).filter(e=>e.ct===group.ct&&e.student===String(group.cells.F));
+  const suggestions=linesByContract(this.data.extensions.courseEvidence).get(group.ct).filter(e=>e.student===String(group.cells.F));
   const {overrides,...verificationState}=verification;
   const issues=calculationIssues(row,verification);
   row.cells.verificationCheck=verification.pending.length?`CẦN BỔ SUNG (${verification.pending.length})`:verification.hasInput?'ĐÃ GHI NHẬN':'THEO DỮ LIỆU NGUỒN';

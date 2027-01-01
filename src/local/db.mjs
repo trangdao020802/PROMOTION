@@ -13,6 +13,7 @@ export function database(){
 export async function get(store,id){const d=await database();return new Promise((resolve,reject)=>{const r=d.transaction(store,'readonly').objectStore(store).get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 export async function all(store){const d=await database();return new Promise((resolve,reject)=>{const r=d.transaction(store,'readonly').objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 export async function put(store,value){const d=await database();return new Promise((resolve,reject)=>{const tx=d.transaction(store,'readwrite');tx.objectStore(store).put(value);tx.oncomplete=()=>resolve(value);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Chưa lưu được dữ liệu.'))})}
+export async function putAll(store,values){const d=await database();return new Promise((resolve,reject)=>{const tx=d.transaction(store,'readwrite'),s=tx.objectStore(store);for(const value of values)s.put(value);tx.oncomplete=()=>resolve(values);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Chưa lưu được dữ liệu.'))})}
 export async function versioned(store,id,version,create){
  const d=await database();return new Promise((resolve,reject)=>{
   const tx=d.transaction(store,'readwrite'),s=tx.objectStore(store);let result,error;

@@ -228,8 +228,8 @@ test('only a labelled Upgrade link identifies the old/new breadcrumb pair',()=>{
 test('the calculation worker removes a retired Upgrade row and can finish its queued source read',async()=>{
  const initial=fixture({history:true}),updated=fixture({history:true}),facts=await savedFacts();attachHubFunding(updated,context(facts));
  const compiled=await build({entryPoints:[new URL('../src/local/calculator.worker.mjs',import.meta.url).pathname],bundle:true,write:false,format:'cjs',platform:'node',target:'es2022',plugins:[{name:'worker-boundaries',setup(b){
-  b.onResolve({filter:/^\.\/(?:api|contract-memory)\.mjs$/},args=>args.importer.endsWith('/calculator.worker.mjs')?{path:args.path,namespace:'qa'}:null);
-  b.onLoad({filter:/.*/,namespace:'qa'},a=>({contents:a.path==='./api.mjs'?'export const loadWorkbook=async()=>qa.models.shift();':'export const rememberCalculation=async()=>{};',loader:'js'}));
+  b.onResolve({filter:/^\.\/(?:api|calculation-memory)\.mjs$/},args=>args.importer.endsWith('/calculator.worker.mjs')?{path:args.path,namespace:'qa'}:null);
+  b.onLoad({filter:/.*/,namespace:'qa'},a=>({contents:a.path==='./api.mjs'?'export const loadWorkbook=async()=>qa.models.shift();':'export const rememberCalculations=async()=>{};',loader:'js'}));
  }}]});
  const messages=[],scope={qa:{models:[initial,updated]},self:{postMessage:m=>messages.push(m)},console,URL,Date,crypto,TextEncoder,TextDecoder,setTimeout,clearTimeout};
  vm.runInContext(compiled.outputFiles[0].text,vm.createContext(scope));

@@ -13,6 +13,7 @@ import {offerConsistencyChecks,voucherPolicyChecks} from '../core/policy-consist
 import {priceText} from '../core/pricing-key.mjs';
 import {voucherDetailURL} from '../core/hub-voucher.mjs';
 import {legacyDiscountFor} from '../core/legacy-discount.mjs';
+import {savedIndex,groupsById} from '../core/row-index.mjs';
 import {calculateHubPolicy,hubPolicyRevision,roundHubMoney,policyVoucher} from '../core/hub-policy.mjs';
 const own=(o,k)=>Object.hasOwn(o,k),number=x=>typeof x==='number'&&Number.isFinite(x);
 const between=(d,a,b)=>number(d)&&d>=dateSerial(a)&&d<dateSerial(b)+1;
@@ -24,7 +25,7 @@ const unique=a=>[...new Set(a.filter(x=>x!==null&&x!==undefined&&x!==''))];
 class IndependentCalculator{
  constructor(data){this.data=data}
  calculate(record,patch={},options={}){
-  const data=this.data,g=data.contractGroups.find(g=>g.anchor.id===record.id&&g.rawRow===options.rawRow)||data.contractGroups.find(g=>g.id===data._calculating),group=g||data.contractGroups.find(g=>g.anchor.id===record.id);
+  const data=this.data,anchored=savedIndex(data.contractGroups,'anchor',g=>g.anchor.id).get(record.id),g=anchored.find(g=>g.rawRow===options.rawRow)||groupsById(data.contractGroups).get(data._calculating)[0],group=g||anchored[0];
   if(!group)throw Error('Không tìm thấy dòng CT tổng để tính.');
   const cells={...group.cells,...options.cells};for(const k of ['H','I','J','K','L'])if(own(patch,k))cells[k]=patch[k];
   const raw=data.grids.RAW_REPORT,rawRow=group.rawRow;

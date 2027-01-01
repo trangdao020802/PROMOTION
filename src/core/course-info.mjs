@@ -4,6 +4,7 @@ import {pricingIdentity,weeklyHours,priceText,packageIdentity,isWeeklyCourse} fr
 import {normalizeHubDiscount} from './hub-discount.mjs';
 import {validateHubPolicy} from './hub-policy.mjs';
 import {validateHubContract} from './hub-contract.mjs';
+import {linesByContract} from './row-index.mjs';
 const columns={H:'courseFee',I:'hoursPerWeek',J:'package',K:'giftcode',L:'discount'};
 const text=v=>String(v??'').trim();
 const present=v=>v!==null&&v!==undefined&&!['','0','-','—','N/A'].includes(text(v).toUpperCase());
@@ -61,17 +62,18 @@ export function applyCourseInfo(book,group,hubSources=[]){
  if(!group.ct)return;
  if(!group.hubInputBase)group.hubInputBase={G:group.raw.G,X:group.raw.X};
  Object.assign(group.raw,group.hubInputBase);
- const exact=(book.extensions.courseEvidence??[]).filter(e=>e.ct===group.ct&&e.student===String(group.cells.F));
- const hub=hubSources.filter(e=>e.ct===group.ct&&e.student===String(group.cells.F)),allowed=new Set(group.sourceContracts??[]);
+ const evidence=linesByContract(book.extensions.courseEvidence),sources=linesByContract(hubSources),ofStudent=e=>e.student===String(group.cells.F);
+ const exact=evidence.get(group.ct).filter(ofStudent);
+ const hub=sources.get(group.ct).filter(ofStudent),allowed=new Set(group.sourceContracts??[]);
  const candidates=[...(group.courseCandidates??[]),...exact.map(e=>({...Object.fromEntries(Object.entries(columns).map(([col,key])=>[col,e[key]??null])),ref:e.ref})),...hub.map(courseSourceCandidate)];
- const inherited=[...hubSources,...hub.flatMap(e=>e.inheritedCourses??[])].filter(e=>allowed.has(e.ct)&&e.student===String(group.cells.F));
- const donorEvidence=(book.extensions.courseEvidence??[]).filter(e=>allowed.has(e.ct)&&e.student===String(group.cells.F));
+ const inherited=[...sources.any(allowed),...hub.flatMap(e=>e.inheritedCourses??[]).filter(e=>allowed.has(e.ct))].filter(ofStudent);
+ const donorEvidence=evidence.any(allowed).filter(ofStudent);
  const donors=[...(group.transferCourseCandidates??[]),...donorEvidence.map(e=>({...Object.fromEntries(Object.entries(columns).map(([col,key])=>[col,e[key]??null])),contract:e.ct,ref:{...e.ref,contract:e.ct}})),...inherited.map(courseSourceCandidate)];
  const course=resolveTransferCourseInfo(candidates,donors);
  Object.assign(group.cells,course.values);group.courseInfo=course;
  group.warnings=group.warnings.filter(w=>!w.startsWith(NO_CT)&&!Object.keys(columns).some(k=>w.startsWith(k+':'))&&!/^(?:groupKoc|contractType):/.test(w));
  group.warnings.push(...course.warnings);
- group.hubOfferPending=hubSources.some(e=>e.ct===group.ct&&e.student===String(group.cells.F))?{discount:!text(course.values.L),giftcode:!text(course.values.K)}:null;
+ group.hubOfferPending=hub.length?{discount:!text(course.values.L),giftcode:!text(course.values.K)}:null;
  if(group.noCTInvoice&&!course.complete)group.warnings.push(NO_CT+'; bổ sung các trường khóa học còn thiếu từ CT nhận / Export');
  if(exact.length===1){const e=exact[0];if(e.center)group.cells.B=e.center;if(e.centerName)group.cells.A=e.centerName;if(e.contractType)group.raw.G=e.contractType;}
  const policies=hub.filter(e=>validateHubPolicy(e.hubPolicy)&&e.hubPolicy.ct===group.ct);

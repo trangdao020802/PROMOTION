@@ -203,3 +203,5 @@
 .manual-report-file{color:#1b5c46;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .manual-report-file input{position:absolute;width:1px;height:1px;opacity:0}
 .manual-report-file:focus-within{outline:2px solid #21684f;outline-offset:2px}
+/* One-click periods when the chosen dates hold no payment line. */
+.import-periods{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
