@@ -1,3 +1,11 @@
+## Bộ nguồn trên 10.000 dòng thanh toán
+
+Mỗi bộ nguồn nhận tối đa **50.000** dòng thanh toán trong kỳ (trước đây 2.000). Tổng dòng thu, chuyển tiền và Export liên quan tối đa 150.000.
+
+- **Kỳ không có dữ liệu:** hộp Tải bộ nguồn mở sẵn từ ngày 1 đến hôm nay. Nếu file không có dòng nào trong kỳ đó, trang ghi rõ file có bao nhiêu dòng, từ ngày nào đến ngày nào, kèm nút **Dùng kỳ …** để chọn đúng tháng. Trước đây trường hợp này cũng báo "Cần từ 1 đến 2000 dòng thanh toán".
+- **Quá 50.000 dòng:** chọn kỳ ngắn hơn hoặc một trung tâm.
+- **Tốc độ:** dòng thu, chuyển tiền và Export được tra theo mã CT; kết quả được tính và lưu theo lô 200 hồ sơ. Cách tính và số tiền không đổi.
+
 ## Đối chiếu 12 file giá và chính sách 2026
 
 Đã so 390 cột giá (1.170 phép so) của các bản 25.05, 24.07, 01.09, 10.10, 01.11 và 29.12.26 với bộ tính: khớp hoàn toàn. Học phí tháng 10/2026 trùng từng ô với tháng 12/2026. Hai bản 01.09.26, 01.11.26 và bảng tháng 10 được thêm vào danh mục nguồn.

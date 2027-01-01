@@ -1,5 +1,6 @@
 // Cash documents, allocation movements and Export snapshots have different
 // meanings. Only the first two contribute to the contract balance.
+import {rowIndex} from './row-index.mjs';
 const sum = rows => rows.reduce((n, r) => n + r.amount, 0);
 const sameMoney = (a, b) => Math.abs(a - b) <= 1;
 const uniq = values => [...new Set(values.filter(Boolean))];
@@ -12,10 +13,10 @@ export const invoiceEligible = row => Boolean(String(row.payment??'').trim()&&St
 // destinations from one origin/day need coverage; no arbitrary split priority.
 export function invoiceFunding(receipts,movements,links=[]){
  const balances=new Map(),roots=new Map(),funded=new Map(),mismatch=new Map();
- const mapped=new Map();
+ const mapped=new Map(),linksFrom=rowIndex(links,l=>l.origin),moved=new Set(movements.flatMap(t=>[t.from,t.to]));
  for(const origin of uniq(links.map(l=>l.origin))){
-  const targets=uniq(links.filter(l=>l.origin===origin).map(l=>l.ct));
-  if(!isCT(origin)&&targets.length===1&&links.some(l=>l.origin===origin&&l.cashLink)&&!movements.some(t=>t.from===origin||t.to===origin))mapped.set(origin,targets[0]);
+  const own=linksFrom.get(origin),targets=uniq(own.map(l=>l.ct));
+  if(!isCT(origin)&&targets.length===1&&own.some(l=>l.cashLink)&&!moved.has(origin))mapped.set(origin,targets[0]);
  }
  // Money of an origin is "all invoiced" while every positive receipt there has
  // a paid invoice and nothing has moved in. Only then may a transfer differ
@@ -27,10 +28,11 @@ export function invoiceFunding(receipts,movements,links=[]){
  const add=(origin,amount,ids)=>{const balance=(balances.get(origin)??0)+amount;balances.set(origin,balance);roots.set(origin,balance>1?new Set([...(roots.get(origin)??[]),...ids]):new Set());};
  const valid=list=>!list.some(t=>!Number.isFinite(t.out)||!Number.isFinite(t.amount)||t.out<0||t.amount<0||t.amount>t.out+1);
  const days=[...new Set([...receipts.map(r=>Math.floor(r.date)),...movements.map(t=>Math.floor(t.date))])].sort((a,b)=>a-b);
+ const receiptsOn=rowIndex(receipts,r=>Math.floor(r.date)),movementsOn=rowIndex(movements,t=>Math.floor(t.date));
  for(const day of days){
-  for(const r of receipts.filter(r=>Math.floor(r.date)===day&&invoiceEligible(r)))add(mapped.get(r.contract)??r.contract,r.amount,r.amount>0?[r.id]:[]);
+  for(const r of receiptsOn.get(day).filter(invoiceEligible))add(mapped.get(r.contract)??r.contract,r.amount,r.amount>0?[r.id]:[]);
   const groups=new Map();
-  for(const t of movements.filter(t=>Math.floor(t.date)===day)){const group=groups.get(t.from)??[];group.push(t);groups.set(t.from,group);}
+  for(const t of movementsOn.get(day)){const group=groups.get(t.from)??[];group.push(t);groups.set(t.from,group);}
   let changed=true;
   while(changed){changed=false;
    for(const [origin,list]of groups){
@@ -127,6 +129,7 @@ export function buildAccounts(input,{contractSummaries=false}={}) {
   const receipts = cash.rows.filter(r => r.date < cutoff + 1 && !r.cancelled);
   const movements = transfers.rows.filter(r => r.date < cutoff + 1);
   const funded=invoiceFunding(receipts,movements,input.links);
+  const receiptsByPayment=rowIndex(receipts,r=>r.payment),receiptsByStudent=rowIndex(receipts,r=>r.student);
   const paid = new Map(input.paid.map(r => [r.ct, r]));
   const snapshotMap = new Map(input.snapshots.map(r => [r.ct, r]));
   const byContract = new Map(), from = new Map(), to = new Map(), links = new Map(), events = new Map(), warnings = new Map();
@@ -176,7 +179,7 @@ export function buildAccounts(input,{contractSummaries=false}={}) {
     if (!candidates.length) problems.push('Cọc chưa có liên kết Contract tổng (CT) trong nguồn');
     else if (candidates.length > 1) problems.push('Một mã cọc phân bổ tới nhiều CT; không gán toàn bộ hóa đơn vào một CT');
     else if (!ct) problems.push('CT liên kết chưa có trong PAID_BY_CONTRACT cột A');
-    const document = receipts.find(r => r.payment === record.id && r.student === record.student);
+    const document = receiptsByPayment.get(record.id).find(r => r.student === record.student);
     if (!document) problems.push('Chưa tìm được chứng từ thu duy nhất cho Payment code');
     const list = ct ? events.get(ct) ?? [] : [];
     const contractProblems = [...(ct ? warnings.get(ct) ?? [] : [])];
@@ -194,14 +197,14 @@ export function buildAccounts(input,{contractSummaries=false}={}) {
     if (sourcePaid?.student && sourcePaid.student !== record.student) {const message='CT nhận tiền thuộc học viên khác; cần đối chiếu hồ sơ chuyển nhượng trước khi so CALC của hóa đơn này';problems.push(message);contractProblems.push(message);}
     if (sourcePaid && typeof sourcePaid.ledger === 'number' && Math.abs(net-sourcePaid.ledger)>comparisonAt(record.date))
       {const message='Tổng tính lại khác PAID_BY_CONTRACT; xem các chứng từ bổ sung/chuyển ra';problems.push(message);contractProblems.push(message);}
-    const unlinked = receipts.filter(r => r.student === record.student && !isCT(r.contract) && !(links.get(r.contract)?.length));
+    const unlinked = receiptsByStudent.get(record.student).filter(r => !isCT(r.contract) && !(links.get(r.contract)?.length));
     summaries[record.id] = {
       ct, candidates, origin, net, contribution, otherPayments:contribution === null ? null : net - contribution,
       warnings:uniq(problems), contractWarnings:uniq(contractProblems), events:list.sort((a,b) => a.date-b.date || a.payment.localeCompare(b.payment)),
       paid:sourcePaid, snapshot,
       unallocatedDeposit:dep ? (dep.mappedCash ? 0 : Math.max(0, dep.balance)) : 0,
       unlinkedDeposits:unlinked.map(r => ({payment:r.payment,contract:r.contract,amount:r.amount,date:r.date,refs:r.refs})),
-      cashBefore:receipts.filter(r => r.student === record.student && r.payment !== record.id && r.date < Math.floor(record.date)).reduce((s,r) => s+r.amount,0),
+      cashBefore:receiptsByStudent.get(record.student).filter(r => r.payment !== record.id && r.date < Math.floor(record.date)).reduce((s,r) => s+r.amount,0),
       cutoff,
     };
   }
@@ -213,7 +216,7 @@ export function buildAccounts(input,{contractSummaries=false}={}) {
     const list=[...(events.get(ct)??[])].sort((a,b)=>a.date-b.date||a.payment.localeCompare(b.payment)),net=sum(list.filter(e=>e.invoiceBacked)),problems=[...(warnings.get(ct)??[])];
     if(typeof sourcePaid?.ledger==='number'&&Math.abs(net-sourcePaid.ledger)>comparisonAt(list.at(-1)?.date??cutoff))problems.push('Tổng tính lại khác PAID_BY_CONTRACT; xem các chứng từ bổ sung/chuyển ra');
     contracts[ct]={ct,candidates:[ct],origin:ct,net,contribution:net,otherPayments:0,warnings:uniq(problems),contractWarnings:uniq(problems),events:list,paid:sourcePaid,snapshot:snapshotMap.get(ct),unallocatedDeposit:0,
-      unlinkedDeposits:receipts.filter(r=>r.student===sourcePaid?.student&&!isCT(r.contract)&&!links.get(r.contract)?.length).map(r=>({payment:r.payment,contract:r.contract,amount:r.amount,date:r.date,refs:r.refs})),cashBefore:0,cutoff};
+      unlinkedDeposits:receiptsByStudent.get(sourcePaid?.student).filter(r=>!isCT(r.contract)&&!links.get(r.contract)?.length).map(r=>({payment:r.payment,contract:r.contract,amount:r.amount,date:r.date,refs:r.refs})),cashBefore:0,cutoff};
   }
   return {records:summaries,...(contractSummaries?{contracts}:{}),statistics:{receipts:cash.rows.length, receiptCopies:cash.copies, transfers:transfers.rows.length, transferCopies:transfers.copies,
     resolved:Object.values(summaries).filter(r => r.ct).length, unresolved:Object.values(summaries).filter(r => !r.ct).length}};

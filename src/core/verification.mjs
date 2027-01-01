@@ -1,4 +1,5 @@
 import {discountPolicyMatch} from './promotions.mjs';
+import {savedIndex} from './row-index.mjs';
 const own=(value,key)=>Object.hasOwn(value,key);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const code=/^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,149}$/;
@@ -47,7 +48,7 @@ export function verificationMetadata(data,group,input,packageValue,patches=new M
  const needsLoyalty=loyaltyOffer&&y2027&&policyMatch.period==='y2027'||loyaltyOffer&&q4&&(policyMatch.period==='q4'||policyMatch.period==='october'||/Q4|Quý 4|From 06\/10|2026 October - Promotion/i.test(String(label??'')));
  const missing=(message)=>{pending.push(message);let c=conditions.find(c=>c.id===conditionId);if(!c){c={id:conditionId,messages:[]};conditions.push(c);}c.messages.push(message);};
  let siblingVerified=false,loyaltyVerified=false,courseVerified=false;
- const partner=data.contractGroups.find(g=>g.kind==='contract'&&identifier(g.ct)===identifier(v.partnerContract)),partnerPatch=partner?patches.get(partner.id)??{}:{};
+ const partner=savedIndex(data.contractGroups,'identifier',g=>identifier(g.ct)).get(identifier(v.partnerContract)).find(g=>g.kind==='contract'),partnerPatch=partner?patches.get(partner.id)??{}:{};
  if(split){
   if(v.siblingRelationship!=='yes')missing(v.siblingRelationship==='no'?'Hồ sơ xác nhận không phải hai con ruột; gói sibling chưa đủ điều kiện.':'Xác nhận quan hệ hai con ruột và đính kèm căn cứ.');
   if(!v.partnerContract||!/-CT-/i.test(v.partnerContract)||identifier(v.partnerContract)===identifier(group.ct))missing('Chọn CT đối ứng khác CT đang kiểm tra.');
