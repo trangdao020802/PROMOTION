@@ -1,5 +1,7 @@
 # Nguồn tiền từ Contract nâng cấp
 
+> Từ 01/2027 Promotion không còn tiện ích trình duyệt (cầu nối). Phần đọc trực tiếp từ Hub dưới đây không còn chạy; dữ liệu đã đọc và lưu trước đó vẫn được dùng để tính theo các quy tắc này. Cách lấy dữ liệu hiện nay: [hub-report-program.md](hub-report-program.md).
+
 Cầu nối 1.6.23 đọc liên kết có nhãn **Upgrade from contract** hoặc **Upgraded to contract**, hoặc ID nguồn từ dữ liệu Contract của Hub. Không yêu cầu xuất hiện Moving-in/out và không suy quan hệ từ mã CT, học viên hoặc tên khóa học.
 
 Khi lấy Input hoặc đọc lại chứng từ, bộ đọc dùng phiên Hub và dịch vụ GET đang có để đọc CT nguồn trong nền. Không mở, đổi URL, chuyển hoặc đóng tab. Mã CT, ID, link chi tiết, ngày và chứng từ phải khớp; chỉ đưa các trường tài chính được cho phép về Promotion. Lỗi ở CT nguồn giữ phần đã đọc và còn trong hàng chờ.

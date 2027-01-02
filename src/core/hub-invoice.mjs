@@ -65,7 +65,6 @@ export function mergePaymentInvoice(row,extra){
 export const paymentInvoiceNumber=p=>validateInvoice(p?.invoice)?p.invoice.number:invoiceNumber(p?.invoiceRef);
 export const invoiceReadsComplete=f=>f?.payments?.state==='read'&&f.payments.rows.every(p=>p.complete!==true||p.amount<=0||internalHubPayment(p)||!!paymentInvoiceNumber(p));
 export const HUB_FINANCE_REVISION=4;
-export const financeReadsComplete=f=>f?.financeRevision===HUB_FINANCE_REVISION&&f.movements?.state==='read'&&!upgradeSourceMissing(f)&&invoiceReadsComplete(f);
 export const displayedInvoiceNo=value=>eInvoiceKey(value)?'Chưa đọc số hóa đơn':value||'Chưa có số VAT';
 export const invoiceLabel=p=>paymentInvoiceNumber(p)??invoiceNumber(p?.invoiceNumber)??displayedInvoiceNo(p?.vat??p?.invoiceRef);
 const folded=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[Đđ]/g,'d').toLowerCase();

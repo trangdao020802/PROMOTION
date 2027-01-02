@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {invoiceNumber,eInvoiceKey,projectPaymentInvoice,parseInvoiceText,mergePaymentInvoice,invoiceReadsComplete,displayedInvoiceNo} from '../src/core/hub-invoice.mjs';
 import {projectHubContract,projectContractPayments,validateHubContract,projectHubMovements} from '../src/core/hub-contract.mjs';
-import {projectLearnerPaymentPage,mergeLearnerFinance} from '../src/core/hub-learner-payments.mjs';
+import {projectLearnerPaymentPage,mergeLearnerFinance} from './helpers/hub-learner-payments.mjs';
 import {financeBundle} from '../src/core/hub-finance-bundle.mjs';
 const guid='12345678-1234-4567-89ab-123456789abc';
 const master='QA2610-CT-000910',mid='QA2610-CT-000911',old='QA2506-CT-000912',dep='QA2610-DEP-000913';

@@ -1,5 +1,7 @@
 ## Bản 1.6.20 · CT gốc và link PDF trực tiếp
 
+> Từ 01/2027 Promotion không còn tiện ích trình duyệt (cầu nối). Phần đọc trực tiếp từ Hub dưới đây không còn chạy; dữ liệu đã đọc và lưu trước đó vẫn được dùng để tính theo các quy tắc này. Cách lấy dữ liệu hiện nay: [hub-report-program.md](hub-report-program.md).
+
 CT đã có Payment thu gốc và không có CT/DEP chuyển vào được dừng truy ngược; không hiện ô bắt nhập thêm CT nguồn. Dòng Moving-out (kể cả loại 8 trong API) không còn là Payment thu. Bộ đọc tách từng bảng/đầu mục, xử lý cột gộp và lấy mã E-Invoice từ đúng ô, link PDF hoặc lệnh in.
 
 Đọc trực tiếp `https://hub24.apollo.vn:7777/Downloads/EInvoice/<EInvoiceFKey>.pdf` trong nền trước. Luồng đọc từ DOM cũng đọc PDF, không cần CenterId/controller. Nếu đường dẫn trực tiếp chưa trả PDF, luồng API giữ cách dùng PrintEInvoice khi có ngữ cảnh hợp lệ. E-Invoice trong hồ sơ là link PDF có thể mở thủ công.

@@ -1,6 +1,10 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {hubDocumentCode} from '../core/hub-document.mjs';
-import {readContractAmounts,AMOUNTS_BRIDGE_VERSION} from './hub-contract-amounts-bridge.mjs';
+import {amountsFromTable,filterContractAmounts,contractAmountsReadable} from '../core/hub-contract-amounts.mjs';
+import {flattenHeaders} from '../core/hub-report-rules.mjs';
+import {hubListFile,hubListMonths,LIST_LIMIT,listProgramLink} from '../core/hub-program.mjs';
+import {readHubPage,useHubFolder} from './hub-folder.ts';
+import {HubFolderLine,HubProgramButton} from './HubProgram.tsx';
 
 // Paid amounts of the filtered students, read from Hub's Contract list and
 // compared with the collected/allocated total Promotion computes per CT.
@@ -14,6 +18,17 @@ function load(datasetId:string){
 }
 function store(datasetId:string,value:any){
  try{globalThis.localStorage?.setItem(storageKey(datasetId),JSON.stringify({rows:[...value.rows],reads:value.reads,capturedAt:value.capturedAt}));}catch{}
+}
+// Amounts on a saved Contract list page: the table that names most contracts.
+export function savedListAmounts(tables:any[]){
+ let best:any=null;
+ for(const rows of tables??[]){
+  const at=rows.findIndex((r:any)=>r.section==='head'),head=at>=0?rows.filter((r:any)=>r.section==='head').slice(0,8):rows.slice(0,1),body=rows.filter((r:any)=>r.section==='body'&&!head.includes(r));
+  let headers;try{headers=flattenHeaders(head.map((r:any)=>r.cells));}catch{continue;}
+  const found=filterContractAmounts(amountsFromTable({headers,rows:body.map((r:any)=>r.cells.map((c:any)=>c.text))}));
+  if(found&&found.rows.length>(best?.rows.length??0))best=found;
+ }
+ return best;
 }
 // One line per CT of the filtered list: Promotion's student and collected total.
 export function paidRecords(rows:any[]){
@@ -47,28 +62,28 @@ export function paidCSV(records:any[],hub:Map<string,any>){
  return '﻿'+[head,...lines].map(l=>l.map(csvCell).join(',')).join('\r\n');
 }
 export default function HubPaidAmounts({rows=[],datasetId='',disabled=false}:any){
- const [hub,setHub]=useState<any>(()=>load(datasetId)),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('');
- const controller=useRef<AbortController|null>(null);
- useEffect(()=>{controller.current?.abort();setHub(load(datasetId));setMessage('');setError('');},[datasetId]);
- useEffect(()=>()=>controller.current?.abort(),[]);
+ const [hub,setHub]=useState<any>(()=>load(datasetId)),[message,setMessage]=useState(''),[error,setError]=useState(''),[received,setReceived]=useState<Set<string>>(()=>new Set());
+ // Two lists may arrive before the page draws again.
+ const latest=useRef(hub);latest.current=hub;
+ useEffect(()=>{setHub(load(datasetId));setMessage('');setError('');setReceived(new Set());},[datasetId]);
  const records=useMemo(()=>paidRecords(rows),[rows]);
  const hubRows:Map<string,any>=hub?.rows??new Map();
  const summary=useMemo(()=>paidSummary(records,hubRows),[records,hubRows]);
- const codes=records.filter(r=>r.contract).map(r=>r.ct);
- const read=async()=>{
-  if(busy||disabled||!codes.length)return;
-  const task=new AbortController();controller.current=task;setBusy(true);setError('');setMessage('Đang kết nối cầu nối Hub…');
+ const codes=records.filter(r=>r.contract).map(r=>r.ct),{lists}=useMemo(()=>hubListMonths(codes,received),[codes.join('|'),received]),next=lists.slice(0,LIST_LIMIT);
+ const take=async(file:File)=>{
+  const list=hubListFile(file.name)!;
   try{
-   const result=await readContractAmounts(codes,{signal:task.signal,onProgress:m=>{if(controller.current===task)setMessage(m);}});
-   if(controller.current!==task)return;
-   const merged={rows:new Map([...(hub?.rows??new Map()),...result.rows]),reads:result.reads,capturedAt:result.capturedAt};
-   setHub(merged);store(datasetId,merged);
-   const found=codes.filter(ct=>result.rows.has(ct)).length;
-   setMessage(found?`Đã đọc ${found}/${codes.length} CT từ danh sách CT trên Hub.`:'Hub chưa trả số tiền đã đóng cho CT nào trong danh sách đang lọc.');
-  }catch(e:any){
-   if(controller.current===task){setMessage('');setError(e.code==='cancelled'?'Đã dừng đọc Hub. Số đã đọc trước đó được giữ.':e.message||'Chưa đọc được danh sách CT trên Hub.');}
-  }finally{if(controller.current===task){controller.current=null;setBusy(false);}}
+   const amounts=savedListAmounts((await readHubPage(file)).tables),readable=contractAmountsReadable(amounts),wanted=new Set(codes),found=readable?amounts.rows.filter((r:any)=>wanted.has(r.ct)):[];
+   const field=!readable?'':amounts.derived?amounts.fields.total+' − '+amounts.fields.remaining:amounts.fields.paid;
+   const merged={
+    rows:new Map([...(latest.current?.rows??new Map()),...found.map((r:any)=>[r.ct,{...r,month:list.month,field,source:'table'}] as const)]),
+    reads:[...(latest.current?.reads??[]).filter((r:any)=>r.month!==list.month),{month:list.month,requested:lists.find(l=>l.key===list.key)?.codes.length??0,found:found.length,readable,field,source:'table',headers:amounts?.headers??[],numericKeys:[],listed:amounts?.count??0}],
+    capturedAt:new Date(file.lastModified).toISOString()};
+   latest.current=merged;setHub(merged);store(datasetId,merged);setReceived(old=>new Set(old).add(list.key));setError('');
+   setMessage('Đã nhận danh sách Contract '+monthLabel(list.month)+': '+found.length+' CT đang lọc có số đã đóng.');return true;
+  }catch(e:any){setError(e.message||'Chưa đọc được danh sách CT trên Hub.');return false;}
  };
+ const folder=useHubFolder({locked:disabled||!datasetId,wants:name=>hubListFile(name)?.kind==='contract',take});
  const download=()=>{
   const blob=new Blob([paidCSV(records,hubRows)],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='da-dong-theo-hub.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -77,15 +92,12 @@ export default function HubPaidAmounts({rows=[],datasetId='',disabled=false}:any
  const fields=[...new Set((hub?.reads??[]).filter((r:any)=>r.readable).map((r:any)=>r.field))];
  const {list,total}=summary,difference=total.paid-total.collected;
  return <section className="hub-input-panel hub-paid-panel" aria-label="Số tiền đã đóng theo Hub">
-  <div className="hub-input-heading"><div><h3>Đã đóng theo Hub · Contract list</h3><p>Đọc số tiền đã đóng của từng CT tổng trên trang danh sách CT của Hub (/contract/list), theo tháng của mã CT, cho các hồ sơ đang lọc. Chỉ đọc, không sửa dữ liệu Hub. Cần cầu nối {AMOUNTS_BRIDGE_VERSION}.</p></div>
-   <div className="hub-paid-actions">
-    <button type="button" className="primary-button" disabled={disabled||busy||!codes.length} onClick={()=>void read()}>{busy?'Đang đọc Hub…':hub?'Đọc lại từ Hub':'Đọc số đã đóng từ Hub'}</button>
-    {busy&&<button type="button" className="quiet-button" onClick={()=>controller.current?.abort()}>Dừng</button>}
-   </div>
-  </div>
+  <div className="hub-input-heading"><div><h3>Đã đóng theo Hub · Contract list</h3><p>So số tiền đã đóng của từng CT tổng đang lọc với danh sách Contract trên Hub, theo tháng của mã CT. Chỉ đọc, không sửa dữ liệu Hub.</p></div></div>
+  <HubProgramButton link={listProgramLink(next)} disabled={disabled}>{next.length?(hub?'Lấy lại ':'Lấy ')+'số đã đóng · '+next.length+(lists.length>next.length?'/'+lists.length:'')+' danh sách':'Không có CT trong danh sách đang lọc'}</HubProgramButton>
+  <HubFolderLine folder={folder}/>
   {message&&<p className="hub-input-message" role="status">{message}</p>}
   {error&&<div className="verification-error" role="alert"><p>{error}</p></div>}
-  {unreadable.map((r:any)=><p key={r.month+'|'+r.requested} className="hub-paid-warning">{r.error?`Tháng ${monthLabel(r.month)}: ${r.error}`:`Tháng ${monthLabel(r.month)}: Hub trả ${r.listed} dòng nhưng chưa nhận ra cột đã đóng.${r.numericKeys?.length?' Trường số của Hub: '+r.numericKeys.join(', ')+'.':''}${r.headers?.length?' Cột bảng: '+r.headers.join(', ')+'.':''} Gửi dòng này để chỉnh đúng cột.`}</p>)}
+  {unreadable.map((r:any)=><p key={r.month+'|'+r.requested} className="hub-paid-warning">{r.error?`Tháng ${monthLabel(r.month)}: ${r.error}`:`Tháng ${monthLabel(r.month)}: Hub trả ${r.listed} dòng nhưng chưa nhận ra cột đã đóng.${r.headers?.length?' Cột bảng: '+r.headers.join(', ')+'.':''} Gửi dòng này để chỉnh đúng cột.`}</p>)}
   {hub&&records.length>0&&<>
    <div className="hub-paid-summary">
     <div><span>Học viên · CT</span><strong>{total.students} · {total.cts}</strong></div>

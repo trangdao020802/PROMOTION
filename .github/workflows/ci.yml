@@ -17,3 +17,24 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+  # The report program on a real Windows desktop, against a made-up Hub.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Program logic in Windows PowerShell 5.1
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\helpers\hub-desktop-logic.ps1 reference\desktop\promotion-lay-bao-cao.ps1
+      - name: Set-up, link, browser and save dialog
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\windows\end-to-end.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-screens
+          path: ${{ runner.temp }}/hub-test/shots
+          if-no-files-found: ignore

@@ -6,7 +6,7 @@ import {policyData} from '../scripts/policy-data.mjs';
 import {parseDate} from '../src/core/source-parser.mjs';
 import {attachHubFunding} from '../src/core/hub-proven-funding.mjs';
 import {projectHubContract,projectContractPayments,projectHubMovements} from '../src/core/hub-contract.mjs';
-import {projectLearnerPaymentPage,mergeLearnerFinance} from '../src/core/hub-learner-payments.mjs';
+import {projectLearnerPaymentPage,mergeLearnerFinance} from './helpers/hub-learner-payments.mjs';
 import {childFactKey} from '../src/core/child-hub-evidence.mjs';
 import {paymentAllocations,paymentLedger} from '../src/core/payment-allocations.mjs';
 import {hubPaymentPaid} from '../src/core/hub-payment-kind.mjs';

@@ -13,7 +13,7 @@ const list=(x,max=500)=>{if(typeof x==='string'&&x.length<=1e6){try{x=JSON.parse
 const single=(rows,fn)=>{const found=rows?.filter(fn)??[];return found.length===1?found[0]:null;};
 const fail=code=>{throw Object.assign(Error(code),{policyCode:code});};
 
-// Only lookup parameters enter the bridge. Neither the whole contract nor its
+// Only lookup parameters are kept. Neither the whole contract nor its
 // saved financial totals, personal fields, authentication or Angular models do.
 export function hubPolicyRequest(detail,info=null){
  if(!plain(detail)||!id(detail.ContractId)||!name(detail.ContractNo))return null;
@@ -77,7 +77,6 @@ export function policyMatchesInputs(v,cells,context={}){
  if(typeof context.method==='string'&&context.method.trim()&&/installment/i.test(context.method)!==v.context.installment)return false;
  return true;
 }
-export function hubPolicyMissing(row){if(!policyMatchesInputs(row?.hubPolicy,row?.cells??{},row?.context??{}))return true;const calculated=calculateHubPolicy(row.hubPolicy,row.cells,row.context??{});return !!calculated?.error;}
 export function hubPolicyRevision(v){if(!validateHubPolicy(v))return '';let n=2166136261;for(const c of JSON.stringify({...v,capturedAt:null}))n=Math.imul(n^c.charCodeAt(0),16777619);return 'hub-'+(n>>>0).toString(16);}
 export const roundHubMoney=x=>Math.round(x/1000)*1000;
 export function policyVoucher(v,code){return validateHubPolicy(v)&&v.voucher?.code===String(code??'').trim().toUpperCase()?v.voucher:null;}

@@ -20,11 +20,11 @@ function TraceEvidence({refs=[]}:{refs?:any[]}){
  return <details className="moving-evidence"><summary>{refs.length} căn cứ nguồn</summary>{refs.map((ref,i)=><p key={i}><strong>{ref.file}</strong><br/>{ref.sheet} · dòng {ref.rows?.join(', ')??ref.row}</p>)}</details>;
 }
 // Asks the drawer's "Liên kết CT / DEP trên Hub" section to open this CT/DEP,
-// where its link is found and its Payment Info and invoices are read.
+// where its link is found and its saved Payment Info and invoices are shown.
 export const openHubDocument=(ct:string)=>window.dispatchEvent(new CustomEvent('promotion:open-hub-document',{detail:{ct}}));
 const originHelp=(r:any)=>r.origin?<span className="ledger-origin">
- {r.origin.reasons.length?r.origin.reasons.map((x:string)=><small key={x}>{x}</small>):<small>Chưa có hóa đơn gốc của {r.origin.ct} trong dữ liệu: chưa đọc Payment Info của CT này trên Hub, hoặc PaymentList tháng đó chưa được nạp.</small>}
- <button type="button" className="ledger-origin-open" title={'Mở '+r.origin.ct+' trong Liên kết CT / DEP trên Hub để đọc Payment Info và hóa đơn'} onClick={e=>{e.stopPropagation();openHubDocument(r.origin.ct);}}>Đọc hóa đơn gốc</button>
+ {r.origin.reasons.length?r.origin.reasons.map((x:string)=><small key={x}>{x}</small>):<small>Chưa có hóa đơn gốc của {r.origin.ct} trong dữ liệu: PaymentList của tháng có hóa đơn chưa được nạp vào bộ nguồn.</small>}
+ <button type="button" className="ledger-origin-open" title={'Mở '+r.origin.ct+' trong Liên kết CT / DEP trên Hub để đối chiếu Payment Info và hóa đơn'} onClick={e=>{e.stopPropagation();openHubDocument(r.origin.ct);}}>Mở CT / DEP gốc</button>
 </span>:null;
 export default function PaymentInfo({row,doc,SourceRefs,date,money}:any){
  const data=paymentAllocations(row),ledger=paymentLedger(row,data),total=String(row.cells.contractTotal??'');

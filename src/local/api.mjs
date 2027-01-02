@@ -1,7 +1,7 @@
 import {sourceDownload} from '../core/table-exports.mjs';
 import {courseMemories,courseMemory,calculationMemories} from './contract-memory.mjs';
-import {sourceKey,progressNote} from '../core/contract-memory.mjs';
-import {get,all,put,versioned,activatePolicy} from './db.mjs';
+import {sourceKey} from '../core/contract-memory.mjs';
+import {get,all,put,versioned,fillEach,activatePolicy} from './db.mjs';
 import {buildModel,identity} from './model.mjs';
 import {validateBundle} from '../core/source-parser.mjs';
 import {reusableSources,selectReusableSources} from '../core/source-composition.mjs';
@@ -13,7 +13,6 @@ import {validateReviews} from '../core/reviews.mjs';
 import {assetPath} from './paths.mjs';
 import {resolveCourseInfo} from '../core/course-info.mjs';
 import {coursePayload,COURSE_FIELDS} from '../core/hub-course.mjs';
-import {validInputTargets,newInputRun,completeInputRun} from '../core/hub-input-progress.mjs';
 import {buildPriceCatalogue,policyRuleCatalogue,hubPriceCatalogue} from '../core/price-catalog.mjs';
 import {POLICY_SCHEMA,normalizePolicyRow,validatePolicyRows,stagePolicyUpdate,mergePolicyPack} from '../core/policy-pack.mjs';
 import {childFactInput,childFactKey,mergeChildFinancialFact} from '../core/child-hub-evidence.mjs';
@@ -21,7 +20,7 @@ import {ctCode,ancestryKey,knownFinanceDocuments,upstreamCandidates} from '../co
 import {attachHubFunding} from '../core/hub-proven-funding.mjs';
 import {validateHubContract} from '../core/hub-contract.mjs';
 import {financeBundle} from '../core/hub-finance-bundle.mjs';
-import {hubDocumentId} from '../core/hub-document.mjs';
+import {hubDocumentCode,hubDocumentId} from '../core/hub-document.mjs';
 import {upgradeEdges} from '../core/hub-upgrade.mjs';
 import {groupsByContract} from '../core/row-index.mjs';
 let policies;
@@ -227,30 +226,20 @@ export async function localFetch(input,options={}){
   if(path==='/api/hub-links'&&method==='GET'){
    const links=await all('links'),ct=url.searchParams.get('ct');return response({link:ct?links.find(l=>l.ct===ct)||null:null,links:ct?links.filter(l=>l.ct===ct):links});
   }
+  if(path==='/api/hub-links'&&method==='POST'){
+   // Links read from a saved Hub page: only codes without a link are filled.
+   const links=Array.isArray(body.links)?body.links:[],wanted=new Map();
+   for(const {ct,url:href} of links){const code=hubDocumentCode(ct);if(!code||!validHubURL(href,code))throw fail('Trang Hub có link chi tiết không hợp lệ; chưa gắn link nào.');wanted.set(code,href);}
+   const conflicts=[];let existing=0;
+   const saved=await fillEach('links',[...wanted.keys()],(ct,old)=>{
+    if(old?.url){if(hubDocumentId(old.url,ct)===hubDocumentId(wanted.get(ct),ct))existing++;else conflicts.push(ct);return null;}
+    return {ct,url:wanted.get(ct),source:'hub-list'};
+   });
+   return response({saved,existing,conflicts});
+  }
   if(path==='/api/hub-links'&&method==='PATCH'){
    const ct=String(body.ct||'').trim().toUpperCase();if(!/^[A-Z0-9]+-(?:CT|DEP)-\d{4,20}$/.test(ct)||!validHubURL(body.url,ct))throw fail('Dán đúng URL chi tiết Contract/Deposit trên https://hub24.apollo.vn:7777.');
    const saved=await versioned('links',ct,body.version||0,()=>({ct,url:body.url,source:body.source||'manual'}));return response({link:saved,...saved});
-  }
-  if(path==='/api/hub-input-progress'&&method==='GET'){
-   const dataset=await currentDataset(url.searchParams.get('dataset'));if(!dataset)throw fail('Cần mở bộ nguồn trước khi lấy Input.');
-   return response({run:await get('settings','hub-input-run:'+dataset.id)||null});
-  }
-  if(path==='/api/hub-input-progress'&&method==='PATCH'){
-   const dataset=await currentDataset(body.datasetId);if(!dataset)throw fail('Cần mở bộ nguồn trước khi lưu tiến độ.');const key='hub-input-run:'+dataset.id,old=await get('settings',key);
-   if(body.operation==='start'){
-    if(typeof body.refresh!=='boolean'||!validInputTargets(body.targets))throw fail('Lượt đọc Input không hợp lệ.');
-    const model=await datasetIndex(dataset.id);if(body.targets.some(t=>!model.students.has(t.ct+'|'+t.student)))throw fail('Có CT / học viên không thuộc bộ nguồn đang mở.');
-    const next=newInputRun(old,body.targets,body.refresh,id(),!!body.reset),saved=await versioned('settings',key,body.version||0,()=>next);return response({run:saved});
-   }
-   if(body.operation==='status'){
-    if(!old||old.runId!==body.runId)throw fail('Lượt đọc đã thay đổi.',409);const note=progressNote(body.note,old);if(!note)throw fail('Trạng thái lượt đọc không hợp lệ.');const saved=await versioned('settings',key,body.version||0,()=>({...old,note}));return response({run:saved});
-   }
-   if(body.operation==='complete'){
-    if(!old||old.runId!==body.runId)throw fail('Lượt đọc đã thay đổi; bấm tiếp tục để tải tiến độ mới.',409);
-    const source=await courseMemory(body.ct,body.student);if(!source||source.version!==body.sourceVersion)throw fail('Cần lưu nguồn Input của CT trước khi lưu tiến độ.');
-    const result=completeInputRun(old,body.ct,body.student,source),saved=await versioned('settings',key,body.version||0,()=>result.run);return response({run:saved,complete:result.complete,missing:result.missing});
-   }
-   throw fail('Thao tác lưu tiến độ không hợp lệ.');
   }
   if(path==='/api/course-sources'&&method==='PATCH'){
    const {model,group}=await recordFor(body.datasetId,'CT::'+body.payload?.ct,{allowSource:true});const payload=body.payload;

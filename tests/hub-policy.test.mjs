@@ -1,8 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {hubFixture} from './helpers/hub-policy-fixture.mjs';
 import {hubPolicyRequest,projectHubPolicy,validateHubPolicy,calculateHubPolicy,readHubPolicy,hubPolicyRevision,policyMatchesInputs} from '../src/core/hub-policy.mjs';
-import {coursePayload,contractInputPlan} from '../src/core/hub-course.mjs';
-import {inputTargets,completeInputRun,newInputRun} from '../src/core/hub-input-progress.mjs';
+import {coursePayload} from '../src/core/hub-course.mjs';
 test('typed Hub lookup binds IDs and scope; saved contract totals and personal fields never become a price',()=>{
  const f=hubFixture();assert.ok(validateHubPolicy(f.policy));assert.equal(f.policy.product.unitPrice,3225000);assert.equal(JSON.stringify(f.policy).includes('PRIVATE'),false);
  const r=calculateHubPolicy(f.policy,f.cells,f.context);assert.equal(r.gross,38700000);assert.equal(r.discount,3870000);assert.equal(r.extraHours,12.5);assert.equal(r.totalHours,163);
@@ -70,10 +69,4 @@ test('voucher lookup reads original type and cap by code and never trusts the sa
  assert.equal(result.policy.voucher.maximum,1000000);assert.equal(result.policy.context.giftCodeTypeId,7);assert.equal(JSON.stringify(result).includes('PRIVATE-NEVER-COPY'),false);assert.deepEqual(calls,[{code:'QA-CODE',centerId:1,kidId:41}]);
  const r=calculateHubPolicy(result.policy,{...f.cells,K:'QA-CODE'},f.context,{type:'amount',amount:1000000,maximum:null});assert.equal(r.discount,3870000);assert.equal(r.giftcode,1000000);
  assert.match(calculateHubPolicy(result.policy,{...f.cells,K:'QA-CODE'},f.context,{type:'amount',amount:2000000}).error,/KHÁC CẤU HÌNH/);
-});
-test('all five source inputs still require a rule snapshot when the automatic policy lookup was requested',()=>{
- const f=hubFixture(),row={kind:'contract',ct:f.detail.ContractNo,cells:{...f.cells,F:'QA-INPUTS'}};
- const targets=inputTargets([row],false,{policy:true}),run=newInputRun(null,targets,false,'qa-run');const source={ct:row.ct,student:'QA-INPUTS',giftcode:'0',discount:f.cells.L};
- assert.deepEqual(completeInputRun(run,row.ct,'QA-INPUTS',source).missing,['hubPolicy']);assert.equal(completeInputRun(run,row.ct,'QA-INPUTS',{...source,hubPolicy:f.policy}).complete,true);
- assert.equal(contractInputPlan([row],{needsPolicy:()=>true}).length,1);
 });

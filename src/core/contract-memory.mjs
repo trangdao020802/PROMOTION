@@ -32,10 +32,3 @@ export async function calculationSignature(data,row,patches={},partners=editsByP
 }
 export async function validSnapshot(snapshot,data,row,patches,partners){return !!snapshot&&snapshot.schema==='contract-snapshot/v1'&&snapshot.id===snapshotKey(data.dataset?.id??data.hash,row)&&snapshot.ct===String(row.ct||row.cells?.contractTotal||row.paymentCode)&&snapshot.student===String(row.cells?.F)&&snapshot.row?.id===row.id&&String(snapshot.row.cells?.F)===String(row.cells?.F)&&snapshot.signature===await calculationSignature(data,row,patches,partners);}
 export async function makeSnapshot(data,row,patches,partners){return {id:snapshotKey(data.dataset?.id??data.hash,row),schema:'contract-snapshot/v1',ct:String(row.ct||row.cells?.contractTotal||row.paymentCode),student:String(row.cells?.F),studentName:String(row.cells?.G??''),center:String(row.cells?.B??''),signature:await calculationSignature(data,row,patches,partners),row,updatedAt:new Date().toISOString()};}
-export function progressNote(value,run){
- if(!value||!['running','paused','complete','error'].includes(value.state)||typeof value.message!=='string'||value.message.length>1200||value.ct&&(!run.targets.some(t=>t.ct===value.ct&&t.student===value.student)))return null;
- return {state:value.state,message:value.message,ct:value.ct??null,student:value.student??null,studentName:String(value.studentName??'').slice(0,200),index:Number.isSafeInteger(value.index)?value.index:null,total:run.targets.length,updatedAt:new Date().toISOString()};
-}
-export const progressStorageKey=dataset=>'promotion-input-progress:'+String(dataset);
-export function rememberProgress(dataset,note){try{globalThis.localStorage?.setItem(progressStorageKey(dataset),JSON.stringify(note));}catch{}}
-export function recalledProgress(dataset){try{return JSON.parse(globalThis.localStorage?.getItem(progressStorageKey(dataset))||'null');}catch{return null;}}

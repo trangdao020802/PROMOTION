@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {contractRoot,projectHubContract,projectContractPayments,validateHubContract} from '../src/core/hub-contract.mjs';
-import {projectContractDetail,parseContractDetailProjection} from '../src/core/hub-course-network.mjs';
+import {projectContractDetail,parseContractDetailProjection} from './helpers/hub-course-network.mjs';
 import {resolveCourseInfo} from '../src/core/course-info.mjs';
-import {inputTargets,newInputRun,completeInputRun} from '../src/core/hub-input-progress.mjs';
 const expected={ct:'QA2610-CT-000004',student:'QA-FACTS',url:'https://hub24.apollo.vn:7777/contract/detail/12345'};
 const api='https://hub24.apollo.vn:7777/api/Contract/GetContractDetail?contractId=12345&userRoleId=41';
 const root=()=>({ContractId:12345,ContractNo:expected.ct,StudentCode:expected.student,ListCourseInfo:[{PriceName:'ATLS - New Price 2026 - Layer 1',HourWeekName:'3 hrs/week',ProductPackageName:'18 months'}],GiftCodeId:null,GiftCode:null,ListDiscount:[{GroupDiscountId:301,GroupDiscountName:'2026 October - Promotion Discount',GroupDiscountTypeId:1,DiscountName:'18 months',PercentDiscount:15,AmountDiscount:0,GiftMonths:0},{GroupDiscountId:303,GroupDiscountName:'2026 October - Promotion Month',GroupDiscountTypeId:3,DiscountName:'18 months',PercentDiscount:0,AmountDiscount:0,GiftMonths:2}],ListPayment:[],Phone:'PRIVATE',Address:'PRIVATE',Token:'PRIVATE'});
@@ -34,14 +33,7 @@ test('payment API rows are scoped, projected and deduplicated without banking or
 });
 test('an empty ListPayment placeholder is pending until the separate payment query actually completes',()=>{
  const facts=projectHubContract(root());assert.equal(facts.payments.state,'pending');
- const row={kind:'contract',ct:expected.ct,cells:{F:expected.student,H:'ATLS',I:'3 hrs/week',J:'18 months',K:'0',L:'Offer'}};
- const run=newInputRun(null,inputTargets([row],true,{facts:true}),true,'qa-lists');
- const source={...expected,courseFee:'ATLS',hoursPerWeek:'3 hrs/week',package:'18 months',giftcode:'0',discount:'Offer',hubContract:facts};
- assert.deepEqual(completeInputRun(run,expected.ct,expected.student,source).missing,['payments']);
- source.hubContract=projectHubContract(root(),{payments:[],paymentState:'read'});
- assert.equal(completeInputRun(run,expected.ct,expected.student,source).complete,true); // no Hub policy is required
- source.discount=null;assert.deepEqual(completeInputRun(run,expected.ct,expected.student,source).missing,['discount']);
- source.discount='Previously saved offer';source.lastReadMissing=['discount'];assert.deepEqual(completeInputRun(run,expected.ct,expected.student,source).missing,['discount']);
+ assert.equal(projectHubContract(root(),{payments:[],paymentState:'read'}).payments.state,'read');
 });
 test('offer order/case differences do not blank the field; a different fresh CT offer stays visible with a conflict',()=>{
  const a='2026 October - Promotion Discount - 18 months',b='2026 October - Promotion Month - 18 months';
