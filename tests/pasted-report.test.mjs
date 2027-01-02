@@ -53,6 +53,15 @@ test('an incomplete, mixed or foreign table is refused with the reason',()=>{
  refuse([table(PAY,[pay(1)]),table(PAY,[pay(2)])],/nhiều bảng/);
 });
 
+test('a copy whose cells Hub does not let be selected says to save the page instead',()=>{
+ const bare=Array.from({length:41},()=>({section:'body',cells:[]}));
+ assert.throws(()=>read([bare,bare],{outside:'Showing 1 to 40 of 40 entries'}),/Hub không cho sao chép.*Ctrl\+S/);
+ assert.throws(()=>read([[row(['','']),row(['',''])]]),/Hub không cho sao chép/);
+ // A table with text is judged by its columns, as before; the filter form of the page does not count.
+ assert.throws(()=>read([table(['Name','Phone'],[['a','b']]),[row([''])]]),/không phải/);
+ assert.equal(read([bare,table(PAY,[pay(1)])]).total,1);
+});
+
 test('an explicit empty Hub report is kept for the chosen month',()=>{
  const r=read([[row(PAY,'head'),row([{text:'No data available in table',colSpan:6}])]]);
  assert.deepEqual([r.report,r.month,r.total,r.monthAssumed],['payment','2026-12',0,false]);

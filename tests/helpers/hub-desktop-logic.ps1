@@ -25,12 +25,13 @@ $none='<html><body><table><tr><th>Payment code</th><th>VAT Invoice No.</th></tr>
 Check 'empty' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url $none)) $item).State -eq 'empty')
 Check 'header only = loading' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url (Table 0 -1))) $item).State -eq 'loading')
 # simulated run: $copies are the successive copies, $titles/$fronts the state at each look
-function Run($script:copies,$script:titles=@('Hub24 - Chrome'),$script:fronts=@('')){
- $script:t=[datetime]'2026-12-30T08:00:00';$script:said=@();$script:opened=0;$script:asked=0;$script:n=0;$script:k=0;$script:tabs=0;$script:f6=0;$script:f=0
+function Run($script:copies,$script:titles=@('Hub24 - Chrome'),$script:fronts=@(''),$script:pages=@($null)){
+ $script:t=[datetime]'2026-12-30T08:00:00';$script:said=@();$script:opened=0;$script:asked=0;$script:n=0;$script:k=0;$script:tabs=0;$script:f6=0;$script:f=0;$script:saves=0
  $p=@{Say={param($x)$script:said+=$x};Log={param($x)};Ask={param($x)$script:asked++;$script:t=$script:t.AddSeconds(40)};Now={$script:t};Sleep={param($s)$script:t=$script:t.AddSeconds($s)};Open={param($u)$script:opened++}
   Title={$x=$script:titles[[Math]::Min($script:k,$script:titles.Count-1)];$script:k++;return $x}
   Front={$x=$script:fronts[[Math]::Min($script:f,$script:fronts.Count-1)];$script:f++;return $x}
   Nudge={param($bar)if($bar){$script:f6++}else{$script:tabs++}}
+  Page={$x=$script:pages[[Math]::Min($script:saves,$script:pages.Count-1)];$script:saves++;$script:t=$script:t.AddSeconds(4);if($null -eq $x){return [pscustomobject]@{Copy=$null;Why='trình duyệt không mở hộp lưu trang'}};return [pscustomobject]@{Copy=(ConvertFrom-SavedPage ([Text.Encoding]::UTF8.GetBytes($x)));Why=''}}
   Copy={param($wait)$c=$script:copies[[Math]::Min($script:n,$script:copies.Count-1)];$script:n++;if($null -eq $c){$script:t=$script:t.AddSeconds($wait);return $null};$script:t=$script:t.AddSeconds(2);if($c -is [string]){return ConvertFrom-CfHtml (Cf $item.Url $c)};return $c}}
  $r=Wait-HubReport $item $p;$script:took=($script:t-[datetime]'2026-12-30T08:00:00').TotalSeconds;return $r
 }
@@ -52,6 +53,25 @@ $r=Run @($login,(Table 3 3));Check 'login asks once and reopens' ($r.Ok -and $sc
 $r=Run @((Table 3 3)) @('Hub24') @('busy','busy','');Check 'waits while the user is typing or elsewhere' ($r.Ok -and $script:n -eq 1 -and $script:f -eq 3)
 $r=Run @((Table 3 3)) @($null,'Hub24');Check 'a closed window is reopened' ($r.Ok -and $script:opened -eq 2)
 $r=Run @((Table 3 3)) @($null);Check 'but not for ever' (-not $r.Ok -and $script:opened -eq 3)
+# Hub page whose cells cannot be selected: the copy keeps the rows but no cell (log of 02/01/2027).
+function Blocked($n,$total){"<html><body><!--StartFragment--><label>Invoice date</label><table><thead><tr></tr></thead><tbody>"+('<tr></tr>'*$n)+"</tbody></table>"+$(if($total -ge 0){"<div>Showing 1 to $n of $total entries</div>"})+"<!--EndFragment--></body></html>"}
+function Saved($body,$url=$item.Url){"<!DOCTYPE html>`n<!-- saved from url=(0099)$url -->`n<html><head><meta charset=`"UTF-8`"><title>Payment List</title><script>var t='QA2612-PAY-9'</script></head><body class=`"x`"><form action=`"/a`"><input type=`"hidden`" name=`"__token`" value=`"SECRET`"></form>$body<script>var s='SECRET'</script></body></html>"}
+$s=Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url (Blocked 62 40))) $item;Check 'rows without any cell text are a copy block, not a page still loading' ($s.State -eq 'blocked' -and $s.Rows -eq 63 -and $s.Total -eq 40)
+$s=Get-CopyState (ConvertFrom-SavedPage ([Text.Encoding]::UTF8.GetBytes((Saved (Table 3 3))))) $item;Check 'a saved page has its columns and rows' ($s.State -eq 'ready' -and $s.Total -eq 3 -and $s.Rows -eq 4 -and $s.Note -match 'Payment code')
+Check 'a saved page keeps no scripts, hidden fields or attributes' ($s.Html -notmatch 'SECRET|PAY-9|<input|<script|class=|style=' -and $s.Html.Contains('Học viên 3'))
+Check 'merged cells of a saved page are kept' ((Get-CopyState (ConvertFrom-SavedPage ([Text.Encoding]::UTF8.GetBytes((Saved '<table><tr><th class="a" colspan="2" data-x="1">Payment code</th></tr></table>')))) $item).Html.Contains('<th colspan="2">Payment code</th>'))
+Check 'a saved page of another month is refused' ((Get-CopyState (ConvertFrom-SavedPage ([Text.Encoding]::UTF8.GetBytes((Saved (Table 3 3) $item.Url.Replace('2026-12','2026-11'))))) $item).State -eq 'other')
+$r=Run @((Blocked 40 40)) @('Hub24') @('') @((Saved (Table 40 40)));Check 'a table that cannot be copied is taken from the saved page within half a minute' ($r.Ok -and $r.Total -eq 40 -and $r.Rows -eq 41 -and $script:saves -eq 1 -and $script:took -lt 30)
+$r=Run @((Blocked 7 -1)) @('Hub24') @('') @((Saved (Table 7 -1)));Check 'also when Hub states no total, once the rows stop changing' ($r.Ok -and $r.Rows -eq 8 -and $script:saves -eq 1 -and $script:n -ge 3 -and $script:took -lt 40)
+$r=Run @((Blocked 50 1500)) @('Hub24') @('') @((Saved (Table 50 1500)));Check 'part of a report is not saved from the page either' (-not $r.Ok -and $r.Why -match '1500')
+$r=Run @((Blocked 1 -1)) @('Hub24') @('') @((Saved $none));Check 'an empty report read from the page also waits a minute' ($r.Ok -and $r.Empty -and $script:took -ge 60 -and $script:took -lt 150)
+$r=Run @((Blocked 7 -1)) @('Hub24') @('') @($null);Check 'stops in three minutes when the page cannot be saved, and says why' (-not $r.Ok -and $script:saves -eq 3 -and $script:took -lt 180 -and $r.Why -match 'hộp lưu trang')
+$r=Run @((Blocked 7 -1)) @('Hub24') @('') @($null,(Saved (Table 7 -1)));Check 'a failed save is tried again' ($r.Ok -and $script:saves -eq 2)
+$r=Run @((Blocked 7 -1)) @('Hub24') @('') @("From: <Saved by Blink>`r`nSnapshot-Content-Location: $($item.Url)`r`n`r`nContent-Type: text/html`r`n`r`n<table>");Check 'a single-file save says which type to choose' (-not $r.Ok -and $r.Why -match 'Webpage, Complete')
+$r=Run @('<html><body><div>Payment List</div></body></html>') @('Hub24') @('') @((Saved (Table 7 7)));Check 'a page that shows no table in the copy for a minute is also read by saving it' ($r.Ok -and $script:took -ge 60 -and $script:took -lt 90)
+$r=Run @((Table 300 300)) @('Hub24') @('') @((Saved (Table 300 300)));Check 'a page that can be copied is not saved' ($r.Ok -and $script:saves -eq 0)
+Check 'login page on the other Hub port' ((Get-CopyState (ConvertFrom-CfHtml (Cf 'https://hub24.apollo.vn:10000/login?returnUrl=%2Freport%2FPaymentList' '<html><body>x</body></html>')) $item).State -eq 'login')
+$r=Run @((Table 3 3)) @('Login - Google Chrome','Login - Google Chrome','Hub24');Check 'a login page is recognised by its title, without pressing keys on it' ($r.Ok -and $script:asked -eq 1 -and $script:opened -eq 2 -and $script:n -eq 1)
 $small=@(Get-HubPlan '2026-12' 0 @('transfer'))[0];Check 'limits' ($small.Limit -eq 10 -and $item.Limit -eq 35)
 $dir=Join-Path ([IO.Path]::GetTempPath()) ('ph'+[guid]::NewGuid());[void](New-Item -ItemType Directory $dir);$path=Save-HubReport $item (Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url (Table 3 3))) $item).Html $dir
 Check 'file' ((Split-Path $path -Leaf) -eq 'Hub_PaymentList_2026-12.html' -and @(Get-ChildItem $dir).Count -eq 1);"FILE $path"

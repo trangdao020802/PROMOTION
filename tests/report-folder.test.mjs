@@ -34,9 +34,9 @@ test('the Windows helper opens the same report addresses as Promotion',()=>{
   assert.ok(line.includes("Path='"+spec.path.split('/').at(-1)+"'")&&line.includes("Region='"+spec.regionKey+"'")&&line.includes("Centers='"+(spec.centers??'')+"'"),id);
  }
 });
-test('the Windows helper reads as Vietnamese in PowerShell 5.1 and only presses select-all, copy and leave-the-box keys',()=>{
+test('the Windows helper reads as Vietnamese in PowerShell 5.1 and only presses select-all, copy, save-page and leave-the-box keys',()=>{
  assert.deepEqual([...bytes.subarray(0,3)],[0xef,0xbb,0xbf]);assert.doesNotMatch(script,/[^\r]\n/);
- assert.deepEqual([...script.matchAll(/SendWait\('([^']+)'\)/g)].map(m=>m[1]),['{F6}','{TAB}','^a','^c']);
+ assert.deepEqual([...script.matchAll(/SendWait\('([^']+)'\)/g)].map(m=>m[1]),['{F6}','{TAB}','^s','^a','^v','{ENTER}','{ESC}','^a','^c']);
  assert.doesNotMatch(script,/ExecutionPolicy|Invoke-WebRequest|Invoke-RestMethod|WebClient|Invoke-Expression|\biex\b/i);
 });
 // The logic of the helper runs wherever PowerShell is available (PWSH=/path/to/pwsh).

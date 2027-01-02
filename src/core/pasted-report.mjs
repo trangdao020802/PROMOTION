@@ -72,6 +72,9 @@ function monthsOf(headers,rows,report){
  }))].sort();
 }
 
+// Hub may forbid selecting its table: the copy then keeps the rows without any cell text.
+const unreadable=rows=>rows.length>1&&rows.every(r=>r.cells.every(c=>!String(c.text??'').trim()));
+
 /**
  * tables: [[{section:'head'|'body'|'foot',cells:[{text,colSpan,rowSpan}]}]];
  * outside: page text around the tables; month: the month chosen on screen.
@@ -80,6 +83,7 @@ function monthsOf(headers,rows,report){
 export function readPastedReport({tables=[],outside='',month=''}){
  if(!tables.some(t=>t.length))throw Error('Chưa thấy bảng nào trong nội dung vừa nhận. Trên trang báo cáo Hub, đợi bảng hiện đủ rồi bấm Ctrl+A, Ctrl+C.');
  let found=tables.map(rows=>{const header=findHeader(rows);return header&&{...header,body:rows.slice(header.end).filter(r=>r.section==='body')};}).filter(Boolean);
+ if(!found.length&&tables.some(unreadable))throw Error('Hub không cho sao chép chữ trong bảng này, nên phần vừa nhận chỉ có dòng trống. Trên trang báo cáo Hub bấm Ctrl+S, chọn kiểu “Webpage, Complete”, lưu lại, rồi chọn file .html đó ở mục “Dán hoặc chọn file” bên dưới.');
  if(!found.length)throw Error(`Bảng này không phải ${REPORT_NAMES}, hoặc phần sao chép thiếu dòng tiêu đề. Bấm Ctrl+A trên trang báo cáo rồi sao chép lại.`);
  if(found.some(f=>f.body.length))found=found.filter(f=>f.body.length);
  if(found.length>1)throw Error('Trang có nhiều bảng chi tiết báo cáo. Dán từng báo cáo một.');

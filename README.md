@@ -67,18 +67,20 @@ Cầu nối không bắt buộc. Trong **Tải bộ nguồn → Lấy dữ liệ
 
 **Tự động trên máy Windows**
 
-1. Tải `promotion-lay-bao-cao.ps1` (bản 2), đăng nhập Hub sẵn trong Chrome / Edge.
+1. Tải `promotion-lay-bao-cao.ps1` (bản 3), đăng nhập Hub sẵn trong Chrome / Edge.
 2. Chuột phải → *Run with PowerShell*, nhập tháng. Chương trình mở từng báo cáo, chờ bảng tải xong, sao chép và lưu `Hub_<báo cáo>_<tháng>.html` vào `Documents\Promotion-Hub`.
 3. Trong Promotion, chọn thư mục đó một lần. Web tự nhận file mới; mở lại trang thì chỉ tự nhận file lưu sau đó, file trong 2 giờ gần nhất có nút riêng.
 
-Mã nguồn: `reference/desktop/promotion-lay-bao-cao.ps1` (UTF-8 BOM, CRLF cho PowerShell 5.1), `src/local/report-folder.mjs`. Mỗi báo cáo mở trong một cửa sổ riêng. Khi tiêu đề cửa sổ chưa có tên trang (Hub còn đang chuẩn bị) thì chương trình không gửi phím nào. Khi trang sẵn sàng, chương trình đưa cửa sổ đó lên lúc người dùng ngừng gõ và chỉ gửi Ctrl+A, Ctrl+C, Tab, F6 vào đúng cửa sổ đó; nội dung không đúng báo cáo, tháng, vùng đang chờ thì bỏ. Hub chuyển sang trang đăng nhập thì dừng lại hỏi. Đủ số dòng Hub ghi thì lưu ngay; trang không ghi tổng thì số dòng phải đứng yên ít nhất 10 giây; bảng trống phải trống liên tục 60 giây.
+Mã nguồn: `reference/desktop/promotion-lay-bao-cao.ps1` (UTF-8 BOM, CRLF cho PowerShell 5.1), `src/local/report-folder.mjs`. Mỗi báo cáo mở trong một cửa sổ riêng. Khi tiêu đề cửa sổ chưa có tên trang (Hub còn đang chuẩn bị) thì chương trình không gửi phím nào. Khi trang sẵn sàng, chương trình đưa cửa sổ đó lên lúc người dùng ngừng gõ và chỉ gửi Ctrl+A, Ctrl+C, Ctrl+S, Tab, F6 vào đúng cửa sổ đó (và tên file, Enter hoặc Esc vào hộp lưu trang do Ctrl+S mở); nội dung không đúng báo cáo, tháng, vùng đang chờ thì bỏ. Hub chuyển sang trang đăng nhập thì dừng lại hỏi. Đủ số dòng Hub ghi thì lưu ngay; trang không ghi tổng thì số dòng phải đứng yên ít nhất 10 giây; bảng trống phải trống liên tục 60 giây.
 
 Bản 1 chờ hết 35 phút khi con trỏ nằm trong ô lọc trống của trang: Ctrl+A, Ctrl+C không chép được gì và bị hiểu là "Hub đang tải". Bản 2 bấm Tab để ra khỏi ô lọc (không đổi giá trị lọc), bỏ cuộc sau khoảng 3 phút nếu trang đã mở mà không chép được, giới hạn 10 phút cho Transfer / Payment By Course và 35 phút cho PaymentList. Lý do dừng hiện trên màn hình và ghi vào `Documents\Promotion-Hub\nhat-ky.txt` (tên cột, số dòng; không có dữ liệu học viên). Chương trình không đổi chính sách PowerShell: nếu tổ chức chặn script thì cần IT cho phép. Phần gọi Windows (cửa sổ, phím, bộ nhớ tạm) chưa chạy thử trên máy Windows; phần logic thử bằng `PWSH=/đường/dẫn/pwsh npm test`.
+
+Bản 3 (02/01/2027): lần chạy thật đầu tiên không lưu được file nào. Trong `nhat-ky.txt`, bản chép có đủ số dòng của bảng nhưng không có tên cột và dữ liệu, vì các ô trong bảng Hub không cho bôi đen nên trình duyệt bỏ chúng khỏi bản chép. Gặp trường hợp này, hoặc khi trang đứng yên 60 giây mà chưa thấy bảng, chương trình lưu trang bằng Ctrl+S (kiểu *Webpage, Complete*) vào một thư mục tạm, kiểm tra địa chỉ, tên cột và số dòng như khi sao chép, chỉ giữ chữ và bảng (bỏ mã, ô ẩn, thuộc tính), ghi `Hub_<báo cáo>_<tháng>.html` rồi xóa trang tạm. Không lưu được trang 3 lần thì dừng và ghi lý do. Trang đăng nhập của Hub nằm ở cổng 10000, nay được nhận ra để nhắc đăng nhập. Hộp lưu trang chưa được chạy thử trên máy Windows.
 
 **Sao chép từng báo cáo**
 
 1. Chọn tháng và báo cáo, bấm *Mở … trên Hub*. Link đã đặt sẵn tháng, miền North, center và 10.000 dòng một trang.
-2. Trên trang Hub bấm Ctrl+A, Ctrl+C rồi quay lại tab Promotion. Web tự nhận bảng vừa sao chép, thêm vào bộ nguồn và đưa ra báo cáo tiếp theo. Lần đầu trình duyệt hỏi quyền Clipboard. Nếu quyền này bị chặn: dán vào ô, hoặc chọn file `.html` đã lưu.
+2. Trên trang Hub bấm Ctrl+A, Ctrl+C rồi quay lại tab Promotion. Web tự nhận bảng vừa sao chép, thêm vào bộ nguồn và đưa ra báo cáo tiếp theo. Lần đầu trình duyệt hỏi quyền Clipboard. Nếu quyền này bị chặn: dán vào ô, hoặc chọn file `.html` đã lưu. Nếu web báo Hub không cho sao chép chữ trong bảng: bấm Ctrl+S trên trang Hub, lưu kiểu *Webpage, Complete*, rồi chọn file đó.
 3. Lưu bộ nguồn như bình thường, kể cả thêm báo cáo lẻ vào bộ nguồn đang mở.
 
 Web chỉ đọc nội dung sao chép sau khi người dùng mở báo cáo từ khung này; nội dung không phải bảng thì bỏ qua, bảng đã xem không đọc lại. Trang web không thể tự bấm hay đọc trong tab Hub (trình duyệt tách hai trang); việc đó cần code chạy trong trang Hub, tức là cầu nối.
