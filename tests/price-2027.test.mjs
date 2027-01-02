@@ -121,8 +121,9 @@ test('a 2027 Contract computes Course fee, Discount and Total fee from the 2027 
 });
 
 test('the 2027 schedule is in the price table, RULE, programmes and source manifest',()=>{
- // The ATLS/AGLS sheet; IELTS and VTDH rows are in price-2027-special.test.mjs.
- const atls=row=>row.regime==='y2027'&&['standard','split'].includes(row.variant);
+ // The ATLS/AGLS sheet; IELTS, VTDH, trial and 1-2 month rows are in
+ // price-2027-special.test.mjs.
+ const atls=row=>row.regime==='y2027'&&['standard','split'].includes(row.variant)&&![1,2].includes(row.packageKey);
  const catalogue=buildPriceCatalogue(policy),rows=catalogue.filter(atls);
  assert.equal(rows.length,96);
  assert.ok(rows.every(row=>row.status==='ready'&&row.regimeLabel==='Học phí từ 01/01/2027'&&row.from==='2027-01-01'));

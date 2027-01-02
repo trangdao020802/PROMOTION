@@ -51,16 +51,19 @@ Bộ tính dùng sheet **New price from 1st Jan 2027** (file 29.12.26) cho CT c�
 - **Referral/Sibling cho gói thường năm 2027:** giữ mức Q4/2026 (đã xác nhận 29/12/2026, sheet 2027 không ghi mức). Học viên New được giới thiệu hoặc Sibling New được tặng 1 tháng cho gói từ 12 tháng, hoặc giảm 1.000.000 VND (Layer 3: 800.000 VND) cho gói 3/6/9 tháng, sau khi duyệt mục *Referral / Sibling*.
 - **Nhãn Referral trên CT 06/10–31/12/2026 không ghi kỳ** dùng chương trình Referral / Sibling Q4 2026 (dòng 93–101): gói từ 12 tháng tặng 1 tháng, gói 3/6/9 tháng giảm tiền theo Layer, gói 36 chia đôi tặng 2 tuần. Số tháng/tuần ghi trong nhãn khác mức này thì báo CHECK.
 
-**AHP, IELTS và VTDH từ 01/01/2027** (cùng file 29.12.26):
+**AHP, IELTS, VTDH, gói trải nghiệm và gói lẻ từ 01/01/2027** (cùng file 29.12.26):
 
 | Gói | Giá cho CT năm 2027 | Căn cứ |
 |---|---|---|
 | AHP | Toàn bộ giá và ưu đãi Layer 2 của bảng 2027, gồm gói 36 tháng chia đôi | Sheet 2027 ô I48; `Thông tin khác` B93 |
 | IELTS (6 / 9 / 12 / 15 / 18 tháng) | Giữ học phí và học bổng 2026; cộng Early Renew 3% và Referral/Sibling 1.000.000 (Layer 3: 800.000) như cũ | `IELTS Price & Promotion` B2–B3 ghi *trở đi*, không có ngày kết thúc |
 | VTDH 2026 (CT 2 tháng và CT cuối 10 tháng) | Giữ giá tháng và học bổng đúng hạn 10.000.000 / 7.500.000 | Sheet 2027 G108 dẫn về tab `Vững tin đồng hành 2026` |
+| Trải nghiệm 1 tháng, học viên New | Giữ 3.600.000 (4 giờ/tuần) và 2.600.000 (3 giờ/tuần), không trả góp | `Thông tin khác` dòng 11 và 29; giữ cho năm 2027 theo xác nhận 02/01/2027 |
+| Gói lẻ 1–2 tháng | Giá tháng của gói 3/6/9 tháng × số tháng, không trả góp, không cộng ưu đãi | `Thông tin khác` B79; giữ cho năm 2027 theo xác nhận 02/01/2027 |
 
 - Nhãn `IELTS - Học bổng ghi danh` / `IELTS - Học bổng tái phí` trên CT năm 2027 dùng học bổng IELTS. Tiền giảm được tính ngay, nhưng CT báo *XÁC MINH - IELTS* cho đến khi bạn duyệt điều kiện ghi danh trong ngày hoặc tái phí trước 30 ngày hết phí (`IELTS Price & Promotion` J9, J21). Nhãn ưu đãi gói dài 2027 của ATLS đặt trên CT IELTS hoặc VTDH báo *CHECK - ƯU ĐÃI GÓI DÀI 2027* và không tính tiền giảm.
-- Vẫn CHECK vì file không có giá cho 2027: gói trải nghiệm và gói lẻ 1–2 tháng (`Thông tin khác` B2 chỉ ghi 01/10–31/10/2026), Premium (hai bảng khác nhau), các gói giá 2024, chia đôi 18 / 24 tháng.
+- Gói lẻ có Discount apply báo *CHECK - ƯU ĐÃI GÓI LẺ CẦN RULE RIÊNG* và không tính tiền giảm, như năm 2026. Giá trải nghiệm không dùng cho học viên Renew.
+- Vẫn CHECK vì file không có giá cho 2027: Premium (hai bảng khác nhau), các gói giá 2024, chia đôi 18 / 24 tháng, gói lẻ khác 1–2 tháng (4, 5, 7, 8 tháng…).
 
 ## Học phí tháng 12/2026
 

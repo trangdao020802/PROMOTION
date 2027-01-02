@@ -58,10 +58,11 @@ const splitKey=identity=>/ SPLIT$/.test(String(identity.packageKey));
 // AHP has no rows of its own. "Thông tin khác" B93 gives it the Layer 2 price
 // and offers from 17/03/2026 with no end date, and the 2027 sheet names AHP in
 // its Layer 2 block (I48). A policy update keeps its own key, as in 2026.
+// The AHP identity does not say "trial", so the Package name decides it.
 function ahpPriceFrom2027(policy,identity,cells,context){
  if(identity.variant!=='ahp'||/ielts/i.test(text(cells.H))||!number(cells.D)||cells.D<dateSerial('2027-01-01'))return null;
  const published={...policy,typedPrices:(policy.typedPrices??[]).filter(r=>!r.override)};
- const row=matchTypedPrice(published,{...identity,group:'ATLS',variant:splitKey(identity)?'split':'standard'},cells.D,context);
+ const row=matchTypedPrice(published,{...identity,group:'ATLS',variant:splitKey(identity)?'split':packageIdentity(cells.J).variant==='trial'?'trial':'standard'},cells.D,context);
  return row?{...row,identity,key:identity.key,refs:[...row.refs,{file:'2026 Price & Promotion - update 29.12.26.xlsx',sheet:'Thông tin khác (Trả góp,AHP,Đặc',row:93,cell:'B93'}]}:null;
 }
 function selectPrice(data,cells,context){
@@ -69,6 +70,8 @@ function selectPrice(data,cells,context){
  const scope={...context,center:cells.B},typed=matchTypedPrice(data.policy,identity,cells.D,scope)??ahpPriceFrom2027(data.policy,identity,cells,scope);
  if(identity.conflicts.length)return {identity,key:identity.key,gross:null,discount:null,maxTerms:null,refs:[],issue:'CHECK - KHÓA GIÁ MÂU THUẪN: '+identity.conflicts.join(', ')};
  if(typed){
+  // "Gói học phí lẻ" takes no offer at all (Thông tin khác B79).
+  if(typed.short&&discountOffers(cells.L).length)return {...typed,discount:null,net:null,issue:'CHECK - ƯU ĐÃI GÓI LẺ CẦN RULE RIÊNG'};
   // Q4, October and September 2026 ended on 31/12/2026; a 2027 price keeps
   // a 2026 programme label visible instead of using it silently.
   const stale=typed.regime==='y2027'&&discountOffers(cells.L).some(offer=>['q4','october','september'].includes(discountPolicyMatch(offer,cells.D).period));

@@ -10,7 +10,7 @@ import {parseDate} from '../src/core/source-parser.mjs';
 import {buildModel} from '../src/local/model.mjs';
 import {AuditEngine} from '../src/local/calculation.mjs';
 
-// AHP, IELTS and VTDH Contracts from 01/01/2027, from 2026 Price & Promotion -
+// AHP, IELTS, VTDH, trial and 1-2 month Contracts from 01/01/2027, from 2026 Price & Promotion -
 // update 29.12.26.xlsx. Amounts below are typed from the sheets, not the rows.
 const FILE='2026 Price & Promotion - update 29.12.26.xlsx';
 const policy=policyData();
@@ -54,7 +54,7 @@ test('AHP packages without a 2027 Layer 2 price stay CHECK',()=>{
  for(const pkg of ['12 months siblings','9 months siblings']){
   const r=quote(AHP,4,pkg,'2027-01-15');assert.equal(r.gross,null,pkg);assert.match(r.issue,/^CHECK - GÓI CHIA ĐÔI 2027/,pkg);
  }
- assert.match(quote(AHP,4,'2 months','2027-01-15').issue,/^CHECK - GÓI LẺ/);
+ assert.match(quote(AHP,4,'4 months','2027-01-15').issue,/^CHECK - GÓI LẺ/);
  assert.equal(quote(AHP,4,'36 months','2028-01-01').gross,null);
  assert.equal(quote('IELTS - New Price 2026 - AHP',4,'6 months','2027-01-15',{group:'IELTS'}).gross,null);
  // A policy update for Layer 2 keeps its own scope, as it does in 2026.
@@ -93,10 +93,78 @@ test('VTDH stages paid in 2027 keep the 2026 plan: 2-month Contracts, then 10 mo
 });
 
 test('packages without a 2027 source are still CHECK or without a price',()=>{
+ // No year or Layer in the course name: nothing to look a price up by.
  assert.equal(quote('ATLS - 01 THÁNG TRẢI NGHIỆM',4,'1 month','2027-01-15').gross,null);
- assert.equal(quote('ATLS - New Price 2026 - Layer 1',4,'1 month trial','2027-01-15').gross,null);
  assert.equal(quote('ATLS - New Price 2024 - Layer 1',4,'12 months','2027-01-15').gross,null);
- assert.match(quote('ATLS - New Price 2026 - Layer 1',4,'2 months','2027-01-15').issue,/^CHECK - GÓI LẺ/);
+ // "Gói học phí lẻ" is 1 or 2 months (B79); no other length was confirmed.
+ for(const pkg of ['4 months','5 months','8 months'])assert.match(quote('ATLS - New Price 2026 - Layer 1',4,pkg,'2027-01-15').issue,/^CHECK - GÓI LẺ/,pkg);
+ assert.equal(quote('PREMIUM - New Price 2026 - Group 1 persons',4,'4.5 months','2027-01-15',{group:'PREMIUM'}).gross,null);
+});
+
+// Confirmed on 02/01/2027: the 2026 trial and 1-2 month prices stay in 2027.
+// Amounts from "Thông tin khác" rows 11 and 29 and the 9/6/3-month price.
+const TRIAL={4:3600000,3:2600000},MONTH={4:[4800000,4600000,4400000],3:[3600000,3450000,3300000]};
+
+test('a New student keeps the 2026 trial price in 2027',()=>{
+ for(const year of [2026,2027])for(const layer of [1,2,3])for(const hours of [3,4])for(const pkg of ['1 month trial','1 tháng trải nghiệm']){
+  const course=`ATLS - New Price ${year} - Layer ${layer}`,label=[course,hours,pkg].join(' · ');
+  for(const date of ['2027-01-01','2027-12-31']){
+   const r=quote(course,hours,pkg,date);
+   assert.deepEqual([r.gross,r.discount,r.net,r.maxTerms,r.straight,r.loyalty,r.referral,r.issue,r.phase],[TRIAL[hours],0,TRIAL[hours],0,0,0,0,null,'y2027'],label);
+   assert.ok(r.refs.some(ref=>ref.file===FILE&&ref.row===(hours===4?11:29)),label);
+  }
+  assert.equal(quote(course,hours,pkg,'2027-01-15',{type:'Renew'}).gross,null,label);
+  assert.equal(quote(course,hours,pkg,'2028-01-01').gross,null,label);
+ }
+ const december=quote('ATLS - New Price 2026 - Layer 1',4,'1 month trial','2026-12-31');
+ assert.deepEqual([december.gross,december.phase],[3600000,'q4']);
+});
+
+test('1 and 2 months in 2027 cost the monthly price of the 9/6/3-month packages, without an offer',()=>{
+ for(const year of [2026,2027])for(const family of ['ATLS','AGLS'])for(const layer of [1,2,3])for(const hours of [3,4])for(const months of [1,2])for(const type of ['New','Renew']){
+  const course=`${family} - New Price ${year} - Layer ${layer}`,pkg=months===1?'1 month':'2 months',label=[course,hours,pkg,type].join(' · ');
+  const r=quote(course,hours,pkg,'2027-01-15',{type,group:family}),monthly=MONTH[hours][layer-1];
+  assert.deepEqual([r.monthly,r.gross,r.discount,r.net,r.maxTerms,r.straight,r.loyalty,r.referral,r.issue,r.phase],[monthly,monthly*months,0,monthly*months,0,0,0,0,null,'y2027'],label);
+  assert.equal(monthly,quote(course,hours,'3 months','2027-01-15',{type,group:family}).monthly,label);
+  assert.ok(r.refs.some(ref=>ref.file===FILE&&ref.cell==='B79'),label);
+ }
+ // 2026 keeps its own reference period.
+ assert.equal(quote('ATLS - New Price 2026 - Layer 1',4,'2 months','2026-10-31').issue,null);
+ assert.match(quote('ATLS - New Price 2026 - Layer 1',4,'2 months','2026-12-31').issue,/^CHECK - GÓI LẺ NGOÀI KỲ/);
+});
+
+test('no offer label gives money on a 1 or 2 month package of 2027',()=>{
+ for(const course of ['ATLS - New Price 2026 - Layer 1',AHP])for(const offer of ['2027 - Promotion Discount - 2 months','2026 October - Promotion Discount - 36 months - From 06/10',SIBLING,'Học bổng tái phí - Tặng tuần - Tặng 2 tuần']){
+  const row=calc({course,pkg:'2 months',offer}),label=course+' · '+offer;
+  assert.deepEqual([row.cells.M,row.cells.N,row.cells.Q],[course===AHP?9200000:9600000,null,null],label);
+  assert.ok(problems(row).some(c=>c==='CHECK - ƯU ĐÃI GÓI LẺ CẦN RULE RIÊNG'),label);
+ }
+});
+
+test('AHP short and trial packages of 2027 cost the same as Layer 2',()=>{
+ for(const year of [2026,2027])for(const hours of [3,4]){
+  const course=AHP.replace('2026',year);
+  for(const pkg of ['1 month','2 months','1 month trial','1 tháng trải nghiệm']){
+   const ahp=quote(course,hours,pkg,'2027-01-15'),layer2=quote(`ATLS - New Price ${year} - Layer 2`,hours,pkg,'2027-01-15'),label=[course,hours,pkg].join(' · ');
+   assert.equal(ahp.issue,null,label);assert.ok(ahp.gross>0,label);assert.deepEqual(money(ahp),money(layer2),label);assert.equal(ahp.identity.group,'AHP',label);
+  }
+ }
+});
+
+test('trial and short Contracts of 2027 calculate without a CHECK',()=>{
+ for(const [options,amount]of [[{pkg:'1 month trial'},3600000],[{pkg:'1 tháng trải nghiệm',hours:3},2600000],[{pkg:'1 month',type:'Renew'},4800000],[{pkg:'2 months',type:'Renew'},9600000],[{pkg:'2 months',hours:3},7200000]]){
+  const row=calc({course:'ATLS - New Price 2026 - Layer 1',...options}),label=JSON.stringify(options);
+  assert.deepEqual([row.cells.M,row.cells.N,row.cells.Q,row.cells.BD,row.cells.AO],[amount,0,amount,'OK','PRICE2027'],label);
+  assert.deepEqual(row.promotion.checks,[],label);
+ }
+});
+
+test('the price table lists the 2027 trial and short rows',()=>{
+ const y2027=buildPriceCatalogue(policy).filter(r=>r.regime==='y2027');
+ assert.equal(y2027.filter(r=>r.variant==='trial').length,12);
+ const short=y2027.filter(r=>r.variant==='standard'&&[1,2].includes(r.packageKey));
+ assert.equal(short.length,24);
+ assert.ok([...short,...y2027.filter(r=>r.variant==='trial')].every(r=>r.status==='ready'&&r.from==='2027-01-01'&&r.to==='2027-12-31'));
 });
 
 test('an IELTS scholarship label on a 2027 Contract uses the IELTS programme, not the ATLS 2027 offer',()=>{

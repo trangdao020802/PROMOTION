@@ -1205,7 +1205,7 @@
       "from": "2026-03-01",
       "to": null,
       "benefit": "Giá tháng CHƯA GIẢM của gói 3/6/9 × số tháng; không nhân đơn giá trải nghiệm đã giảm.",
-      "conditions": "Nguồn mô tả Current muốn học nốt khóa. Các gói lẻ khác, trải nghiệm New hoặc ưu đãi riêng cần kiểm tra văn bản.",
+      "conditions": "Nguồn mô tả Current muốn học nốt khóa. Các gói lẻ khác, trải nghiệm New hoặc ưu đãi riêng cần kiểm tra văn bản. CT từ 01/01/2027 đến 31/12/2027 giữ mức này cho gói 1 / 2 tháng theo xác nhận ngày 02/01/2027.",
       "stacking": "Không tự cộng khuyến mãi; voucher phê duyệt riêng phải có điều kiện cho đúng gói.",
       "requiredEvidence": "Loại gói, khóa học và giá tháng; căn cứ riêng khi ngoại lệ.",
       "status": "ready",
@@ -1217,6 +1217,15 @@
             117,
             118,
             119
+          ]
+        },
+        {
+          "file": "2026 Price & Promotion - update 29.12.26.xlsx",
+          "sheet": "Thông tin khác (Trả góp,AHP,Đặc",
+          "rows": [
+            78,
+            79,
+            80
           ]
         }
       ]
