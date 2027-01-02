@@ -71,6 +71,13 @@ $r=Run @((Blocked 7 -1)) @('Hub24') @('') @($null,(Saved (Table 7 -1)));Check 'a
 $r=Run @((Blocked 7 -1)) @('Hub24') @('') @("From: <Saved by Blink>`r`nSnapshot-Content-Location: $($item.Url)`r`n`r`nContent-Type: text/html`r`n`r`n<table>");Check 'a single-file save says which type to choose' (-not $r.Ok -and $r.Why -match 'Webpage, Complete')
 $r=Run @('<html><body><div>Payment List</div></body></html>') @('Hub24') @('') @((Saved (Table 7 7)));Check 'a page that shows no table in the copy for a minute is also read by saving it' ($r.Ok -and $script:took -ge 60 -and $script:took -lt 90)
 $r=Run @((Table 300 300)) @('Hub24') @('') @((Saved (Table 300 300)));Check 'a page that can be copied is not saved' ($r.Ok -and $script:saves -eq 0)
+# The cursor can end up anywhere, also in the browser's own buttons: saving the page does not depend on it.
+$r=Run @($null) @('Hub24') @('') @((Saved (Table 40 40)));Check 'a page that gives no copy three times is saved instead' ($r.Ok -and $r.Total -eq 40 -and $script:saves -eq 1 -and $script:tabs -eq 2 -and $script:took -lt 30)
+$edge=ConvertFrom-CfHtml (Cf '' "<html>`r`n<body>`r`n<!--StartFragment--><a href=`"$($item.Url.Replace('&','&amp;'))`">Hub24</a><!--EndFragment-->`r`n</body>`r`n</html>")
+$r=Run @($edge,(Table 3 3));Check 'the address bar of Edge, which copies a link, also goes back to the page' ($r.Ok -and $script:f6 -eq 1 -and $script:tabs -eq 0)
+$r=Run @($null) @('Hub24') @('') @((Saved (Table 5 -1)),(Saved (Table 9 -1)),(Saved (Table 9 -1)));Check 'a saved page without a total is only taken once its rows stop changing' ($r.Ok -and $r.Rows -eq 10 -and $script:saves -eq 3)
+$r=Run @($null) @('Hub24') @('') @((Saved $none));Check 'a saved page without data is looked at again a minute later' ($r.Ok -and $r.Empty -and $script:took -ge 60 -and $script:took -lt 150)
+$r=Run @($null) @('Hub24') @('') @(('<html><body>'+(Table 3 3)+'</body></html>'));Check 'a saved page that does not say which page it is, is not taken without a copy' (-not $r.Ok -and $r.Why -match 'Webpage, Complete')
 Check 'login page on the other Hub port' ((Get-CopyState (ConvertFrom-CfHtml (Cf 'https://hub24.apollo.vn:10000/login?returnUrl=%2Freport%2FPaymentList' '<html><body>x</body></html>')) $item).State -eq 'login')
 $r=Run @((Table 3 3)) @('Login - Google Chrome','Login - Google Chrome','Hub24');Check 'a login page is recognised by its title, without pressing keys on it' ($r.Ok -and $script:asked -eq 1 -and $script:opened -eq 2 -and $script:n -eq 1)
 # Contract / Deposit lists: the detail link of each code.

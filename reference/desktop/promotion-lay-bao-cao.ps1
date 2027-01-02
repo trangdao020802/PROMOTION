@@ -22,7 +22,7 @@
  Chương trình KHÔNG đọc mật khẩu, không cài gì vào trình duyệt, không gửi dữ
  liệu đi đâu. Phím được gửi, và chỉ vào cửa sổ Hub:
  Ctrl+A, Ctrl+C, Ctrl+S, Tab và F6 (đưa con trỏ ra khỏi ô lọc / thanh địa chỉ);
- trong hộp lưu trang: tên file tạm, Enter, hoặc Esc để đóng hộp.
+ trong hộp lưu trang: dán tên file tạm (Ctrl+A, Ctrl+V), Enter, hoặc Esc để đóng.
 #>
 param([string]$Link='',[string]$Month='',[int]$History=-1,[string]$Reports='')
 
@@ -172,9 +172,11 @@ function Get-Number([string]$Text) { return [int]($Text -replace '[^\d]','') }
   ready   có dữ liệu
 #>
 function Get-CopyState($Copy,$Item) {
- $result=[pscustomobject]@{State='none';Rows=0;Total=-1;Html='';Note='';Links=0;Range=''}
+ $result=[pscustomobject]@{State='none';Rows=0;Total=-1;Html='';Note='';Links=0;Range='';Bar=$false}
  if($null -eq $Copy){return $result}
- if($null -eq $Copy.Html){$result.State='field';return $result}
+ if($null -eq $Copy.Html){$result.State='field';$result.Bar=[string]$Copy.Text -match '^\s*(https?://|hub24\.)';return $result}
+ # Thanh địa chỉ của Edge chép ra đúng một link, không phải nội dung trang.
+ if(-not $Copy.Saved -and [regex]::Matches($Copy.Html,'(?i)<(?!html\b|head\b|body\b|meta\b)[a-z][^>]*>').Count -eq 1 -and $Copy.Html -match '(?i)<a\b[^>]*\bhref="https?://'){$result.State='field';$result.Bar=$true;return $result}
  if($Copy.Source){
   if(-not (Test-HubAddress $Copy.Source $Item.Url ([bool]$Item.Code))){
    # Trang đăng nhập Hub nằm ở cổng khác (10000) của cùng máy chủ.
@@ -254,7 +256,7 @@ function Wait-HubReport($Item,$P) {
  & $P.Say ('Đang mở '+$Item.Label+'...')
  & $P.Open $Item.Url
  $reads=New-Object Collections.ArrayList;$opens=1;$misses=0;$tried=[datetime]::MinValue
- $why='Hub chưa trả trang báo cáo';$logins=0;$saves=0;$failed=0;$seen=$false;$savedAt=[datetime]::MinValue
+ $why='Hub chưa trả trang báo cáo';$logins=0;$saves=0;$failed=0;$seen=$false;$savedAt=[datetime]::MinValue;$emptyAt=$null;$pageRows=-1
  $url=$Item.Url;$noText=$(if($Item.Code){'bản chép không có link chi tiết'}else{'Hub không cho chép chữ trong bảng'})
  $signIn={& $P.Ask '  Hub chưa mở được báo cáo. Hãy đăng nhập Hub trong trình duyệt, rồi quay lại cửa sổ này và nhấn Enter'
   $reads.Clear();& $P.Open $url;$clock.Start=& $P.Now}
@@ -275,28 +277,30 @@ function Wait-HubReport($Item,$P) {
   $hint=& $P.Front
   if($hint){& $tell $hint;continue}
   $tried=& $P.Now
-  $copy=& $P.Copy $waits[[Math]::Min($misses,$waits.Count-1)]
+  $copy=& $P.Copy $(if($seen){4}else{$waits[[Math]::Min($misses,$waits.Count-1)]})
   $read=Get-CopyState $copy $Item;$now=& $P.Now
   & $P.Log ($Item.Label+' | '+[int]($now-$clock.Start).TotalSeconds+' giây | '+$read.State+' | dòng '+$read.Rows+' | tổng '+$read.Total+' | '+$read.Note)
   if($read.State -eq 'none' -or $read.State -eq 'field'){
    if($pending){continue}
-   $misses++;$why='trang Hub đã mở nhưng không sao chép được bảng'
-   if($misses -ge $waits.Count){return (& $stop $why)}
-   & $tell 'Con trỏ đang ở ô lọc, đang chuyển ra để chép bảng.'
-   & $P.Nudge ($read.State -eq 'field' -and [string]$copy.Text -match '^\s*(https?://|hub24\.)');continue
-  }
+   $misses++;if(-not $seen){$why='trang Hub đã mở nhưng không sao chép được bảng'}
+   if($misses -ge $waits.Count -and -not $seen){return (& $stop $why)}
+   if($misses -lt 3){& $tell 'Con trỏ đang ở ô lọc, đang chuyển ra để chép bảng.';& $P.Nudge $read.Bar;continue}
+   # Ba lần chưa chép được: lưu trang, cách này không phụ thuộc con trỏ đang ở đâu.
+   $noText='trang Hub đã mở nhưng không sao chép được bảng';$lost=$true
+  }else{$misses=0;$lost=$false}
   if($read.State -eq 'login'){. $signIn;$misses=0;continue}
   if($read.State -eq 'other'){$why='cửa sổ Hub đang mở trang hoặc bộ lọc khác';& $tell 'Cửa sổ này đang mở trang khác. Bấm lại vào tab báo cáo vừa mở.';& $P.Sleep 3;continue}
-  $misses=0
   # Trang Deposit đang lọc tháng khác: mở lại đúng tháng, một lần.
   if($read.Range -and $url -eq $Item.Url){$url=$read.Range;& $P.Close;$reads.Clear();& $P.Open $url;continue}
-  [void]$reads.Add([pscustomobject]@{At=$now;State=$read.State;Rows=$read.Rows;Total=$read.Total})
-  $decision=Test-HubSettled $reads
+  if($lost){$decision='page'}else{
+   [void]$reads.Add([pscustomobject]@{At=$now;State=$read.State;Rows=$read.Rows;Total=$read.Total})
+   $decision=Test-HubSettled $reads
+  }
   # Một phần danh sách CT / DEP vẫn dùng được: mỗi dòng có link riêng.
   if($decision -eq 'save' -or ($decision -eq 'partial' -and $Item.Code)){return [pscustomobject]@{Ok=$true;Html=$read.Html;Rows=$read.Rows;Total=$read.Total;Empty=($read.State -eq 'empty');Why='';Links=$read.Links}}
   if($decision -eq 'partial'){return (& $stop ('Hub chỉ hiện một phần trong '+$read.Total+' dòng'))}
   # Lần đầu lưu ngay, các lần sau thưa dần. Trang có thể còn đang tải thì chỉ thử lưu thưa hơn.
-  $held=$read.State -eq 'blocked';$gap=$(if($held){30}else{120})*$saves
+  $held=$lost -or $read.State -eq 'blocked';$gap=$(if($held){30}else{120})*$saves
   if($decision -eq 'page' -and ($now-$savedAt).TotalSeconds -ge $gap){
    & $tell 'Đang lưu trang để lấy bảng, vì bản chép chưa đủ. Đừng bấm gì trong vài giây.'
    $file=& $P.Page;$saves++;$savedAt=& $P.Now
@@ -305,15 +309,21 @@ function Wait-HubReport($Item,$P) {
     if($held){$failed++;$why=$noText+', và không lưu được trang ('+$file.Why+')';if($failed -ge 3){return (& $stop $why)}}
     continue
    }
-   if($file.Copy.Single){return (& $stop 'trình duyệt đang lưu trang kiểu Single File. Trên trang Hub nhấn Ctrl+S, chọn kiểu Webpage, Complete, lưu một lần rồi chạy lại')}
+   if($file.Copy.Single -or ($lost -and -not $file.Copy.Source)){return (& $stop 'trình duyệt đang lưu trang kiểu Single File hoặc HTML Only. Trên trang Hub nhấn Ctrl+S, chọn kiểu Webpage, Complete, lưu một lần rồi chạy lại')}
    # File lưu kiểu HTML Only không ghi địa chỉ: dùng địa chỉ vừa kiểm tra của bản chép cùng cửa sổ.
    if(-not $file.Copy.Source){$file.Copy.Source=$copy.Source}
    $page=Get-CopyState $file.Copy $Item
    & $P.Log ($Item.Label+' | lưu trang: '+$page.State+' | dòng '+$page.Rows+' | tổng '+$page.Total+' | '+$page.Note)
+   if($page.State -eq 'login'){. $signIn;$misses=0;continue}
+   if($page.Range -and $url -eq $Item.Url){$url=$page.Range;& $P.Close;$reads.Clear();& $P.Open $url;continue}
    if($page.State -eq 'partial' -and -not $Item.Code){return (& $stop ('Hub chỉ hiện một phần trong '+$page.Total+' dòng'))}
-   if($page.State -eq 'ready' -or $page.State -eq 'partial' -or ($page.State -eq 'empty' -and ($now-$reads[0].At).TotalSeconds -ge 60)){return [pscustomobject]@{Ok=$true;Html=$page.Html;Rows=$page.Rows;Total=$page.Total;Empty=($page.State -eq 'empty');Why='';Links=$page.Links}}
+   if($page.State -eq 'empty' -and $null -eq $emptyAt){$emptyAt=$(if($reads.Count){$reads[0].At}else{$now})}
+   # Hub không ghi tổng số dòng: lưu lại lần nữa, số dòng phải đứng yên.
+   if($lost -and $page.State -eq 'ready' -and $page.Total -lt 0 -and $page.Rows -ne $pageRows){$pageRows=$page.Rows;$seen=$true;$why='bảng trên Hub vẫn đang thêm dòng';continue}
+   if($page.State -eq 'ready' -or $page.State -eq 'partial' -or ($page.State -eq 'empty' -and ($now-$emptyAt).TotalSeconds -ge 60)){return [pscustomobject]@{Ok=$true;Html=$page.Html;Rows=$page.Rows;Total=$page.Total;Empty=($page.State -eq 'empty');Why='';Links=$page.Links}}
    $why='đã lưu trang nhưng chưa thấy bảng báo cáo ('+$page.Note+')';$seen=$true;continue
   }
+  if($lost){& $P.Nudge $read.Bar;continue}
   if($held){if(-not $saves){$why=$noText};& $tell 'Bảng đã hiện, đang chờ số dòng đứng yên.';continue}
   if($read.State -eq 'loading'){if(-not $seen){$why='trang đã mở nhưng chưa thấy bảng báo cáo ('+$read.Note+')'};& $tell 'Trang đã mở, đang chờ bảng có dữ liệu.'}
   elseif($read.State -eq 'empty'){& $tell 'Hub báo không có dữ liệu, chờ thêm một phút cho chắc.';& $P.Sleep 5}
@@ -338,7 +348,6 @@ public static class PromotionWindows {
  [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr window, StringBuilder text, int size);
  [DllImport("user32.dll")] static extern bool EnumChildWindows(IntPtr parent, Visitor visit, IntPtr data);
  [DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr window);
- [DllImport("user32.dll", CharSet=CharSet.Unicode, EntryPoint="SendMessageTimeoutW")] static extern IntPtr SetText(IntPtr window, uint message, IntPtr wide, string text, uint flags, uint wait, out IntPtr result);
  [DllImport("user32.dll", CharSet=CharSet.Unicode, EntryPoint="SendMessageTimeoutW")] static extern IntPtr ReadText(IntPtr window, uint message, IntPtr wide, StringBuilder text, uint flags, uint wait, out IntPtr result);
  [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
  [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
@@ -374,17 +383,17 @@ public static class PromotionWindows {
  static string ClassOf(IntPtr window) { StringBuilder text = new StringBuilder(100); GetClassName(window, text, text.Capacity); return text.ToString(); }
  // A file dialog of the browser: "#32770" is the window class of every Windows dialog.
  public static bool IsDialog(IntPtr window) { return IsWindow(window) && IsWindowVisible(window) && ClassOf(window) == "#32770"; }
- // Puts the path in the file name box (the text box inside a combo box) and reads it back.
- public static bool FillFileName(IntPtr dialog, string path) {
+ // What the file name box holds (the text box inside a combo box); null when the dialog has no such box.
+ // Only read: text put in from another program shows up, but the browser still saves under its own name.
+ public static string FileName(IntPtr dialog) {
   IntPtr box = IntPtr.Zero, result;
   EnumChildWindows(dialog, delegate(IntPtr window, IntPtr data) {
    if (ClassOf(window) == "Edit" && IsWindowVisible(window) && ClassOf(GetParent(window)) == "ComboBox") { box = window; return false; }
    return true;
   }, IntPtr.Zero);
-  if (box == IntPtr.Zero) return false;
-  SetText(box, 0x000C, IntPtr.Zero, path, 2, 3000, out result);
+  if (box == IntPtr.Zero) return null;
   StringBuilder text = new StringBuilder(600); ReadText(box, 0x000D, new IntPtr(text.Capacity), text, 2, 3000, out result);
-  return text.ToString() == path;
+  return text.ToString();
  }
  public static bool BringForward(IntPtr window) {
   if (IsIconic(window)) ShowWindow(window, 9);
@@ -484,10 +493,14 @@ function New-WindowsPlatform([string]$LogPath) {
     }
     if($dialog -eq [IntPtr]::Zero){return (& $fail 'trình duyệt không mở hộp lưu trang')}
     Start-Sleep -Milliseconds 800
-    if(-not [PromotionWindows]::FillFileName($dialog,$path)){
+    # Dán tên file bằng bàn phím: điền thẳng vào ô thì trình duyệt vẫn lưu theo tên của nó, vào Downloads.
+    [Windows.Forms.Clipboard]::SetText($path);$name=''
+    for($i=0;$i -lt 3 -and $name -ne $path;$i++){
      if([PromotionWindows]::GetForegroundWindow() -ne $dialog){return (& $fail 'hộp lưu trang không còn ở trước')}
-     [Windows.Forms.Clipboard]::SetText($path);[Windows.Forms.SendKeys]::SendWait('^a');[Windows.Forms.SendKeys]::SendWait('^v');Start-Sleep -Milliseconds 400
+     [Windows.Forms.SendKeys]::SendWait('^a');[Windows.Forms.SendKeys]::SendWait('^v');Start-Sleep -Milliseconds 500
+     $name=[PromotionWindows]::FileName($dialog)
     }
+    if($name -ne $path){return (& $fail 'không điền được tên file vào hộp lưu trang')}
     if([PromotionWindows]::GetForegroundWindow() -ne $dialog){return (& $fail 'hộp lưu trang không còn ở trước')}
     [Windows.Forms.SendKeys]::SendWait('{ENTER}')
     $size=-1
