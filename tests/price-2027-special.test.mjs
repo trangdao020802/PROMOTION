@@ -109,10 +109,22 @@ test('an IELTS scholarship label on a 2027 Contract uses the IELTS programme, no
  }
  const row=calc({course:IELTS(1),group:'IELTS',pkg:'6 months',offer:'IELTS - Học bổng ghi danh'}),c=row.cells;
  assert.deepEqual([c.M,c.N,c.Q,c.AL,c.AO,c.BO,c.BD],[36480000,8025000,28455000,'IELTS2026','PRICE2027','OK','OK']);
- assert.deepEqual(row.promotion.checks,[]);
  // On an ATLS course the same label supplies no discount.
  const atls=calc({course:'ATLS - New Price 2026 - Layer 1',pkg:'36 months',offer:'IELTS - Học bổng ghi danh'});
  assert.equal(atls.cells.N,null);assert.ok(problems(atls).length);
+});
+
+test('an IELTS 2027 scholarship asks for the same-day or 30-day proof until it is approved',()=>{
+ // Header J9/J21: "ghi danh trong ngày hoặc tái phí trước 30 ngày hết phí". The
+ // amount is known, the condition is not, so the Contract is never silently OK.
+ const CONDITION='XÁC MINH - IELTS: đúng khóa/giờ, ghi danh trong ngày hoặc tái phí trước 30 ngày';
+ for(const [type,offer]of [['New','IELTS - Học bổng ghi danh'],['Renew','IELTS - Học bổng tái phí'],['Renew','IELTS - New Price 2026']]){
+  const options={course:IELTS(1),group:'IELTS',pkg:'6 months',type,offer},open=calc(options),approved=calc({...options,approve:true});
+  assert.deepEqual(open.promotion.checks,[CONDITION],offer);assert.equal(open.promotion.blocking,true,offer);assert.equal(open.cells.Q,28455000,offer);
+  assert.deepEqual(approved.promotion.checks,[],offer);assert.equal(approved.promotion.blocking,false,offer);assert.equal(approved.cells.Q,28455000,offer);
+ }
+ // A Contract without the scholarship label has nothing to prove.
+ assert.ok(!calc({course:IELTS(1),group:'IELTS',pkg:'6 months'}).promotion.checks.includes(CONDITION));
 });
 
 test('IELTS 2027 stacks Early Renew 3% and the referral money in the order of rows 28-31',()=>{

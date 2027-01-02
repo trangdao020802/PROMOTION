@@ -197,7 +197,7 @@ export function promotionResult(cells, context, account, programs) {
     }
     if (p.id === 'clc') checks.push('XÁC MINH - CLC: đăng ký trước 30/06, trường hợp lệ và danh sách học bổng; hoàn tất trước 20/09');
     if (['early-renew','ielts-early'].includes(p.id)) checks.push('XÁC MINH - TÁI PHÍ SỚM: cần ngày hết phí và chứng từ full trước 2 tháng');
-    if (p.id === 'ielts2026') checks.push('XÁC MINH - IELTS: đúng khóa/giờ, ghi danh trong ngày hoặc tái phí trước 30 ngày');
+    if (['ielts2026','ielts-2027'].includes(p.id)) checks.push('XÁC MINH - IELTS: đúng khóa/giờ, ghi danh trong ngày hoặc tái phí trước 30 ngày');
     if (p.id.startsWith('ref-')) checks.push('XÁC MINH - REFERRAL/SIBLING: cần hồ sơ quan hệ và thời điểm nhận thưởng');
     if (p.id === 'four-centers') {
       if (!/RGI|TPU|LNQ|LBB/i.test(String(cells.B))) checks.push('CHECK - NGOÀI 4 TRUNG TÂM ĐƯỢC HỖ TRỢ');

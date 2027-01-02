@@ -59,7 +59,7 @@ Bộ tính dùng sheet **New price from 1st Jan 2027** (file 29.12.26) cho CT c�
 | IELTS (6 / 9 / 12 / 15 / 18 tháng) | Giữ học phí và học bổng 2026; cộng Early Renew 3% và Referral/Sibling 1.000.000 (Layer 3: 800.000) như cũ | `IELTS Price & Promotion` B2–B3 ghi *trở đi*, không có ngày kết thúc |
 | VTDH 2026 (CT 2 tháng và CT cuối 10 tháng) | Giữ giá tháng và học bổng đúng hạn 10.000.000 / 7.500.000 | Sheet 2027 G108 dẫn về tab `Vững tin đồng hành 2026` |
 
-- Nhãn `IELTS - Học bổng ghi danh` / `IELTS - Học bổng tái phí` trên CT năm 2027 dùng học bổng IELTS. Nhãn ưu đãi gói dài 2027 của ATLS đặt trên CT IELTS hoặc VTDH báo *CHECK - ƯU ĐÃI GÓI DÀI 2027* và không tính tiền giảm.
+- Nhãn `IELTS - Học bổng ghi danh` / `IELTS - Học bổng tái phí` trên CT năm 2027 dùng học bổng IELTS. Tiền giảm được tính ngay, nhưng CT báo *XÁC MINH - IELTS* cho đến khi bạn duyệt điều kiện ghi danh trong ngày hoặc tái phí trước 30 ngày hết phí (`IELTS Price & Promotion` J9, J21). Nhãn ưu đãi gói dài 2027 của ATLS đặt trên CT IELTS hoặc VTDH báo *CHECK - ƯU ĐÃI GÓI DÀI 2027* và không tính tiền giảm.
 - Vẫn CHECK vì file không có giá cho 2027: gói trải nghiệm và gói lẻ 1–2 tháng (`Thông tin khác` B2 chỉ ghi 01/10–31/10/2026), Premium (hai bảng khác nhau), các gói giá 2024, chia đôi 18 / 24 tháng.
 
 ## Học phí tháng 12/2026
