@@ -1,4 +1,5 @@
 import style from './xlsx-style.json' with {type:'json'};
+import {zipWriter} from './zip.mjs';
 export const XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const encoder=new TextEncoder();
 const xml=value=>String(value??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
@@ -24,25 +25,10 @@ export function spreadsheetNumber(value,header){
  else s=s.replace(',','.');
  const n=Number(s);return Number.isFinite(n)&&Math.abs(n)<1e15?n:value;
 }
-const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
-const crc32=bytes=>{let n=0xffffffff;for(const b of bytes)n=crcTable[(n^b)&255]^(n>>>8);return (n^0xffffffff)>>>0;};
-const concat=chunks=>{const result=new Uint8Array(chunks.reduce((n,c)=>n+c.length,0));let offset=0;for(const c of chunks){result.set(c,offset);offset+=c.length;}return result;};
-async function compressed(bytes){
- if(typeof CompressionStream!=='function')return {bytes,method:0};
- try{const stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate')),zlib=new Uint8Array(await new Response(stream).arrayBuffer());
-  if(zlib.length>6&&!(zlib[1]&32)&&zlib.length-6<bytes.length)return {bytes:zlib.slice(2,-4),method:8};
- }catch{}
- return {bytes,method:0};
-}
 async function zip(files){
- const local=[],central=[];let offset=0;
- for(const [path,text]of Object.entries(files)){
-  const name=encoder.encode(path),raw=encoder.encode(text),data=await compressed(raw),crc=crc32(raw),header=new Uint8Array(30),h=new DataView(header.buffer);
-  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(8,data.method,true);h.setUint32(14,crc,true);h.setUint32(18,data.bytes.length,true);h.setUint32(22,raw.length,true);h.setUint16(26,name.length,true);
-  local.push(header,name,data.bytes);
-  const entry=new Uint8Array(46),e=new DataView(entry.buffer);e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x800,true);e.setUint16(10,data.method,true);e.setUint32(16,crc,true);e.setUint32(20,data.bytes.length,true);e.setUint32(24,raw.length,true);e.setUint16(28,name.length,true);e.setUint32(42,offset,true);central.push(entry,name);offset+=header.length+name.length+data.bytes.length;
- }
- const directory=concat(central),end=new Uint8Array(22),v=new DataView(end.buffer),count=Object.keys(files).length;v.setUint32(0,0x06054b50,true);v.setUint16(8,count,true);v.setUint16(10,count,true);v.setUint32(12,directory.length,true);v.setUint32(16,offset,true);return concat([...local,directory,end]);
+ const archive=zipWriter();
+ for(const [path,text]of Object.entries(files))await archive.add(path,encoder.encode(text));
+ return new Uint8Array(await archive.finish().arrayBuffer());
 }
 const declaration='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 const main='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';

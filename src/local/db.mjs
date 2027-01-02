@@ -21,7 +21,25 @@ export async function versioned(store,id,version,create){
   tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(error||tx.error);tx.onabort=()=>reject(error||tx.error||Error('Chưa lưu được dữ liệu.'));
  });
 }
-export async function backup(){const pairs=await Promise.all(STORES.map(async s=>[s,await all(s)]));return Object.fromEntries(pairs)}
+// Backup reads every store in one transaction, so no record changes halfway.
+async function readEach(stores,method){
+ const d=await database();return new Promise((resolve,reject)=>{
+  const tx=d.transaction(stores,'readonly'),result={};
+  for(const s of stores){const r=tx.objectStore(s)[method]();r.onsuccess=()=>{result[s]=r.result;};}
+  tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Chưa đọc được dữ liệu.'));
+ });
+}
+export const readAll=stores=>readEach(stores,'getAll');
+export const countAll=stores=>readEach(stores,'count');
+// Replaces the content of every store in one transaction: either all of the new
+// data is saved, or the old data stays exactly as it was.
+export async function replaceAll(values){
+ const d=await database();return new Promise((resolve,reject)=>{
+  const tx=d.transaction(STORES,'readwrite');let error;
+  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(error||tx.error);tx.onabort=()=>reject(error||tx.error||Error('Chưa lưu được dữ liệu.'));
+  try{for(const name of STORES){const s=tx.objectStore(name);s.clear();for(const value of values[name]??[])s.put(value);}}catch(e){error=e;tx.abort();}
+ });
+}
 
 // Pointer + immutable version are committed together; an interrupted save
 // cannot leave a half-applied price book. The lease also covers other tabs.

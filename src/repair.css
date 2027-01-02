@@ -205,3 +205,26 @@
 .manual-report-file:focus-within{outline:2px solid #21684f;outline-offset:2px}
 /* One-click periods when the chosen dates hold no payment line. */
 .import-periods{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+/* Backup and restore of everything this browser keeps for Promotion. */
+.backup-dialog{width:min(640px,100vw - 40px);height:fit-content;margin:auto}.backup-dialog .upload-inner{height:auto;max-height:92dvh}
+.backup-dialog section+section{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.backup-dialog h3{margin:0 0 6px;font-size:17px;font-weight:700}
+.backup-dialog .upload-body p{margin:0 0 12px;max-width:60ch;font-size:14px;line-height:1.55}
+.backup-dialog .upload-body button{min-height:40px}
+.backup-dialog a{color:#1b5c46;text-decoration:underline;text-underline-offset:2px}
+.backup-last{display:block;margin-top:2px;color:var(--muted);font-size:12px;font-weight:400}
+.backup-dialog .backup-warning{color:#6b4b12}
+.backup-status,.backup-error{margin:0;padding:12px 28px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+.backup-status{background:#eef7f2;color:#1b5c46;font-weight:650}
+.backup-error{background:#fdf3ef;color:#8a3216}
+.backup-dialog .backup-none{margin:10px 0 0}
+.backup-saved{margin-top:14px;overflow-wrap:anywhere}
+.backup-preview{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#f8faf6}
+.backup-preview table{width:100%;margin:0 0 14px;border-collapse:collapse;font-size:14px}
+.backup-preview th,.backup-preview td{padding:7px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.backup-preview thead th{color:var(--muted);font-size:12px}
+.backup-preview td,.backup-preview thead th:not(:first-child){width:6.5rem;text-align:right;font-variant-numeric:tabular-nums}
+.backup-confirm{display:flex;align-items:flex-start;gap:9px;margin:14px 0;font-size:14px;line-height:1.45;cursor:pointer}
+.backup-confirm input{flex:none;width:18px;height:18px;margin:1px 0 0}
+.backup-restored{border-color:#a9c9ba;background:#eef7f2;color:#1b5c46}
+@media(max-width:700px){.backup-dialog{width:100vw;max-width:100%;height:100dvh;max-height:100dvh;margin:0;padding:0}.backup-dialog .upload-inner{height:100%;max-height:none}.backup-preview td,.backup-preview thead th:not(:first-child){width:4.5rem}}

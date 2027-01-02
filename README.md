@@ -1,3 +1,13 @@
+## Sao lưu và khôi phục dữ liệu
+
+Mọi dữ liệu Promotion nằm trong một trình duyệt. Mở **Cài đặt (bánh răng) → Sao lưu & khôi phục** để giữ một bản bên ngoài.
+
+- **Tải bản sao lưu:** tạo một file ZIP gồm bộ nguồn, chỉnh sửa, phê duyệt, voucher, link Hub, dữ liệu đọc từ Hub, chính sách đã cập nhật, file nguồn gốc và minh chứng. Trang đọc lại toàn bộ file trước khi tải về. File có thông tin học viên và **không đặt mật khẩu**, chỉ lưu ở nơi riêng tư.
+- **Khôi phục:** chọn file ZIP, xem so sánh với dữ liệu đang có, rồi xác nhận. File hỏng, file lạ hoặc file từ phiên bản mới hơn bị từ chối trước khi thay đổi bất cứ gì. Khôi phục **thay toàn bộ** dữ liệu đang có, không gộp hai máy. Nếu không lưu được trọn vẹn, dữ liệu cũ giữ nguyên.
+- **Không nằm trong file:** kết quả tính đã lưu (trang tự tính lại) và thư mục báo cáo đã chọn trên máy (chọn lại sau khi đổi máy).
+
+Định dạng file ở `src/core/backup.mjs`. Khi thêm kho dữ liệu mới vào `src/local/db.mjs`, thêm tên kho vào `BACKUP_STORES`.
+
 ## Bộ nguồn trên 10.000 dòng thanh toán
 
 Mỗi bộ nguồn nhận tối đa **50.000** dòng thanh toán trong kỳ (trước đây 2.000). Tổng dòng thu, chuyển tiền và Export liên quan tối đa 150.000.
