@@ -31,6 +31,10 @@ export function earlyRenewalCash(label){
  const match=/^hoc bong tai phi som\s*[-–—]\s*giam tien\s*[-–—]\s*giam\s+(1[.,]?000[.,]?000|(?:750|500|375)[.,]?000)(?:\s*(?:vnd|d))?(?:\s*[-–—]\s*lop\s+([34])\s*(?:h|gio)\s*\/\s*tuan)?$/.exec(discountLabelKey(label));
  return match?{amount:Number(match[1].replace(/[.,]/g,'')),hours:match[2]?Number(match[2]):null}:null;
 }
+// The IELTS scholarship names no year. Its table is open-ended, so a Contract
+// from 01/01/2027 keeps it; the ATLS "Ưu đãi / Học bổng" of 2027 is another offer.
+const IELTS_SCHOLARSHIP=/^ielts\s*[-–—]\s*(?:hoc bong (?:ghi danh|tai phi)|new price 2026)$/;
+export const ieltsScholarship2027=(label,date)=>typeof date==='number'&&date>=serial('2027-01-01')&&date<serial('2028-01-01')&&IELTS_SCHOLARSHIP.test(discountLabelKey(label));
 const ieltsEarlyRenewal=label=>/^ielts\s*[-–—]\s*early\s+renew(?:al)?\b/.test(discountLabelKey(label));
 export function discountPolicyMatch(label,date,regime){
  const offers=discountOffers(label);
@@ -45,6 +49,7 @@ export function discountPolicyMatch(label,date,regime){
  const early=earlyRenewalCash(offers[0]??label);
  if(early)return {keys:['Tái phí sớm giảm tiền',early.amount+' VND'],kind:'renew-cash',ruleKey:'EARLY_RENEW',programIds:['early-renew'],period:null,issues:[],earlyAmount:early.amount,earlyHours:early.hours};
  if(ieltsEarlyRenewal(offers[0]??label))return {keys:['IELTS Early Renew','3%'],kind:'renew-cash',ruleKey:'IELTS_EARLY_RENEW',programIds:['ielts-early'],period:null,issues:[],earlyRate:.03};
+ if(ieltsScholarship2027(offers[0]??label,date))return {keys:['IELTS','Học bổng'],kind:'cash',ruleKey:null,programIds:['ielts-2027'],period:null,issues:[]};
  const siblingAmount=fixedSiblingAmount(offers[0]??label),fixedAmount=siblingAmount??fixedReferralAmount(offers[0]??label);
  if(fixedAmount!==null){
   // The amount depends on the Contract date and package: addon-schedule.mjs.
@@ -156,7 +161,7 @@ export function matchingPrograms(label, programs, date) {
   const offers=discountOffers(label);
   if(offers.length>1)return [...new Map(offers.flatMap(offer=>matchingPrograms(offer,programs,date)).map(p=>[p.id,p])).values()];
   const match=discountPolicyMatch(label,date),text=discountLabelKey(label).replace(/[–—_:-]/g,' ').replace(/\s+/g,' ');
-  if(match.kind==='renew-cash')return programs.filter(p=>match.programIds.includes(p.id));
+  if(match.kind==='renew-cash'||match.programIds.includes('ielts-2027'))return programs.filter(p=>match.programIds.includes(p.id));
   let found = programs.filter(p => p.match.some(pattern => new RegExp(pattern,'iu').test(label)||new RegExp(normalize(pattern).replace(/ - /g,' ').replace(/ /g,'\\s+'),'iu').test(text)));
   if(match.programIds.length){found=found.filter(p=>!['oct-base','q4','sep-bigbang'].includes(p.id));for(const id of match.programIds){const p=programs.find(p=>p.id===id);if(p&&!found.includes(p))found.push(p);}}
   // "siblings" in a Q4 price/month label describes the course, not a June/July

@@ -121,11 +121,13 @@ test('a 2027 Contract computes Course fee, Discount and Total fee from the 2027 
 });
 
 test('the 2027 schedule is in the price table, RULE, programmes and source manifest',()=>{
- const catalogue=buildPriceCatalogue(policy),rows=catalogue.filter(row=>row.regime==='y2027');
+ // The ATLS/AGLS sheet; IELTS and VTDH rows are in price-2027-special.test.mjs.
+ const atls=row=>row.regime==='y2027'&&['standard','split'].includes(row.variant);
+ const catalogue=buildPriceCatalogue(policy),rows=catalogue.filter(atls);
  assert.equal(rows.length,96);
  assert.ok(rows.every(row=>row.status==='ready'&&row.regimeLabel==='Học phí từ 01/01/2027'&&row.from==='2027-01-01'));
  assert.equal(new Set(rows.map(row=>row.pricingKey)).size,96);
- assert.equal(policyRuleCatalogue(policy,catalogue).filter(row=>row.regime==='y2027').length,96);
+ assert.equal(policyRuleCatalogue(policy,catalogue).filter(atls).length,96);
  const program=policy.programs.find(item=>item.id==='price-2027');
  assert.deepEqual([program.title,program.from],['Học phí từ 01/01/2027','2027-01-01']);
  const source=policy.priceEvidence.sources.find(item=>item.file===snapshot.source.file);

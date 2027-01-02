@@ -24,6 +24,9 @@ export function offerConsistencyChecks(cells,context,pricing){
    if(m.kind==='months'&&/^new$/i.test(text(context.contractType)))checks.push('CHECK - THÁNG LOYALTY CHỈ DÀNH CHO HỌC VIÊN CURRENT ĐỦ ĐIỀU KIỆN');
   }
   if(m.weekGift>0&&m.ruleKey&&pricing&&!context.customPolicy&&addon.type!=='unknown'&&m.weekGift!==(addon.weeks||0))checks.push('CHECK - SỐ TUẦN TẶNG REFERRAL KHÁC RULE CỦA GÓI: '+offers[i]);
+  // The 2027 offers belong to the ATLS table. IELTS has its own scholarship and
+  // VTDH only the on-time payment (2027 sheet G108, VTDH tab B5).
+  if(String(m.ruleKey).startsWith('PRICE27_')&&['ielts','vtdh'].includes(pricing?.identity?.variant)&&!pricing.override&&!context.customPolicy)checks.push('CHECK - ƯU ĐÃI GÓI DÀI 2027 KHÔNG ÁP DỤNG CHO '+pricing.identity.variant.toUpperCase()+': '+offers[i]);
   if(['sibling-cash','renew-cash','referral'].includes(m.kind)||/on\s*top|flash\s*sale/.test(label))continue;
   const layer=/\blayer\s*([123])\b/.exec(label),hours=/\b([34])\s*(?:hrs?|hours?|gio)\s*\/\s*(?:week|tuan)\b/.exec(label);
   if(layer&&Number(layer[1])!==pricing?.layer)checks.push('CHECK - LAYER TRONG DISCOUNT KHÁC COURSE FEE KOC: '+offers[i]);
