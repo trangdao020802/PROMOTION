@@ -71,6 +71,7 @@ $r=Run @((Blocked 7 -1)) @('Hub24') @('') @($null,(Saved (Table 7 -1)));Check 'a
 $r=Run @((Blocked 7 -1)) @('Hub24') @('') @("From: <Saved by Blink>`r`nSnapshot-Content-Location: $($item.Url)`r`n`r`nContent-Type: text/html`r`n`r`n<table>");Check 'a single-file save says which type to choose' (-not $r.Ok -and $r.Why -match 'Webpage, Complete')
 $r=Run @('<html><body><div>Payment List</div></body></html>') @('Hub24') @('') @((Saved (Table 7 7)));Check 'a page that shows no table in the copy for a minute is also read by saving it' ($r.Ok -and $script:took -ge 60 -and $script:took -lt 90)
 $r=Run @((Table 300 300)) @('Hub24') @('') @((Saved (Table 300 300)));Check 'a page that can be copied is not saved' ($r.Ok -and $script:saves -eq 0)
+$r=Run @('<html><body><h1>Payment List</h1><div>Showing 1 to 40 of 40 entries</div></body></html>') @('Hub24') @('') @((Saved (Table 40 40)));Check 'a table missing from the copy, with its row count still there, is saved at once' ($r.Ok -and $r.Total -eq 40 -and $script:took -lt 30)
 # The cursor can end up anywhere, also in the browser's own buttons: saving the page does not depend on it.
 $r=Run @($null) @('Hub24') @('') @((Saved (Table 40 40)));Check 'a page that gives no copy three times is saved instead' ($r.Ok -and $r.Total -eq 40 -and $script:saves -eq 1 -and $script:tabs -eq 2 -and $script:took -lt 30)
 $edge=ConvertFrom-CfHtml (Cf '' "<html>`r`n<body>`r`n<!--StartFragment--><a href=`"$($item.Url.Replace('&','&amp;'))`">Hub24</a><!--EndFragment-->`r`n</body>`r`n</html>")

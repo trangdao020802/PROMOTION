@@ -204,6 +204,8 @@ function Get-CopyState($Copy,$Item) {
  }
  # Ô bị cấm bôi đen thì trình duyệt bỏ khỏi bản chép, chỉ để lại dòng trống.
  $blank=(-not $Copy.Saved) -and [regex]::IsMatch($html,'(?i)<tr[^>]*>(?:\s|&nbsp;|<(?!/tr)[^>]*>)*</tr>')
+ # Cả bảng bị cấm: bản chép không có bảng nào, chỉ còn câu đếm số dòng ở dưới bảng.
+ if(-not $Copy.Saved -and $html -notmatch '(?i)<table' -and $plain -match '(?i)Showing\s+[\d.,]+\s+to\s+[\d.,]*[1-9]'){$blank=$true}
  if(-not $found -and -not $blank){$result.State='loading';return $result}
  $code='[A-Z]{1,8}\d{0,6}-(?:PAY|CT|DEP)-\d+';if($Item.Code){$code='[A-Z0-9]-'+$Item.Code+'-\d{4}'}
  # Có mã mà chưa có link: lấy lại bằng cách lưu trang.

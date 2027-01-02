@@ -70,6 +70,22 @@ Start-Process 'promotion-hub:v4/bao-cao/2027-01/0/1%22%20-Month%202026-12';Start
 Check 'a link of any other form does nothing' ((Get-ChildItem $folder -Filter '*.html').Count -eq $before -and -not (Get-Process chrome,msedge -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -match '2026-12'))
 Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object CommandLine -match 'promotion-hub:' | ForEach-Object {Stop-Process -Id $_.ProcessId -Force}
 
+# --- The same in Chrome, as on a computer where Chrome is the default browser.
+Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+$chrome=(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe').'(default)'
+Start-Process $chrome '--no-first-run about:blank';Start-Sleep 8
+$run=Join-Path $work 'chrome.ps1'
+Set-Content -LiteralPath $run -Encoding UTF8 -Value ". '$installed'`r`nfunction Get-BrowserPath { '$chrome' }`r`nexit (@(Start-HubReports @(Get-HubPlan '2026-12' 0 @('transfer','export')))[-1])"
+$job=Start-Process $shell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$run`"" -PassThru
+$page=Wait-File 'Hub_TransferPaymentList_2026-12.html' 120
+Check 'Chrome: a report whose cells cannot be copied is taken through the save dialog' (([regex]::Matches($page,'Transfer fee')).Count -eq 40) "length $($page.Length)"
+$page=Wait-File 'Hub_PaymentByCourse_2026-12.html' 90
+Check 'Chrome: a report that can be copied is saved' (([regex]::Matches($page,'QA2701-CT-')).Count -eq 12) "length $($page.Length)"
+if($script:failures){Explain}
+Check 'nothing was saved anywhere else' (-not (Get-ChildItem (Join-Path $env:USERPROFILE 'Downloads') -ErrorAction SilentlyContinue | Where-Object Extension -match 'htm'))
+if(-not $job.HasExited){Start-Sleep 5;Stop-Process -Id $job.Id -Force -ErrorAction SilentlyContinue}
+$before=(Get-ChildItem $folder -Filter '*.html').Count
+
 # --- Removal.
 $text=('XOA',''|& $shell -NoProfile -ExecutionPolicy Bypass -File $program) -join "`n"
 Check 'XOA removes the program and the link, and keeps the reports' (-not (Test-Path 'HKCU:\Software\Classes\promotion-hub') -and -not (Test-Path $installed) -and (Get-ChildItem $folder -Filter '*.html').Count -eq $before) $text
