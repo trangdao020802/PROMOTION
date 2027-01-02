@@ -12,6 +12,15 @@ $script:failures=0
 function Check($name,$ok,$more=''){if($ok){Write-Host "ok   $name"}else{$script:failures++;Write-Host "FAIL $name $more";Write-Host "::error::$name $more"}}
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 function Shot($name){try{$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$i=New-Object Drawing.Bitmap $b.Width,$b.Height;$g=[Drawing.Graphics]::FromImage($i);$g.CopyFromScreen(0,0,0,0,$i.Size);$i.Save((Join-Path $shots "$name.png"));$g.Dispose();$i.Dispose()}catch{Write-Host "no screenshot: $($_.Exception.Message)"}}
+function Show-Logs {
+ Write-Host '--- nhat-ky.txt';$log=Join-Path $folder 'nhat-ky.txt';if(Test-Path $log){Get-Content $log -Encoding UTF8 | ForEach-Object {Write-Host $_}}
+ Write-Host '--- made-up Hub';Get-Content (Join-Path $work 'hub.log'),(Join-Path $work 'hub-error.log')
+}
+function Explain {
+ Write-Host '--- windows and cursor';Get-Content (Join-Path $work 'watch.log') -Encoding UTF8 | Select-Object -Last 250 | ForEach-Object {Write-Host $_}
+ Write-Host '--- clipboard';try{Write-Host ([Windows.Forms.Clipboard]::GetDataObject().GetFormats() -join ', ');$t=[Windows.Forms.Clipboard]::GetText();Write-Host $t.Substring(0,[Math]::Min(300,$t.Length))}catch{Write-Host $_.Exception.Message}
+ Write-Host '--- saved elsewhere';Get-ChildItem (Join-Path $env:USERPROFILE 'Downloads'),([Environment]::GetFolderPath('MyDocuments')),([Environment]::GetFolderPath('Desktop')) -ErrorAction SilentlyContinue | ForEach-Object {Write-Host "$($_.FullName) $($_.Length)"}
+}
 
 # --- The made-up Hub, trusted by this machine only.
 Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`r`n127.0.0.1 hub24.apollo.vn"
@@ -36,6 +45,7 @@ $command=(Get-ItemProperty 'HKCU:\Software\Classes\promotion-hub\shell\open\comm
 Check 'the link starts the installed program only' ($command -eq "`"$shell`" -NoProfile -ExecutionPolicy RemoteSigned -File `"$installed`" -Link `"%1`"") $command
 
 # --- The link, as the browser hands it to Windows.
+$watch=Start-Process $shell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\watch.ps1`" -Out `"$(Join-Path $work 'watch.log')`"" -PassThru -WindowStyle Hidden
 function Wait-File($name,$seconds){
  $file=Join-Path $folder $name;$until=(Get-Date).AddSeconds($seconds);$n=0
  while((Get-Date) -lt $until){if(Test-Path $file){return [IO.File]::ReadAllText($file)};if($n++ % 10 -eq 0){Shot ($name+'-'+$n)};Start-Sleep 1}
@@ -44,6 +54,7 @@ function Wait-File($name,$seconds){
 Start-Process 'promotion-hub:v4/bao-cao/2027-01/0/12'
 $page=Wait-File 'Hub_TransferPaymentList_2027-01.html' 150
 Check 'a report whose cells cannot be copied is taken through the save dialog' (([regex]::Matches($page,'Transfer fee')).Count -eq 40 -and $page -match 'Transfer date') "length $($page.Length)"
+if(-not $page){Explain;Show-Logs;exit 1}   # The next ones wait for this one, so they would only repeat it.
 Check 'nothing but the table is kept' ($page -and $page -notmatch '<script|<input|user-select')
 $page=Wait-File 'Hub_PaymentByCourse_2027-01.html' 120
 if(-not $page){$page=Wait-File 'Hub_ExportByCourse_2027-01.html' 1}
@@ -63,7 +74,6 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object Com
 $text=('XOA',''|& $shell -NoProfile -ExecutionPolicy Bypass -File $program) -join "`n"
 Check 'XOA removes the program and the link, and keeps the reports' (-not (Test-Path 'HKCU:\Software\Classes\promotion-hub') -and -not (Test-Path $installed) -and (Get-ChildItem $folder -Filter '*.html').Count -eq $before) $text
 
-Write-Host '--- nhat-ky.txt';$log=Join-Path $folder 'nhat-ky.txt';if(Test-Path $log){Get-Content $log -Encoding UTF8 | ForEach-Object {Write-Host $_}}
-Write-Host '--- made-up Hub';Get-Content (Join-Path $work 'hub.log'),(Join-Path $work 'hub-error.log')
-Stop-Process -Id $node.Id -Force
+Show-Logs
+Stop-Process -Id $node.Id,$watch.Id -Force
 Write-Host "failures: $script:failures";exit [int]($script:failures -gt 0)

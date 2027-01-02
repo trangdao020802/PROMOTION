@@ -1,4 +1,4 @@
-# Logic checks of reference/desktop/promotion-lay-bao-cao.ps1 (run by report-folder.test.mjs).
+﻿# Logic checks of reference/desktop/promotion-lay-bao-cao.ps1 (run by report-folder.test.mjs).
 . $args[0]
 $ErrorActionPreference='Stop'
 $fail=0;function Check($name,$ok){if($ok){"ok   $name"}else{"FAIL $name";$script:fail++}}
@@ -112,3 +112,4 @@ Add-Type -TypeDefinition $WindowsCode;Check 'windows code compiles' ([bool]('Pro
 Check 'choice 31' (((Get-ReportIds '31') -join ',') -eq 'payment,transfer')
 Remove-Item -Recurse -Force $dir
 "failures: $fail"
+exit [int]($fail -gt 0)
