@@ -50,6 +50,6 @@ test('week awards survive policy import and catalogue without becoming half a mo
  const policy=mergePolicyPack(policyData(),{id:'qa-weeks',rows:imported}),price=priceFor({policy},cells,{group:'ATLS',contractType:'New'}),shown=buildPriceCatalogue(policy).find(r=>r.id.startsWith('update-qa-weeks-'));
  assert.equal(price.straightWeeks,2);assert.equal(shown.straightWeeks,2);assert.equal(shown.straight,0);
 });
-test('all 268 published supplement rows retain their existing product and duration identities',()=>{
- const rows=policyData().typedPrices;assert.equal(rows.length,268);for(const r of rows)assert.deepEqual(policyIdentityErrors(r),[],r.variant+' '+r.packageKey);
+test('all 331 published supplement rows retain their existing product and duration identities',()=>{
+ const rows=policyData().typedPrices;assert.equal(rows.length,331);for(const r of rows)assert.deepEqual(policyIdentityErrors(r),[],r.variant+' '+r.packageKey);
 });

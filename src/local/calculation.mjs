@@ -160,7 +160,7 @@ class IndependentCalculator{
   }
   if(cells.BD!=='OK')checks.push(cells.BD);
   const offerChecks=legacy?[]:offerConsistencyChecks(cells,context,pricing);
-  const identityIssues=offerChecks.filter(message=>/^CHECK - (?:LAYER TRONG|GIỜ TRONG|GÓI TRONG|LOẠI GÓI TRONG|GÓI VTDH TRONG)/.test(message));
+  const identityIssues=offerChecks.filter(message=>/^CHECK - (?:LAYER TRONG|GIỜ TRONG|GÓI TRONG|LOẠI GÓI TRONG|GÓI VTDH TRONG|ƯU ĐÃI GÓI DÀI 2027)/.test(message));
   const ambiguousCash=!hubActive&&!legacy&&!customOffer?[...offerChecks,...match.issues].filter(message=>/^CHECK - (?:NHIỀU ƯU ĐÃI GIẢM NỀN|KEY DISCOUNT MÂU THUẪN|QUÁ 4 ƯU ĐÃI)/.test(message)):[];
   const invalidCash=[...identityIssues,...ambiguousCash];
   if(invalidCash.length){cells.N=null;cells.BO=invalidCash[0];for(const part of discountComponents)part.amount=null;}

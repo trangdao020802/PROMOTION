@@ -2,6 +2,7 @@
 // result or collected amount supplies a price or a discount.
 import {regularMonthlyPrice} from './monthly-price.mjs';
 import {packageIdentity} from './pricing-key.mjs';
+import {discountOffers,ieltsScholarship2027} from './promotions.mjs';
 const text=x=>String(x??'').trim();
 export function auditPriceFor(data,{course,hours,pkg,date,layer,cells,context}){
  const audit=data.policy.auditPolicy;
@@ -30,7 +31,8 @@ export const voucherBasisFor=(data,date)=>auditReferenceApplies(data,date)?data.
 
 export function auditPolicyChecks(data,cells,context,account,receipts=[]){
  const audit=data.policy.auditPolicy;if(!audit)return [];
- const checks=[],label=text(cells.L),normalize=s=>text(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+ // The calendar dates the ATLS scholarships of 2026, not the IELTS one of 2027.
+ const checks=[],label=discountOffers(cells.L).filter(offer=>!ieltsScholarship2027(offer,cells.D)).join(';'),normalize=s=>text(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
  for(const rule of audit.calendar){
   if(!(rule.AV&&rule.AV===cells.AL||rule.AW&&normalize(label).includes(normalize(rule.AW))))continue;
   const prefix=rule.BE==='CHECK'?'CHECK':'XÁC MINH';

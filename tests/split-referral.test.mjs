@@ -146,7 +146,8 @@ test('a Q4 Contract uses the Q4 referral programme when the label names no perio
 });
 
 test('RULE shows 2 referral weeks for the split package and 1 month for regular packages from 12 months',()=>{
- const rules=policyRuleCatalogue(policy),of=(regime,key)=>rules.filter(r=>r.regime===regime&&String(r.packageKey)===key);
+ // IELTS and VTDH also have 2027 rows; their referral is money, not months.
+ const rules=policyRuleCatalogue(policy).filter(r=>!['ielts','vtdh'].includes(r.variant)),of=(regime,key)=>rules.filter(r=>r.regime===regime&&String(r.packageKey)===key);
  for(const regime of ['q4','y2027']){assert.ok(of(regime,'36 SPLIT').length);for(const r of of(regime,'36 SPLIT'))assert.match(r.benefit,/referral \+2 tuần/);}
  for(const regime of ['q4','y2027'])for(const key of ['36','24','18','12']){assert.ok(of(regime,key).length);for(const r of of(regime,key))assert.match(r.benefit,/referral \+1 tháng/);}
  for(const key of ['3','6','9'])for(const r of of('y2027',key))assert.match(r.conditions,/giảm (?:1\.000\.000|800\.000) VND/);
