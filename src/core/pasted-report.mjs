@@ -1,5 +1,5 @@
 // Hub reports taken by hand: the user copies the report table (or saves the
-// page) in their own Hub tab and gives it to Promotion. No browser extension.
+// page) in their own Hub tab and gives it to Promotion.
 import {HUB_REPORTS,MAX_REPORT_ROWS,MAX_REPORT_BYTES,detailHeaders,flattenHeaders,reportDateStatus,reportPeriod,reportURL} from './hub-report-rules.mjs';
 import {hubReportPlan} from './source-composition.mjs';
 
@@ -61,6 +61,9 @@ function findHeader(rows){
  }
  return null;
 }
+
+/** Whether one of the tables is a Hub report (not a contract or deposit list). */
+export const isHubReport=tables=>(tables??[]).some(rows=>!!findHeader(rows));
 
 function monthsOf(headers,rows,report){
  const name=norm(HUB_REPORTS[report].dateField),column=headers.findIndex(h=>norm(h)===name);

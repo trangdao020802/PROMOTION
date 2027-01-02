@@ -1,7 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {projectContractDetail,parseContractDetailProjection} from '../src/core/hub-course-network.mjs';
+import {projectContractDetail,parseContractDetailProjection} from './helpers/hub-course-network.mjs';
 import {resolveCourseInfo} from '../src/core/course-info.mjs';
-import {missingContractInputs} from '../src/core/hub-course.mjs';
 import {AuditEngine} from '../src/local/calculation.mjs';import {buildModel} from '../src/local/model.mjs';
 import {policyData} from '../scripts/policy-data.mjs';import {dateSerial} from '../src/core/verification.mjs';
 const identity={ct:'TC2610-CT-0049893',student:'QA-MASTER-OFFERS',url:'https://hub24.apollo.vn:7777/contract/detail/9893'},api='https://hub24.apollo.vn:7777/qa/GetContractDetail?contractId=9893';
@@ -14,7 +13,7 @@ function fixture(){
  return {engine,record,raw,calculate:patch=>engine.calculate(record,patch)};
 }
 test('master CT names fill detail Discount apply, calculate 3,870,000 reduction and 163 total hours',()=>{
- const f=fixture(),before=f.calculate();assert.equal(before.cells.L,null);assert.equal(before.cells.N,null);assert.equal(before.cells.Q,null);assert.ok(missingContractInputs(before).includes('L'));
+ const f=fixture(),before=f.calculate();assert.equal(before.cells.L,null);assert.equal(before.cells.N,null);assert.equal(before.cells.Q,null);
  const payload=parseContractDetailProjection(projectContractDetail(f.raw,api,identity.url),identity).payload;assert.equal(payload.discount,names.join(';'));assert.equal(payload.giftcode,'0');
  f.engine.updateCourseSource(payload);const after=f.calculate();assert.equal(after.cells.L,names.join(';'));assert.equal(after.cells.K,'0');assert.equal(after.cells.M,38700000);assert.equal(after.cells.N,3870000);assert.equal(after.cells.O,0);assert.equal(after.cells.Q,34830000);assert.equal(after.cells.extraHours,12.5);assert.equal(after.cells.R,163);assert.equal(after.cells.AA,0);assert.equal(after.cells.AC,0);
  const manual=f.calculate({L:'0'});assert.equal(manual.cells.L,'0');assert.equal(manual.cells.N,0);assert.equal(manual.cells.AC,-3870000);

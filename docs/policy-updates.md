@@ -36,8 +36,5 @@ Gói `12 months (S26-2)` có 12 tháng và khóa gói `S26-2|12M`. `12 months (S
 
 Với dữ liệu phát hành hiện tại, dòng tham chiếu AGLS Layer 1, 3 giờ/tuần, 12 tháng S26-2 giữ 38.700.000 VND và Report 43.200.000 VND trong phần căn cứ. Chúng chưa phải giá gốc được bộ tính chấp nhận cho gói hè. Giá, giảm, net, kỳ trả góp và các quyền lợi tiếp tục chưa xác định cho đến khi có chính sách đúng phiên bản. Việc duyệt điều kiện hồ sơ không tạo ra giá còn thiếu.
 
-Cầu nối 1.6.6 dùng GetContractDetail ở route thực sự quan sát được; thử đọc HTML tĩnh của URL CT đã xác minh trước khi phải nạp ứng dụng Hub trong khung ẩn. MutationObserver xử lý ngay khi Course info xuất hiện. Khung ẩn giữ nguyên URL/focus của tab Hub. Luồng tự gắn link và lấy Input không tạo/đổi/đóng tab; lỗi và hủy cũng không mở tab dự phòng.
 
 Lưu từng CT tái sử dụng chỉ mục nhận diện của bộ nguồn, chỉ cập nhật nguồn khóa học/CT bị ảnh hưởng và gửi một gói nhỏ sang worker. Tiến độ vẫn lưu theo CT/học viên; thiếu dữ liệu tiếp tục ở lượt sau. Kiểm thử batch kiểm chứng một lần dựng nguồn cho nhiều CT, cùng kiểm thử HTML tĩnh, DOM mutation, nhầm học viên, hủy, timeout và không thao tác tab.
-
-Kiểm thử cầu nối dùng dữ liệu giả; tốc độ phản hồi thực của Hub và phiên đăng nhập riêng không thể đo từ môi trường này. Người dùng cần cập nhật cầu nối 1.6.6 rồi tải lại Promotion và tab Hub đã đăng nhập.

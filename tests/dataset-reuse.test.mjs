@@ -11,6 +11,7 @@ import {policyData} from '../scripts/policy-data.mjs';
 const db=`export const all=async s=>[...(qa.stores[s]??new Map()).values()].map(v=>structuredClone(v));
 export const get=async(s,id)=>structuredClone(qa.stores[s]?.get(id));
 export const put=async(s,v)=>{if(qa.failStore===s)throw Error('Lỗi lưu kiểm thử');(qa.stores[s]??=new Map()).set(v.id,structuredClone(v));return v;};
+export const fillEach=async()=>[];
 export const versioned=async(s,id,version,make)=>{if(((await get(s,id))?.version||0)!==version)throw Object.assign(Error('Dữ liệu đã được thay đổi ở tab khác.'),{conflict:true});const value={...make(await get(s,id)),id,version:version+1};return put(s,value);};
 export const activatePolicy=async()=>{};`;
 const compiled=build({entryPoints:[new URL('../src/local/api.mjs',import.meta.url).pathname],bundle:true,write:false,format:'cjs',platform:'node',plugins:[{name:'reuse-db',setup(b){b.onResolve({filter:/^\.\/db\.mjs$/},()=>({path:'db',namespace:'qa'}));b.onLoad({filter:/.*/,namespace:'qa'},()=>({contents:db,loader:'js'}));}}]});

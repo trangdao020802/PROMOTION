@@ -1,6 +1,9 @@
 ﻿<#
  Promotion - tự lấy báo cáo Hub (Windows PowerShell 5.1)
 
+ CHẠY MỘT LẦN trên mỗi máy: bấm chuột phải, chọn Run with PowerShell. Từ đó chỉ
+ cần bấm nút trên trang Promotion, không phải mở file này nữa.
+
  Chương trình làm thay các thao tác bạn vẫn làm bằng tay:
    mở báo cáo Hub trong trình duyệt đang đăng nhập -> chờ bảng tải xong
    -> Ctrl+A, Ctrl+C -> lưu thành file .html trong Documents\Promotion-Hub.
@@ -8,24 +11,39 @@
  bảng ra rồi xóa trang tạm.
  Trang Promotion theo dõi thư mục đó và tự nhận file.
 
- Chương trình KHÔNG đọc mật khẩu, không cài gì vào trình duyệt, không đổi
- cài đặt máy, không gửi dữ liệu đi đâu. Phím được gửi, và chỉ vào cửa sổ Hub:
+ Lần chạy đầu đặt hai thứ, chỉ cho tài khoản Windows đang dùng, không cần quyền
+ quản trị:
+   - bản sao của file này trong %LOCALAPPDATA%\Promotion-Hub
+   - khóa HKEY_CURRENT_USER\Software\Classes\promotion-hub, để link
+     "promotion-hub:" trên trang Promotion mở đúng chương trình này.
+ Link chỉ chọn được tháng và loại báo cáo; nội dung khác bị từ chối. Chính sách
+ PowerShell của tổ chức (nếu có) vẫn được áp dụng. Gỡ: chạy lại file, gõ XOA.
+
+ Chương trình KHÔNG đọc mật khẩu, không cài gì vào trình duyệt, không gửi dữ
+ liệu đi đâu. Phím được gửi, và chỉ vào cửa sổ Hub:
  Ctrl+A, Ctrl+C, Ctrl+S, Tab và F6 (đưa con trỏ ra khỏi ô lọc / thanh địa chỉ);
  trong hộp lưu trang: tên file tạm, Enter, hoặc Esc để đóng hộp.
 #>
-param([string]$Month='',[int]$History=-1,[string]$Reports='')
+param([string]$Link='',[string]$Month='',[int]$History=-1,[string]$Reports='')
 
 $HubOrigin='https://hub24.apollo.vn:7777'
 $PageSize=10000
-$Edition='bản 3'
+# Cùng số với REPORT_PROGRAM_EDITION trong src/core/hub-program.mjs.
+$Edition=4
+$LinkKey='HKCU:\Software\Classes\promotion-hub'
 # 'browser' là tên chương trình của Cốc Cốc.
 $Browsers=@('chrome','msedge','brave','chromium','browser','opera','vivaldi','firefox')
-# Cùng địa chỉ và bộ lọc với trang Promotion (reference/hub/report-core.js).
+# Cùng địa chỉ và bộ lọc với trang Promotion (src/core/hub-report-rules.mjs).
 $HubReports=@(
  @{Id='transfer';Path='TransferPaymentList';Limit=10;Region='region';Label='Transfer PaymentList';Centers='';Header=@('transfertype','transferdate')},
  @{Id='export';Path='PaymentByCourse';Limit=10;Region='regionId';Label='Payment By Course';Centers='';Header=@('finalpay','totalfinalpaymentamountinvoice|totalinvoiceamount')},
  @{Id='payment';Path='PaymentList';Limit=35;Region='region';Label='PaymentList';Centers='87_66_27_59_74_78_36_95_67_44_45_99_70_23';Header=@('paymentcode','vatinvoiceno')}
 )
+# Danh sách CT / DEP theo tháng, để lấy link chi tiết của từng mã.
+$HubLists=@{
+ c=@{Id='contract';Path='/contract/list';Code='CT';Label='Danh sách CT';File='ContractList'}
+ d=@{Id='deposit';Path='/Deposit/manage';Code='DEP';Label='Danh sách DEP';File='DepositList'}
+}
 
 function Get-HubUrl($Report,[string]$MonthText) {
  $first=[datetime]::ParseExact($MonthText+'-01','yyyy-MM-dd',[Globalization.CultureInfo]::InvariantCulture)
@@ -34,12 +52,29 @@ function Get-HubUrl($Report,[string]$MonthText) {
  return $url+'&ps='+$PageSize
 }
 
+function Get-ListPlan([string[]]$Keys) {
+ foreach($key in $Keys){
+  $list=$HubLists[$key.Substring(0,1)];$name='20'+$key.Substring(1,2)+'-'+$key.Substring(3,2)
+  $days=[datetime]::DaysInMonth([int]$name.Substring(0,4),[int]$name.Substring(5,2))
+  [pscustomobject]@{Id=$list.Id;Month=$name;Label=$list.Label+' '+$name;Url=($HubOrigin+$list.Path+'?startDate='+$name+'-01&endDate='+$name+'-'+$days+'&ps='+$PageSize);File='Hub_'+$list.File+'_'+$name+'.html';Header=@();Code=$list.Code;Limit=10}
+ }
+}
+
+# Link từ nút trên trang Promotion. Ai cũng có thể viết một link như vậy, nên chỉ
+# nhận đúng hai dạng dưới đây: tháng và loại báo cáo, hoặc các tháng của danh sách.
+#   promotion-hub:v4/bao-cao/2027-01/1/123      promotion-hub:v4/danh-sach/c2701.d2611
+function ConvertFrom-PageLink([string]$Text) {
+ if($Text.Length -gt 300 -or $Text -cnotmatch '\Apromotion-hub:v([0-9]{1,3})/(?:bao-cao/(20[0-9]{2}-(?:0[1-9]|1[0-2]))/([0-2])/([123]{1,3})|danh-sach/([cd][0-9]{2}(?:0[1-9]|1[0-2])(?:\.[cd][0-9]{2}(?:0[1-9]|1[0-2])){0,23}))/?\z'){return $null}
+ $lists=@();if($Matches[5]){$lists=@($Matches[5].Split('.') | Select-Object -Unique)}
+ return [pscustomobject]@{Edition=[int]$Matches[1];Month=[string]$Matches[2];History=[int]$Matches[3];Reports=[string]$Matches[4];Lists=$lists}
+}
+
 function Get-HubPlan([string]$MonthText,[int]$Earlier,[string[]]$Ids) {
  $first=[datetime]::ParseExact($MonthText+'-01','yyyy-MM-dd',[Globalization.CultureInfo]::InvariantCulture)
  for($i=0;$i -le $Earlier;$i++){
   $name=$first.AddMonths(-$i).ToString('yyyy-MM',[Globalization.CultureInfo]::InvariantCulture)
   foreach($report in $HubReports){
-   if($Ids -contains $report.Id){[pscustomobject]@{Id=$report.Id;Month=$name;Label=$report.Label+' '+$name;Url=(Get-HubUrl $report $name);File='Hub_'+$report.Path+'_'+$name+'.html';Header=$report.Header;Limit=$report.Limit}}
+   if($Ids -contains $report.Id){[pscustomobject]@{Id=$report.Id;Month=$name;Label=$report.Label+' '+$name;Url=(Get-HubUrl $report $name);File='Hub_'+$report.Path+'_'+$name+'.html';Header=$report.Header;Code='';Limit=$report.Limit}}
   }
  }
 }
@@ -64,16 +99,49 @@ function ConvertFrom-SavedPage([byte[]]$Bytes) {
  return [pscustomobject]@{Source=$source;Html=$html;Saved=$true;Single=($html -match '^\s*From: [\s\S]{0,2000}?Snapshot-Content-Location:')}
 }
 
-# Trang đã lưu còn mã, ô ẩn và thuộc tính (có thể có mã phiên đăng nhập): chỉ giữ chữ, bảng và ô gộp.
+# Link chi tiết CT / DEP nằm trong href hoặc onclick: viết lại thành href chuẩn, bỏ mọi thứ khác của thẻ đó.
+$DetailLink='href="https://hub24\.apollo\.vn:7777/(?:contract/detail|deposit/detail|deposit/view)(?:/|\?(?:id|depositId)=)\d{1,15}"'
+function Get-LinkedPage([string]$Html) {
+ return [regex]::Replace($Html,'(?i)<([a-z][\w:-]*)\b[^<>]*?["''(=;](?:https?://hub24\.apollo\.vn(?::7777)?)?/(contract/detail|deposit/detail|deposit/view)(/|\?(?:id|depositId)=)(\d{1,15})(?!\d)[^<>]*>','<$1 href="'+$HubOrigin+'/$2$3$4">')
+}
+
+# Danh sách không có link chi tiết: ghi cách Hub mở hồ sơ để sửa chương trình. Số thành #, bỏ mọi chữ nằm trong nháy và sau dấu =.
+function Get-LinkHint([string]$Html,[string]$Code) {
+ $row=[regex]::Match($Html,'(?is)<tr\b(?:(?!</tr>).)*?[A-Z0-9]-'+$Code+'-\d{4}(?:(?!</tr>).)*</tr>').Value
+ $seen=@([regex]::Matches($row,'(?i)<([a-z]+)\b[^<>]*?\s(href|onclick|ng-click)\s*=\s*"([^"]*)"') | ForEach-Object {
+  $value=[regex]::Replace([Net.WebUtility]::HtmlDecode($_.Groups[3].Value),'''[^'']*''|"[^"]*"','..');$value=[regex]::Replace($value,'=[^&]*','=..')
+  $value=[regex]::Replace([regex]::Replace($value,'\d+','#'),'[^A-Za-z/_.()?=&#:-]','');$_.Groups[1].Value+' '+$_.Groups[2].Value+'='+$value.Substring(0,[Math]::Min(70,$value.Length))
+ } | Select-Object -Unique -First 5)
+ if($seen.Count){return ($seen -join ' | ')}
+ return 'dòng không có href / onclick'
+}
+
+# Trang Deposit lọc ngày bằng một ô "01-12-2026 to 31-12-2026": đọc tên ô đó để mở đúng tháng.
+function Get-RangeUrl($Item,[string]$Html) {
+ foreach($tag in [regex]::Matches($Html,'(?i)<input\b[^<>]*>')){
+  if($tag.Value -notmatch '\svalue="\s*(\d{2})([-/])(\d{2})\2(20\d{2})( to | - )(\d{2})\2(\d{2})\2(20\d{2})\s*"'){continue}
+  $mark=$Matches[2];$join=$Matches[5];$from=$Matches[4]+'-'+$Matches[3]+'-'+$Matches[1];$to=$Matches[8]+'-'+$Matches[7]+'-'+$Matches[6]
+  $last=[datetime]::DaysInMonth([int]$Item.Month.Substring(0,4),[int]$Item.Month.Substring(5,2))
+  if($from -eq $Item.Month+'-01' -and $to -eq $Item.Month+'-'+$last){return ''}
+  if($tag.Value -notmatch '\sname="([A-Za-z][\w.\[\]-]{0,79})"' -or $Matches[1] -match '(?i)token|session|pass|auth|secret'){continue}
+  $name=$Matches[1];$day={param($number) $number+$mark+$Item.Month.Substring(5,2)+$mark+$Item.Month.Substring(0,4)}
+  return $HubOrigin+([Uri]$Item.Url).AbsolutePath+'?'+[Uri]::EscapeDataString($name)+'='+[Uri]::EscapeDataString((& $day '01')+$join+(& $day ([string]$last)))+'&ps='+$PageSize
+ }
+ return ''
+}
+
+# Trang đã lưu còn mã, ô ẩn và thuộc tính (có thể có mã phiên đăng nhập): chỉ giữ chữ, bảng, ô gộp và link chi tiết.
 function Get-PlainPage([string]$Html) {
  $html=[regex]::Replace($Html,'(?is)<!--.*?-->|<(script|style|head|noscript|template|svg|iframe)\b[^>]*>.*?</\1\s*>|<(?:input|link|meta|img)\b[^>]*>','')
- return [regex]::Replace($html,'(?i)\s(?!(?:col|row)span\s*=)[a-z_:@][\w:.@-]*(?:\s*=\s*(?:"[^"]*"|''[^'']*''|[^\s"''<>]+))?(?=[^<>]*>)','')
+ return [regex]::Replace($html,'(?i)\s(?!(?:col|row)span\s*=|'+$DetailLink+')[a-z_:@][\w:.@-]*(?:\s*=\s*(?:"[^"]*"|''[^'']*''|[^\s"''<>]+))?(?=[^<>]*>)','')
 }
 
 # Cùng báo cáo, cùng tháng và cùng bộ lọc; Hub được phép thêm tham số khác vào địa chỉ.
-function Test-HubAddress([string]$Text,[string]$Wanted) {
+# Danh sách CT / DEP ($AnyFilter): mỗi dòng tự mang mã và link của nó, nên chỉ cần đúng trang.
+function Test-HubAddress([string]$Text,[string]$Wanted,[bool]$AnyFilter=$false) {
  try{$uri=New-Object Uri $Text;$goal=New-Object Uri $Wanted}catch{return $false}
  if($uri.GetLeftPart([UriPartial]::Path).TrimEnd('/') -ne $goal.GetLeftPart([UriPartial]::Path)){return $false}
+ if($AnyFilter){return $true}
  $given=@{};foreach($part in $uri.Query.TrimStart('?').Split('&')){$pair=$part.Split('=');if($pair.Count -eq 2){$given[$pair[0]]=[Uri]::UnescapeDataString($pair[1])}}
  foreach($part in $goal.Query.TrimStart('?').Split('&')){
   $pair=$part.Split('=')
@@ -98,24 +166,26 @@ function Get-Number([string]$Text) { return [int]($Text -replace '[^\d]','') }
   other   đang ở tab khác hoặc báo cáo khác
   loading đúng trang nhưng chưa thấy bảng có dữ liệu
   blocked có các dòng của bảng nhưng ô nào cũng mất chữ: Hub không cho bôi đen bảng
+          (với danh sách CT / DEP: bản chép có mã mà không có link chi tiết)
   empty   bảng báo không có dữ liệu
   partial trang chỉ hiện một phần số dòng
   ready   có dữ liệu
 #>
 function Get-CopyState($Copy,$Item) {
- $result=[pscustomobject]@{State='none';Rows=0;Total=-1;Html='';Note=''}
+ $result=[pscustomobject]@{State='none';Rows=0;Total=-1;Html='';Note='';Links=0;Range=''}
  if($null -eq $Copy){return $result}
  if($null -eq $Copy.Html){$result.State='field';return $result}
  if($Copy.Source){
-  if(-not (Test-HubAddress $Copy.Source $Item.Url)){
+  if(-not (Test-HubAddress $Copy.Source $Item.Url ([bool]$Item.Code))){
    # Trang đăng nhập Hub nằm ở cổng khác (10000) của cùng máy chủ.
    $same=$false;try{$same=([Uri]$Copy.Source).Host -eq ([Uri]$HubOrigin).Host}catch{}
-   if($same -and $Copy.Source.Split('?')[0] -notmatch '/report/'){$result.State='login'}else{$result.State='other'}
+   if($same -and $Copy.Source.Split('?')[0] -notmatch '/report/|/contract/|/deposit/'){$result.State='login'}else{$result.State='other'}
    return $result
   }
  }
  # Trình duyệt chèn định dạng vào từng ô khi sao chép; bỏ đi cho file gọn.
- if($Copy.Saved){$html=Get-PlainPage $Copy.Html}else{$html=[regex]::Replace($Copy.Html,'\s(?:style|class|id|onclick)="[^"]*"','')}
+ $html=Get-LinkedPage $Copy.Html
+ if($Copy.Saved){$html=Get-PlainPage $html}else{$html=[regex]::Replace($html,'\s(?:style|class|id|onclick)="[^"]*"','')}
  $plain=[Net.WebUtility]::HtmlDecode([regex]::Replace($html,'<[^>]+>',' '))
  $labels=[regex]::Replace($plain,'[^A-Za-z0-9]','').ToLowerInvariant()
  $result.Html=$html
@@ -125,15 +195,23 @@ function Get-CopyState($Copy,$Item) {
  # Chỉ ghi tên cột, không ghi dữ liệu học viên.
  $names=@([regex]::Matches($html,'(?is)<th[^>]*>(.*?)</th>') | Select-Object -First 14 | ForEach-Object {$name=[regex]::Replace([Net.WebUtility]::HtmlDecode([regex]::Replace($_.Groups[1].Value,'<[^>]+>',' ')),'\s+',' ').Trim();$name.Substring(0,[Math]::Min(28,$name.Length))} | Where-Object {$_})
  $result.Note=[string]$plain.Trim().Length+' ký tự, '+[regex]::Matches($html,'(?i)<table[\s>]').Count+' bảng, '+$result.Rows+' dòng; cột: '+$(if($names.Count){$names -join ' | '}else{'không thấy'})
+ if($Item.Code){
+  $result.Links=[regex]::Matches($html,$DetailLink,'IgnoreCase').Count;$result.Note+='; '+$result.Links+' link chi tiết'
+  if($Item.Id -eq 'deposit'){$result.Range=Get-RangeUrl $Item $Copy.Html}
+  if($Copy.Saved -and -not $result.Links){$result.Note+=' ('+(Get-LinkHint $Copy.Html $Item.Code)+')'}
+ }
  # Ô bị cấm bôi đen thì trình duyệt bỏ khỏi bản chép, chỉ để lại dòng trống.
  $blank=(-not $Copy.Saved) -and [regex]::IsMatch($html,'(?i)<tr[^>]*>(?:\s|&nbsp;|<(?!/tr)[^>]*>)*</tr>')
  if(-not $found -and -not $blank){$result.State='loading';return $result}
+ $code='[A-Z]{1,8}\d{0,6}-(?:PAY|CT|DEP)-\d+';if($Item.Code){$code='[A-Z0-9]-'+$Item.Code+'-\d{4}'}
+ # Có mã mà chưa có link: lấy lại bằng cách lưu trang.
+ $bare=$Item.Code -and -not $Copy.Saved -and -not $result.Links -and $plain -match $code
  if($plain -match '(?i)Showing\s+([\d.,]+)\s+to\s+([\d.,]+)\s+of\s+([\d.,]+)\s+(?:entries|records|rows)'){
   $shown=Get-Number $Matches[2];$result.Total=Get-Number $Matches[3]
-  if($shown -lt $result.Total){$result.State='partial';return $result}
+  if($shown -lt $result.Total -and -not $bare){$result.State='partial';return $result}
  }
- if($found -and $plain -match '[A-Z]{1,8}\d{0,6}-(?:PAY|CT|DEP)-\d+'){$result.State='ready';return $result}
- if($blank){$result.State='blocked';return $result}
+ if($found -and -not $bare -and $plain -match $code){$result.State='ready';return $result}
+ if($blank -or $bare){$result.State='blocked';return $result}
  if($plain -match '(?i)no\s+(?:matching\s+)?(?:data|records?|results?)|không\s+(?:có|tìm thấy)\s+(?:dữ liệu|kết quả)'){$result.State='empty'}else{$result.State='loading'}
  return $result
 }
@@ -177,8 +255,9 @@ function Wait-HubReport($Item,$P) {
  & $P.Open $Item.Url
  $reads=New-Object Collections.ArrayList;$opens=1;$misses=0;$tried=[datetime]::MinValue
  $why='Hub chưa trả trang báo cáo';$logins=0;$saves=0;$failed=0;$seen=$false;$savedAt=[datetime]::MinValue
+ $url=$Item.Url;$noText=$(if($Item.Code){'bản chép không có link chi tiết'}else{'Hub không cho chép chữ trong bảng'})
  $signIn={& $P.Ask '  Hub chưa mở được báo cáo. Hãy đăng nhập Hub trong trình duyệt, rồi quay lại cửa sổ này và nhấn Enter'
-  $reads.Clear();& $P.Open $Item.Url;$clock.Start=& $P.Now}
+  $reads.Clear();& $P.Open $url;$clock.Start=& $P.Now}
  # Con trỏ ở ô lọc thì mỗi lần Tab ra được một ô; trang lớn cần chờ sao chép lâu hơn.
  $waits=@(4,4,4,6,6,10,20,40)
  while(((& $P.Now)-$clock.Start).TotalMinutes -lt $Item.Limit){
@@ -186,7 +265,7 @@ function Wait-HubReport($Item,$P) {
   $title=& $P.Title
   if($null -eq $title){
    if($opens -ge 3){return (& $stop 'cửa sổ Hub đã bị đóng')}
-   & $tell 'Cửa sổ Hub đã đóng, đang mở lại.';$opens++;$reads.Clear();& $P.Open $Item.Url;continue
+   & $tell 'Cửa sổ Hub đã đóng, đang mở lại.';$opens++;$reads.Clear();& $P.Open $url;continue
   }
   # Trang đăng nhập có thể chỉ lướt qua: thấy hai lần liền mới hỏi.
   if($title -match '^\s*(login|log in|sign in|đăng nhập)\b'){$logins++;if($logins -ge 2){. $signIn;$misses=0;$logins=0};continue}
@@ -209,28 +288,33 @@ function Wait-HubReport($Item,$P) {
   if($read.State -eq 'login'){. $signIn;$misses=0;continue}
   if($read.State -eq 'other'){$why='cửa sổ Hub đang mở trang hoặc bộ lọc khác';& $tell 'Cửa sổ này đang mở trang khác. Bấm lại vào tab báo cáo vừa mở.';& $P.Sleep 3;continue}
   $misses=0
+  # Trang Deposit đang lọc tháng khác: mở lại đúng tháng, một lần.
+  if($read.Range -and $url -eq $Item.Url){$url=$read.Range;& $P.Close;$reads.Clear();& $P.Open $url;continue}
   [void]$reads.Add([pscustomobject]@{At=$now;State=$read.State;Rows=$read.Rows;Total=$read.Total})
   $decision=Test-HubSettled $reads
-  if($decision -eq 'save'){return [pscustomobject]@{Ok=$true;Html=$read.Html;Rows=$read.Rows;Total=$read.Total;Empty=($read.State -eq 'empty');Why=''}}
+  # Một phần danh sách CT / DEP vẫn dùng được: mỗi dòng có link riêng.
+  if($decision -eq 'save' -or ($decision -eq 'partial' -and $Item.Code)){return [pscustomobject]@{Ok=$true;Html=$read.Html;Rows=$read.Rows;Total=$read.Total;Empty=($read.State -eq 'empty');Why='';Links=$read.Links}}
   if($decision -eq 'partial'){return (& $stop ('Hub chỉ hiện một phần trong '+$read.Total+' dòng'))}
   # Lần đầu lưu ngay, các lần sau thưa dần. Trang có thể còn đang tải thì chỉ thử lưu thưa hơn.
   $held=$read.State -eq 'blocked';$gap=$(if($held){30}else{120})*$saves
   if($decision -eq 'page' -and ($now-$savedAt).TotalSeconds -ge $gap){
-   & $tell 'Không chép được chữ trong bảng, đang lưu trang để lấy bảng. Đừng bấm gì trong vài giây.'
+   & $tell 'Đang lưu trang để lấy bảng, vì bản chép chưa đủ. Đừng bấm gì trong vài giây.'
    $file=& $P.Page;$saves++;$savedAt=& $P.Now
    if($null -eq $file.Copy){
     & $P.Log ($Item.Label+' | lưu trang: '+$file.Why)
-    if($held){$failed++;$why='Hub không cho chép chữ trong bảng, và không lưu được trang ('+$file.Why+')';if($failed -ge 3){return (& $stop $why)}}
+    if($held){$failed++;$why=$noText+', và không lưu được trang ('+$file.Why+')';if($failed -ge 3){return (& $stop $why)}}
     continue
    }
    if($file.Copy.Single){return (& $stop 'trình duyệt đang lưu trang kiểu Single File. Trên trang Hub nhấn Ctrl+S, chọn kiểu Webpage, Complete, lưu một lần rồi chạy lại')}
+   # File lưu kiểu HTML Only không ghi địa chỉ: dùng địa chỉ vừa kiểm tra của bản chép cùng cửa sổ.
+   if(-not $file.Copy.Source){$file.Copy.Source=$copy.Source}
    $page=Get-CopyState $file.Copy $Item
    & $P.Log ($Item.Label+' | lưu trang: '+$page.State+' | dòng '+$page.Rows+' | tổng '+$page.Total+' | '+$page.Note)
-   if($page.State -eq 'partial'){return (& $stop ('Hub chỉ hiện một phần trong '+$page.Total+' dòng'))}
-   if($page.State -eq 'ready' -or ($page.State -eq 'empty' -and ($now-$reads[0].At).TotalSeconds -ge 60)){return [pscustomobject]@{Ok=$true;Html=$page.Html;Rows=$page.Rows;Total=$page.Total;Empty=($page.State -eq 'empty');Why=''}}
+   if($page.State -eq 'partial' -and -not $Item.Code){return (& $stop ('Hub chỉ hiện một phần trong '+$page.Total+' dòng'))}
+   if($page.State -eq 'ready' -or $page.State -eq 'partial' -or ($page.State -eq 'empty' -and ($now-$reads[0].At).TotalSeconds -ge 60)){return [pscustomobject]@{Ok=$true;Html=$page.Html;Rows=$page.Rows;Total=$page.Total;Empty=($page.State -eq 'empty');Why='';Links=$page.Links}}
    $why='đã lưu trang nhưng chưa thấy bảng báo cáo ('+$page.Note+')';$seen=$true;continue
   }
-  if($held){if(-not $saves){$why='Hub không cho chép chữ trong bảng'};& $tell 'Bảng đã hiện, đang chờ số dòng đứng yên.';continue}
+  if($held){if(-not $saves){$why=$noText};& $tell 'Bảng đã hiện, đang chờ số dòng đứng yên.';continue}
   if($read.State -eq 'loading'){if(-not $seen){$why='trang đã mở nhưng chưa thấy bảng báo cáo ('+$read.Note+')'};& $tell 'Trang đã mở, đang chờ bảng có dữ liệu.'}
   elseif($read.State -eq 'empty'){& $tell 'Hub báo không có dữ liệu, chờ thêm một phút cho chắc.';& $P.Sleep 5}
   else{& $tell ('Đã thấy '+$read.Rows+' dòng, đang kiểm tra đã đủ chưa.');& $P.Sleep 1}
@@ -245,6 +329,7 @@ public static class PromotionWindows {
  delegate bool Visitor(IntPtr window, IntPtr data);
  [DllImport("user32.dll")] static extern bool EnumWindows(Visitor visit, IntPtr data);
  [DllImport("user32.dll")] static extern bool IsWindow(IntPtr window);
+ [DllImport("user32.dll")] static extern bool PostMessage(IntPtr window, uint message, IntPtr wide, IntPtr data);
  [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr window);
  [DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
  [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window, int command);
@@ -284,6 +369,8 @@ public static class PromotionWindows {
   if (!IsWindow(window)) return null;
   StringBuilder text = new StringBuilder(300); GetWindowText(window, text, text.Capacity); return text.ToString();
  }
+ // The same as the X button of the window.
+ public static void Close(IntPtr window) { if (IsWindow(window)) PostMessage(window, 0x0010, IntPtr.Zero, IntPtr.Zero); }
  static string ClassOf(IntPtr window) { StringBuilder text = new StringBuilder(100); GetClassName(window, text, text.Capacity); return text.ToString(); }
  // A file dialog of the browser: "#32770" is the window class of every Windows dialog.
  public static bool IsDialog(IntPtr window) { return IsWindow(window) && IsWindowVisible(window) && ClassOf(window) == "#32770"; }
@@ -342,7 +429,7 @@ function Get-BrowserPath {
 function New-WindowsPlatform([string]$LogPath) {
  Add-Type -AssemblyName System.Windows.Forms
  Add-Type -TypeDefinition $WindowsCode
- $script:Hub=[IntPtr]::Zero;$script:BusyFrom=$null;$script:LogPath=$LogPath
+ $script:Hub=[IntPtr]::Zero;$script:Own=$false;$script:BusyFrom=$null;$script:LogPath=$LogPath
  return @{
   Say={param($text) Write-Host $text}
   Log={param($text) try{[IO.File]::AppendAllText($script:LogPath,(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')+' | '+$text+"`r`n",[Text.Encoding]::UTF8)}catch{}}
@@ -350,15 +437,17 @@ function New-WindowsPlatform([string]$LogPath) {
   Now={Get-Date}
   Sleep={param($seconds) Start-Sleep -Seconds $seconds}
   Open={param($url)
-   $before=@([PromotionWindows]::BrowserWindows($Browsers));$script:Hub=[IntPtr]::Zero
+   $before=@([PromotionWindows]::BrowserWindows($Browsers));$script:Hub=[IntPtr]::Zero;$script:Own=$false
    $browser=Get-BrowserPath
    if($browser){Start-Process -FilePath $browser -ArgumentList ('--new-window "'+$url+'"')}else{Start-Process $url}
    for($i=0;$i -lt 30 -and $script:Hub -eq [IntPtr]::Zero;$i++){
     Start-Sleep -Milliseconds 500
-    foreach($window in [PromotionWindows]::BrowserWindows($Browsers)){if($before -notcontains $window){$script:Hub=$window;break}}
+    foreach($window in [PromotionWindows]::BrowserWindows($Browsers)){if($before -notcontains $window){$script:Hub=$window;$script:Own=[bool]$browser;break}}
     if(-not $browser -and $i -ge 4){break}
    }
   }
+  # Chỉ đóng cửa sổ do chương trình mở riêng, không đóng cửa sổ có sẵn của người dùng.
+  Close={if($script:Own -and $script:Hub -ne [IntPtr]::Zero){[PromotionWindows]::Close($script:Hub);$script:Hub=[IntPtr]::Zero;Start-Sleep -Milliseconds 500}}
   Title={
    # Báo cáo mở thành tab trong cửa sổ có sẵn: lấy cửa sổ trình duyệt đang ở trước.
    if($script:Hub -eq [IntPtr]::Zero){$front=[PromotionWindows]::GetForegroundWindow();if($Browsers -contains [PromotionWindows]::ProcessOf($front)){$script:Hub=$front}else{return ''}}
@@ -445,41 +534,108 @@ function Read-Choice([string]$Question,[string]$Default,[string]$Pattern) {
  }
 }
 
-function Start-HubReports {
- try{[Console]::OutputEncoding=[Text.Encoding]::UTF8}catch{}
- Write-Host ('=== Promotion: tự lấy báo cáo Hub ('+$Edition+') ===')
- Write-Host 'Đăng nhập Hub trong Chrome / Edge trước khi tiếp tục.'
- Write-Host ''
- $monthPattern='^20\d{2}-(0[1-9]|1[0-2])$'
- if($Month -notmatch $monthPattern){$Month=Read-Choice 'Tháng cần lấy (năm-tháng, ví dụ 2026-12)' (Get-Date -Format 'yyyy-MM') $monthPattern}
- if($History -lt 0 -or $History -gt 2){$History=[int](Read-Choice 'Lấy thêm mấy tháng trước (0, 1 hoặc 2)' '0' '^[0-2]$')}
- if($Reports -notmatch '^[123]{1,3}$'){$Reports=Read-Choice 'Báo cáo: 1 Transfer, 2 Payment By Course, 3 PaymentList' '123' '^[123]{1,3}$'}
- $ids=@($Reports.ToCharArray() | ForEach-Object {@('transfer','export','payment')[[int][string]$_-1]} | Select-Object -Unique)
- $plan=@(Get-HubPlan $Month $History $ids)
- $folder=Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Promotion-Hub'
+function Get-LinkCommand([string]$Program) {
+ return '"'+[IO.Path]::Combine([Environment]::GetFolderPath('System'),'WindowsPowerShell\v1.0\powershell.exe')+'" -NoProfile -ExecutionPolicy RemoteSigned -File "'+$Program+'" -Link "%1"'
+}
+
+function Get-ReportFolder { return Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Promotion-Hub' }
+
+function Get-ProgramPath { return [IO.Path]::Combine([Environment]::GetFolderPath('LocalApplicationData'),'Promotion-Hub','promotion-lay-bao-cao.ps1') }
+
+# Cho nút trên trang Promotion mở được chương trình này. Chỉ ghi vào tài khoản Windows đang dùng.
+function Install-PageButton([string]$From) {
+ $program=Get-ProgramPath
+ [void](New-Item -ItemType Directory -Path (Split-Path $program) -Force)
+ if($From -ne $program){[IO.File]::WriteAllBytes($program,[IO.File]::ReadAllBytes($From))}
+ $command=$LinkKey+'\shell\open\command'
+ [void](New-Item -Path $command -Force)
+ Set-ItemProperty -LiteralPath $LinkKey -Name '(default)' -Value 'URL:Promotion Hub'
+ Set-ItemProperty -LiteralPath $LinkKey -Name 'URL Protocol' -Value ''
+ Set-ItemProperty -LiteralPath $command -Name '(default)' -Value (Get-LinkCommand $program)
+ # Có sẵn thư mục để người dùng chọn trên trang Promotion trước lần chạy đầu.
+ [void](New-Item -ItemType Directory -Path (Get-ReportFolder) -Force)
+}
+
+function Remove-PageButton {
+ if(Test-Path -LiteralPath $LinkKey){Remove-Item -LiteralPath $LinkKey -Recurse -Force}
+ $folder=Split-Path (Get-ProgramPath);if(Test-Path -LiteralPath $folder){Remove-Item -LiteralPath $folder -Recurse -Force}
+}
+
+# Trả về số báo cáo còn thiếu.
+function Start-HubReports($Plan) {
+ $folder=Get-ReportFolder
  [void](New-Item -ItemType Directory -Path $folder -Force)
  $log=Join-Path $folder 'nhat-ky.txt'
  try{$platform=New-WindowsPlatform $log}
- catch{Write-Host '';Write-Host 'Máy này không cho chương trình chạy (thường do chính sách của công ty). Hãy hỏi IT, hoặc dùng cách sao chép trên trang Promotion.';return}
+ catch{Write-Host '';Write-Host 'Máy này không cho chương trình chạy (thường do chính sách của công ty). Hãy hỏi IT, hoặc dùng cách sao chép trên trang Promotion.';return 1}
  Write-Host '';Write-Host ('File được lưu ở: '+$folder)
  Write-Host 'Mỗi báo cáo mở trong một cửa sổ riêng, đừng đóng cửa sổ đó. Lúc Hub đang tải bạn vẫn làm việc khác được;'
  Write-Host 'khi trang sẵn sàng, chương trình cần vài giây không ai gõ phím để chép bảng. Muốn dừng: đóng cửa sổ này.';Write-Host ''
- & $platform.Log ('Bắt đầu '+$Edition+' | PowerShell '+$PSVersionTable.PSVersion+' | '+$Month)
+ & $platform.Log ('Bắt đầu bản '+$Edition+' | PowerShell '+$PSVersionTable.PSVersion+' | '+(@($Plan | ForEach-Object {$_.Id+' '+$_.Month}) -join ', '))
  $missing=@()
- foreach($item in $plan){
+ foreach($item in $Plan){
   $result=Wait-HubReport $item $platform
   if($result.Ok){
    [void](Save-HubReport $item $result.Html $folder)
-   if($result.Empty){$note='không có dữ liệu'}elseif($result.Total -ge 0){$note=[string]$result.Total+' dòng'}else{$note='Hub không ghi tổng số dòng, hãy so lại trên Promotion'}
+   if($result.Empty){$note='không có dữ liệu'}elseif($item.Code){$note=$(if($result.Links){[string]$result.Links+' link'}else{'Hub không ghi link chi tiết trong danh sách này'})}elseif($result.Total -ge 0){$note=[string]$result.Total+' dòng'}else{$note='Hub không ghi tổng số dòng, hãy so lại trên Promotion'}
    Write-Host ('  Đã lưu '+$item.File+' ('+$note+').')
+   if($item.Code){& $platform.Close;if(-not $result.Empty -and -not $result.Links){$missing+=$item.Label+' (link)'}}
   }else{$missing+=$item.Label;Write-Host ('  Chưa lấy được '+$item.Label+': '+$result.Why+'.')}
  }
- [Console]::Beep();Write-Host '';Write-Host 'XONG. Quay lại trang Promotion để xem báo cáo đã nhận.'
- if($missing.Count){Write-Host ('Còn thiếu: '+($missing -join ', ')+'. Chạy lại chương trình để lấy tiếp.');Write-Host ('Nếu vẫn lỗi, gửi các dòng trên hoặc file '+$log+' (không có dữ liệu học viên).')}
+ [Console]::Beep();Write-Host '';Write-Host 'XONG. Quay lại trang Promotion để xem dữ liệu đã nhận.'
+ if($missing.Count){Write-Host ('Còn thiếu: '+($missing -join ', ')+'. Bấm lại nút trên trang Promotion để lấy tiếp.');Write-Host ('Nếu vẫn lỗi, gửi các dòng trên hoặc file '+$log+' (không có dữ liệu học viên).')}
+ return $missing.Count
+}
+
+# Hai cửa sổ cùng gửi phím vào trình duyệt sẽ làm hỏng nhau: mỗi lúc chỉ một lượt.
+function Start-Alone($Plan) {
+ $lock=New-Object Threading.Mutex($false,'Local\PromotionHubReports')
+ $free=$true;try{$free=$lock.WaitOne(0)}catch [Threading.AbandonedMutexException]{}
+ if(-not $free){Write-Host 'Chương trình đang chạy ở một cửa sổ khác. Đợi cửa sổ đó xong rồi bấm lại nút.';$lock.Dispose();return 1}
+ try{return (Start-HubReports $Plan)}finally{$lock.ReleaseMutex();$lock.Dispose()}
+}
+
+function Get-ReportIds([string]$Digits) { return @($Digits.ToCharArray() | ForEach-Object {@('transfer','export','payment')[[int][string]$_-1]} | Select-Object -Unique) }
+
+# Trả về $true khi cần giữ cửa sổ lại cho người dùng đọc.
+function Start-Promotion {
+ try{[Console]::OutputEncoding=[Text.Encoding]::UTF8}catch{}
+ Write-Host ('=== Promotion: tự lấy báo cáo Hub (bản '+$Edition+') ===')
+ if($Link){
+  $asked=ConvertFrom-PageLink $Link
+  if($null -eq $asked){Write-Host 'Link không đúng dạng của trang Promotion, nên không làm gì. Hãy bấm nút ngay trên trang Promotion.';return $true}
+  if($asked.Edition -gt $Edition){Write-Host ('Trang Promotion cần chương trình bản '+$asked.Edition+'. Tải lại chương trình trên trang đó, bấm chuột phải, chọn Run with PowerShell một lần.');return $true}
+  if($asked.Lists.Count){$plan=@(Get-ListPlan $asked.Lists)}else{$plan=@(Get-HubPlan $asked.Month $asked.History (Get-ReportIds $asked.Reports))}
+  Write-Host ('Trang Promotion yêu cầu lấy '+$plan.Count+' trang Hub: '+(@($plan | ForEach-Object {$_.Label}) -join ', ')+'.')
+  if(@(Start-Alone $plan)[-1]){return $true}
+  Write-Host 'Cửa sổ này tự đóng sau 5 giây.';Start-Sleep -Seconds 5;return $false
+ }
+ $monthPattern='^20\d{2}-(0[1-9]|1[0-2])$'
+ if($Month -notmatch $monthPattern){
+  try{
+   Install-PageButton $PSCommandPath
+   Write-Host '';Write-Host 'ĐÃ CÀI XONG cho tài khoản Windows này. Từ giờ không cần mở file này nữa:'
+   Write-Host '  quay lại trang Promotion và bấm nút lấy báo cáo. Trình duyệt hỏi mở Windows PowerShell thì chọn Mở (Open).'
+  }catch{Write-Host '';Write-Host ('Chưa cài được nút cho trang Promotion ('+$_.Exception.Message+').');Write-Host 'Vẫn lấy được báo cáo ngay tại đây: gõ tháng ở dưới.'}
+  Write-Host ''
+  while($true){
+   $answer=([string](Read-Host 'Nhấn Enter để đóng. Hoặc gõ tháng (ví dụ 2026-12) để lấy báo cáo ngay, gõ XOA để gỡ')).Trim()
+   if(-not $answer){return $false}
+   if($answer -eq 'XOA'){Remove-PageButton;Write-Host 'Đã gỡ. Các báo cáo trong Documents\Promotion-Hub vẫn còn.';return $true}
+   if($answer -match $monthPattern){$Month=$answer;break}
+   Write-Host '  Chưa đúng, nhập lại giúp.'
+  }
+ }
+ Write-Host 'Đăng nhập Hub trong Chrome / Edge trước khi tiếp tục.'
+ if($History -lt 0 -or $History -gt 2){$History=[int](Read-Choice 'Lấy thêm mấy tháng trước (0, 1 hoặc 2)' '0' '^[0-2]$')}
+ if($Reports -notmatch '^[123]{1,3}$'){$Reports=Read-Choice 'Báo cáo: 1 Transfer, 2 Payment By Course, 3 PaymentList' '123' '^[123]{1,3}$'}
+ [void](Start-Alone @(Get-HubPlan $Month $History (Get-ReportIds $Reports)))
+ return $true
 }
 
 # Không tự chạy khi được nạp để kiểm thử (dấu chấm).
 if($MyInvocation.InvocationName -ne '.'){
- try{Start-HubReports}catch{Write-Host '';Write-Host ('Lỗi: '+$_.Exception.Message)}
- [void](Read-Host 'Nhấn Enter để đóng')
+ $hold=$true
+ try{$hold=@(Start-Promotion)[-1]}catch{Write-Host '';Write-Host ('Lỗi: '+$_.Exception.Message)}
+ if($hold){[void](Read-Host 'Nhấn Enter để đóng')}
 }

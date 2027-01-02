@@ -1,16 +1,9 @@
-import {courseRequest,coursePayload,COURSE_FIELDS} from './hub-course.mjs';
-import {normalizeHubDiscount} from './hub-discount.mjs';
-import {contractRoot,projectHubContract,mergeHubFinanceFacts} from './hub-contract.mjs';
-import {hubDocumentId} from './hub-document.mjs';
-export {hubDocumentId} from './hub-document.mjs';
-export {contractRoot,projectContractPayments,projectHubContract,projectHubDisplayedTables,mergeDisplayedHubContract,hubDisplayedTablesFromDocument,mergeHubFinanceFacts,mergeHubContractDate} from './hub-contract.mjs';
-export {readHubPolicy} from './hub-policy.mjs';
-export {readDirectInvoices} from './hub-direct-invoice.mjs';
-export {upgradeLinksFromDocument,mergeUpgradeLinks,upgradeEdges} from './hub-upgrade.mjs';
-export {readUpgradeFinance} from './hub-upgrade-reader.mjs';
-export {projectLearnerPaymentPage,mergeLearnerFinance} from './hub-learner-payments.mjs';
-export {projectPaymentInvoice,mergePaymentInvoice,paymentInvoiceNumber,parseInvoiceText,validateInvoice,invoiceReadsComplete,eInvoiceKey,eInvoicePDFURL,internalHubPayment} from './hub-invoice.mjs';
-export const COURSE_NETWORK_CHANNEL='promotion-hub/course-network/v1';
+// Builds saved Course info and Hub facts from synthetic Hub responses. The page no
+// longer reads Hub itself; data saved earlier keeps this shape and stays in use.
+import {courseRequest,coursePayload,COURSE_FIELDS} from '../../src/core/hub-course.mjs';
+import {normalizeHubDiscount} from '../../src/core/hub-discount.mjs';
+import {contractRoot,projectHubContract,mergeHubFinanceFacts} from '../../src/core/hub-contract.mjs';
+import {hubDocumentId} from '../../src/core/hub-document.mjs';
 const HUB='https://hub24.apollo.vn:7777';
 const text=v=>typeof v==='string'?v.trim().replace(/\s+/g,' '):'';
 const numberId=v=>/^[1-9]\d{0,14}$/.test(String(v??''))?String(v):null;

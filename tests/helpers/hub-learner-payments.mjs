@@ -1,8 +1,8 @@
-import {hubList,projectHubContract,projectHubLearner,mergeHubFinanceFacts,mergeHubOutgoingPayments,validateHubContract} from './hub-contract.mjs';
-import {hubDocumentCode} from './hub-document.mjs';
-import {invoiceDay,projectPaymentInvoice,mergePaymentInvoice} from './hub-invoice.mjs';
-import {hubPaymentType,internalHubPayment,outgoingHubPayment,hubPaymentPaid} from './hub-payment-kind.mjs';
-import {upgradeEdges} from './hub-upgrade.mjs';
+import {hubList,projectHubContract,projectHubLearner,mergeHubFinanceFacts,mergeHubOutgoingPayments,validateHubContract} from '../../src/core/hub-contract.mjs';
+import {hubDocumentCode} from '../../src/core/hub-document.mjs';
+import {invoiceDay,projectPaymentInvoice,mergePaymentInvoice} from '../../src/core/hub-invoice.mjs';
+import {hubPaymentType,internalHubPayment,outgoingHubPayment,hubPaymentPaid} from '../../src/core/hub-payment-kind.mjs';
+import {upgradeEdges} from '../../src/core/hub-upgrade.mjs';
 const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const id=v=>/^[1-9]\d{0,14}$/.test(String(v??''))?String(v):null;
 const text=v=>typeof v==='string'?v.trim().replace(/\s+/g,' '):'';

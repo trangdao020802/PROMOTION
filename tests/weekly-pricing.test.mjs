@@ -28,7 +28,7 @@ test('weeks use the source weekly price and weeks × Hour/week, without a month 
  assert.equal(courseHourTotals(r,[],undefined).totalHours,6);
  const fresh=priceFor({policy},{H:'ATLS New Price 2026 Layer1 (gói tuần)',I:'3 hrs/week',J:'2 weeks',D:dateSerial('2026-10-10'),L:'0'},{contractType:'Renew'});assert.equal(fresh.gross,null);
 });
-test('raw and Hub weekly labels agree without blanking inputs, and the bridge saves Weeks',()=>{
+test('raw and Hub weekly labels agree without blanking inputs, and saved Course info uses Weeks',()=>{
  const r=resolveCourseInfo([{H:'ATLS - New Price 2024 - Layer 1 (gói tuần)',I:'3 giờ/tuần',J:'2 months',ref:{file:'QA raw'}},{H:'newprice2024layer1(goituan)',I:'3 hrs/week',J:'2 Weeks',ref:{file:'QA Hub'}}]);
  assert.deepEqual(r.warnings,[]);assert.equal(r.values.J,'2 weeks');
  const expected={ct:'QA2610-CT-000101',student:'QA-WEEKS',url:'https://hub24.apollo.vn:7777/contract/detail/101'};

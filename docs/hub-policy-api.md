@@ -1,5 +1,7 @@
 # Đọc CT tổng và bổ sung quy tắc Hub
 
+> Từ 01/2027 Promotion không còn tiện ích trình duyệt (cầu nối). Phần đọc trực tiếp từ Hub dưới đây không còn chạy; dữ liệu đã đọc và lưu trước đó vẫn được dùng để tính theo các quy tắc này. Cách lấy dữ liệu hiện nay: [hub-report-program.md](hub-report-program.md).
+
 Từ bản 31, cầu nối 1.6.13 đọc các dịch vụ truy vấn được xác định trong source Hub do người dùng cung cấp. Người dùng mở Hub đã đăng nhập, cập nhật cầu nối rồi bấm **Tự lấy Input theo Contract**, hoặc dùng luồng lấy nguồn / tự gắn link đang có. Không cần F12, sao chép response, nhập API key hay mở tab hợp đồng mới.
 
 ## Luồng đọc CT tổng

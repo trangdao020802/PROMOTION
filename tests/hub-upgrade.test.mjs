@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {projectHubContract,validateHubContract,mergeHubContractDate} from '../src/core/hub-contract.mjs';
-import {parseCoursePage} from '../src/core/hub-course.mjs';
 import {upgradeLinksFromDocument,upgradeEdges,upgradeSourceMissing} from '../src/core/hub-upgrade.mjs';
-import {readUpgradeFinance} from '../src/core/hub-upgrade-reader.mjs';
+import {readUpgradeFinance} from './helpers/hub-upgrade-reader.mjs';
 import {financeBundle} from '../src/core/hub-finance-bundle.mjs';
 import {knownFinanceDocuments,upstreamCandidates,originPaymentSummary} from '../src/core/hub-upstream.mjs';
 import {childFactKey} from '../src/core/child-hub-evidence.mjs';
@@ -15,7 +14,7 @@ import {parseDate} from '../src/core/source-parser.mjs';
 import {build} from 'esbuild';
 import vm from 'node:vm';
 import {hubFixture} from './helpers/hub-policy-fixture.mjs';
-import {projectLearnerPaymentPage,mergeLearnerFinance} from '../src/core/hub-learner-payments.mjs';
+import {projectLearnerPaymentPage,mergeLearnerFinance} from './helpers/hub-learner-payments.mjs';
 import {invoiceReadsComplete} from '../src/core/hub-invoice.mjs';
 import {fullPaymentDay} from '../src/core/verification.mjs';
 import {upgradeFunding} from '../src/core/hub-upgrade-funding.mjs';
@@ -173,7 +172,7 @@ test('loading saved browser sources passes the receiving policy date into the fu
  const state={datasets:[{id:datasetId,bundle:fixture({bundleOnly:true})}],settings:[child],links:[{ct:master,url:url(902)},{ct:origin,url:url(901)}],courseSources:[saved]};
  const compiled=await build({entryPoints:[new URL('../src/local/api.mjs',import.meta.url).pathname],bundle:true,write:false,format:'cjs',platform:'node',target:'es2022',plugins:[{name:'qa-browser-storage',setup(b){
   b.onResolve({filter:/db\.mjs$/},()=>({path:'db',namespace:'qa'}));
-  b.onLoad({filter:/.*/,namespace:'qa'},()=>({contents:'export const all=async name=>qa.stores[name]??[];export const get=async(name,id)=>(qa.stores[name]??[]).find(x=>x.id===id);export const put=async()=>{};export const versioned=async()=>{};export const activatePolicy=async()=>{};',loader:'js'}));
+  b.onLoad({filter:/.*/,namespace:'qa'},()=>({contents:'export const all=async name=>qa.stores[name]??[];export const get=async(name,id)=>(qa.stores[name]??[]).find(x=>x.id===id);export const put=async()=>{};export const versioned=async()=>{};export const fillEach=async()=>[];export const activatePolicy=async()=>{};',loader:'js'}));
  }}]});
  const scope={qa:{stores:state},module:{exports:{}},console,URL,URLSearchParams,Date,crypto,TextEncoder,TextDecoder,Response,Blob,setTimeout,clearTimeout,fetch:async()=>new Response(JSON.stringify(policyData()))};
  // Run the real loadWorkbook/buildModel path with synthetic saved sources.
@@ -221,8 +220,6 @@ test('only a labelled Upgrade link identifies the old/new breadcrumb pair',()=>{
  const value={querySelectorAll:s=>s==='a[href]'?[anchor]:[],getClientRects:()=>[{}],closest:()=>null};
  const label={textContent:'Upgrade from contract',nextElementSibling:value,getClientRects:()=>[{}],closest:()=>null};
  const links=upgradeLinksFromDocument({querySelectorAll:()=>[label]});assert.equal(links[0].ct,origin);assert.equal(links[0].id,'901');
- const request={ct:master,student,url:url(902),readFinance:true},page={url:url(902),titles:[origin+' / '+master],upgradeLinks:links,financeTables:[]};
- assert.ok(parseCoursePage(page,request).payload);assert.equal(parseCoursePage({...page,upgradeLinks:[]},request).error,'identity');
  anchor.getAttribute=()=> 'https://other.example/contract/detail/901';assert.equal(upgradeLinksFromDocument({querySelectorAll:()=>[label]}).length,0);
 });
 test('the calculation worker removes a retired Upgrade row and can finish its queued source read',async()=>{

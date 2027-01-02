@@ -1,5 +1,7 @@
 # Receiving contracts, approvals and voucher profiles · bridge 1.6.14
 
+> Từ 01/2027 Promotion không còn tiện ích trình duyệt (cầu nối). Phần đọc trực tiếp từ Hub dưới đây không còn chạy; dữ liệu đã đọc và lưu trước đó vẫn được dùng để tính theo các quy tắc này. Cách lấy dữ liệu hiện nay: [hub-report-program.md](hub-report-program.md).
+
 ## One approval section
 
 The detail drawer's approval component and source-contract component had the same React sibling key. Saving/recalculating a row with transfer history could retain orphaned approval nodes. Their keys now have separate namespaces. The approval section also deduplicates condition IDs, identifies the current CT/student, shows applicable offer names and lists individual evidence requirements instead of joining them into an unreadable paragraph. Installment approval appears only for an exceeded-term exception or a previously approved exception.

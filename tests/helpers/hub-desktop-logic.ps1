@@ -25,15 +25,16 @@ $none='<html><body><table><tr><th>Payment code</th><th>VAT Invoice No.</th></tr>
 Check 'empty' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url $none)) $item).State -eq 'empty')
 Check 'header only = loading' ((Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url (Table 0 -1))) $item).State -eq 'loading')
 # simulated run: $copies are the successive copies, $titles/$fronts the state at each look
-function Run($script:copies,$script:titles=@('Hub24 - Chrome'),$script:fronts=@(''),$script:pages=@($null)){
+function Run($script:copies,$script:titles=@('Hub24 - Chrome'),$script:fronts=@(''),$script:pages=@($null),$goal=$item){
+ $script:closed=0;$script:urls=@()
  $script:t=[datetime]'2026-12-30T08:00:00';$script:said=@();$script:opened=0;$script:asked=0;$script:n=0;$script:k=0;$script:tabs=0;$script:f6=0;$script:f=0;$script:saves=0
- $p=@{Say={param($x)$script:said+=$x};Log={param($x)};Ask={param($x)$script:asked++;$script:t=$script:t.AddSeconds(40)};Now={$script:t};Sleep={param($s)$script:t=$script:t.AddSeconds($s)};Open={param($u)$script:opened++}
+ $p=@{Say={param($x)$script:said+=$x};Log={param($x)};Ask={param($x)$script:asked++;$script:t=$script:t.AddSeconds(40)};Now={$script:t};Sleep={param($s)$script:t=$script:t.AddSeconds($s)};Open={param($u)$script:opened++;$script:urls+=$u};Close={$script:closed++}
   Title={$x=$script:titles[[Math]::Min($script:k,$script:titles.Count-1)];$script:k++;return $x}
   Front={$x=$script:fronts[[Math]::Min($script:f,$script:fronts.Count-1)];$script:f++;return $x}
   Nudge={param($bar)if($bar){$script:f6++}else{$script:tabs++}}
   Page={$x=$script:pages[[Math]::Min($script:saves,$script:pages.Count-1)];$script:saves++;$script:t=$script:t.AddSeconds(4);if($null -eq $x){return [pscustomobject]@{Copy=$null;Why='trình duyệt không mở hộp lưu trang'}};return [pscustomobject]@{Copy=(ConvertFrom-SavedPage ([Text.Encoding]::UTF8.GetBytes($x)));Why=''}}
-  Copy={param($wait)$c=$script:copies[[Math]::Min($script:n,$script:copies.Count-1)];$script:n++;if($null -eq $c){$script:t=$script:t.AddSeconds($wait);return $null};$script:t=$script:t.AddSeconds(2);if($c -is [string]){return ConvertFrom-CfHtml (Cf $item.Url $c)};return $c}}
- $r=Wait-HubReport $item $p;$script:took=($script:t-[datetime]'2026-12-30T08:00:00').TotalSeconds;return $r
+  Copy={param($wait)$c=$script:copies[[Math]::Min($script:n,$script:copies.Count-1)];$script:n++;if($null -eq $c){$script:t=$script:t.AddSeconds($wait);return $null};$script:t=$script:t.AddSeconds(2);if($c -is [string]){return ConvertFrom-CfHtml (Cf $goal.Url $c)};return $c}}
+ $r=Wait-HubReport $goal $p;$script:took=($script:t-[datetime]'2026-12-30T08:00:00').TotalSeconds;return $r
 }
 $field=[pscustomobject]@{Source='';Html=$null;Text='01/12/2026'};$bar=[pscustomobject]@{Source='';Html=$null;Text=$item.Url}
 $login=ConvertFrom-CfHtml (Cf 'https://hub24.apollo.vn:7777/account/login' '<html><body>x</body></html>')
@@ -72,10 +73,42 @@ $r=Run @('<html><body><div>Payment List</div></body></html>') @('Hub24') @('') @
 $r=Run @((Table 300 300)) @('Hub24') @('') @((Saved (Table 300 300)));Check 'a page that can be copied is not saved' ($r.Ok -and $script:saves -eq 0)
 Check 'login page on the other Hub port' ((Get-CopyState (ConvertFrom-CfHtml (Cf 'https://hub24.apollo.vn:10000/login?returnUrl=%2Freport%2FPaymentList' '<html><body>x</body></html>')) $item).State -eq 'login')
 $r=Run @((Table 3 3)) @('Login - Google Chrome','Login - Google Chrome','Hub24');Check 'a login page is recognised by its title, without pressing keys on it' ($r.Ok -and $script:asked -eq 1 -and $script:opened -eq 2 -and $script:n -eq 1)
+# Contract / Deposit lists: the detail link of each code.
+$lists=@(Get-ListPlan @('c2701','d2611','c2402'));$list=$lists[0];$deposit=$lists[1]
+"LISTS "+(($lists|ForEach-Object{$_.Id+' '+$_.Month+' '+$_.Url+' '+$_.File}) -join "`n")
+function Codes($n,$cell,$kind='CT'){$r='';for($i=1;$i -le $n;$i++){$r+='<tr class="row"><td>'+($cell -f $i,"QA2701-$kind-000$($i+1000)")+"</td><td>Học viên $i</td><td>1.000.000</td></tr>"};"<html><body><!--StartFragment--><table><thead><tr><th>Contract No</th><th>Student name</th><th>Paid</th></tr></thead><tbody>$r</tbody></table><!--EndFragment--></body></html>"}
+$anchor='<a class="x" style="color:red" target="_blank" href="https://hub24.apollo.vn:7777/contract/detail/90{0}?tab=SECRET">{1}</a>'
+$r=Run @((Codes 7 $anchor)) @('Hub24') @('') @($null) $list
+Check 'a Contract list is saved with one clean detail link per code' ($r.Ok -and $r.Links -eq 7 -and $script:saves -eq 0 -and $r.Html.Contains('<a href="https://hub24.apollo.vn:7777/contract/detail/903">QA2701-CT-0001003</a>') -and $r.Html -notmatch 'SECRET')
+$r=Run @((Codes 7 '{1}')) @('Hub24') @('') @((Saved (Codes 7 $anchor) $list.Url)) $list
+Check 'codes copied without their links are read again from the saved page' ($r.Ok -and $r.Links -eq 7 -and $script:saves -eq 1 -and $r.Html.Contains('href="https://hub24.apollo.vn:7777/contract/detail/907"') -and $r.Html -notmatch 'SECRET|class=|style=|target=')
+$r=Run @((Blocked 7 -1)) @('Hub24') @('') @((Saved (Codes 7 '<span onclick="window.open(''/contract/detail/90{0}'')">{1}</span>') $list.Url)) $list
+Check 'a link kept in onclick is found too' ($r.Ok -and $r.Links -eq 7 -and $r.Html.Contains('<span href="https://hub24.apollo.vn:7777/contract/detail/905">QA2701-CT-0001005</span>') -and $r.Html -notmatch 'onclick')
+$r=Run @((Blocked 7 -1)) @('Hub24') @('') @((Saved (Codes 7 '<a href="javascript:void(0)" ng-click="detail(90{0},''Nguyen Van A'')">{1}</a>') $list.Url)) $list
+Check 'a list without links is still kept for its amounts, and counted as missing its links' ($r.Ok -and $r.Links -eq 0 -and $r.Html.Contains('QA2701-CT-0001005'))
+$hint=Get-LinkHint (Codes 2 '<a href="/student/open/12?name=Nguyen Van A&x=1" ng-click="detail(90{0},''Nguyen Van A'')">{1}</a>') 'CT'
+Check 'the log shows how Hub opens a record, without names or numbers' ($hint -match '^a href=/student/open/#\?name=' -and $hint -notmatch 'Nguyen|\d' -and (Get-LinkHint '<table></table>' 'CT') -match 'không có')
+$s=Get-CopyState (ConvertFrom-SavedPage ([Text.Encoding]::UTF8.GetBytes((Saved (Codes 2 '<a href="/menu">{1}</a>') $list.Url)))) $list;Check 'other links of a saved page are dropped' ($s.Html -notmatch '/menu' -and $s.Note -match '0 link')
+$s=Get-CopyState (ConvertFrom-SavedPage ([Text.Encoding]::UTF8.GetBytes((Saved (Codes 2 '<a href="https://evil.example/contract/detail/5">{1}</a>') $list.Url)))) $list;Check 'a detail link of another site is not taken for a Hub link' ($s.Links -eq 0 -and $s.Html -notmatch 'evil|detail')
+Check 'a list page opened with other filters is accepted, another page is not' ((Test-HubAddress 'https://hub24.apollo.vn:7777/Contract/List?page=1' $list.Url $true) -and -not (Test-HubAddress 'https://hub24.apollo.vn:7777/contract/detail/5' $list.Url $true) -and -not (Test-HubAddress 'https://hub24.apollo.vn:7777/Contract/List?page=1' $list.Url))
+$part=(Codes 50 $anchor).Replace('</table>','</table><div>Showing 1 to 50 of 1,500 entries</div>');$r=Run @($part) @('Hub24') @('') @($null) $list;Check 'part of a list is still useful' ($r.Ok -and $r.Links -eq 50 -and $r.Total -eq 1500)
+$range={param($text)'<html><body><!--StartFragment--><form><input type="text" class="d" name="depositDate" value="'+$text+'"></form>'+(Codes 3 '<a href="https://hub24.apollo.vn:7777/Deposit/View?id=7{0}">{1}</a>' 'DEP')+'</body></html>'}
+$r=Run @((& $range '01-12-2026 to 31-12-2026'),(& $range '01-11-2026 to 30-11-2026')) @('Hub24') @('') @($null) $deposit
+Check 'the Deposit list is opened again with its own date box when it shows another month' ($r.Ok -and $r.Links -eq 3 -and $script:opened -eq 2 -and $script:closed -eq 1 -and $script:urls[1] -eq 'https://hub24.apollo.vn:7777/Deposit/manage?depositDate=01-11-2026%20to%2030-11-2026&ps=10000' -and $r.Html.Contains('href="https://hub24.apollo.vn:7777/Deposit/View?id=72"'))
+$r=Run @((& $range '01-12-2026 to 31-12-2026')) @('Hub24') @('') @($null) $deposit;Check 'but only once' ($r.Ok -and $script:opened -eq 2)
+$r=Run @((Blocked 40 40)) @('Hub24') @('') @((Saved (Table 40 40)).Replace("<!-- saved from url=(0099)$($item.Url) -->",''));Check 'a page saved without its address uses the address of the copy' ($r.Ok -and $r.Total -eq 40)
+$links=(Table 3 3).Replace('<td class="x">','<td class="x"><a href="https://hub24.apollo.vn:7777/contract/detail/55">QA2612-CT-0005555</a> ');$r=Run @($links);Check 'a report keeps its contract links' ($r.Ok -and $r.Html.Contains('<a href="https://hub24.apollo.vn:7777/contract/detail/55">QA2612-CT-0005555</a>'))
+# The link behind the button of the page: anyone can write one, so only these two forms do anything.
+$l=ConvertFrom-PageLink 'promotion-hub:v4/bao-cao/2027-01/1/123';Check 'page link: reports' ($l.Edition -eq 4 -and $l.Month -eq '2027-01' -and $l.History -eq 1 -and $l.Reports -eq '123' -and $l.Lists.Count -eq 0)
+$l=ConvertFrom-PageLink 'promotion-hub:v4/danh-sach/c2701.d2611.c2701';Check 'page link: lists' (($l.Lists -join ' ') -eq 'c2701 d2611' -and @(Get-ListPlan $l.Lists).Count -eq 2)
+$bad=@('','promotion-hub:','promotion-hub:v4/bao-cao/2027-13/1/123','promotion-hub:v4/bao-cao/2027-01/1/4','promotion-hub:v4/bao-cao/2027-01/1/123 -Month x','promotion-hub:v4/bao-cao/2027-01/1/123"','promotion-hub:v4/danh-sach/x2701','promotion-hub:v4/danh-sach/c2701;calc',"promotion-hub:v4/danh-sach/c2701`n",'https://example.com/','promotion-hub:v4/danh-sach/'+((1..25|ForEach-Object{'c2701'}) -join '.'))
+Check 'any other link is refused' (@($bad|Where-Object{ConvertFrom-PageLink $_}).Count -eq 0)
+$command=Get-LinkCommand 'C:\Users\Hà\AppData\Local\Promotion-Hub\promotion-lay-bao-cao.ps1'
+Check 'the link can only start this file: no command text, and the policy of the company still applies' ($command.EndsWith('powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "C:\Users\Hà\AppData\Local\Promotion-Hub\promotion-lay-bao-cao.ps1" -Link "%1"'))
 $small=@(Get-HubPlan '2026-12' 0 @('transfer'))[0];Check 'limits' ($small.Limit -eq 10 -and $item.Limit -eq 35)
 $dir=Join-Path ([IO.Path]::GetTempPath()) ('ph'+[guid]::NewGuid());[void](New-Item -ItemType Directory $dir);$path=Save-HubReport $item (Get-CopyState (ConvertFrom-CfHtml (Cf $item.Url (Table 3 3))) $item).Html $dir
 Check 'file' ((Split-Path $path -Leaf) -eq 'Hub_PaymentList_2026-12.html' -and @(Get-ChildItem $dir).Count -eq 1);"FILE $path"
 Add-Type -TypeDefinition $WindowsCode;Check 'windows code compiles' ([bool]('PromotionWindows' -as [type]))
-Check 'choice 31' ((@('31'.ToCharArray() | ForEach-Object {@('transfer','export','payment')[[int][string]$_-1]} | Select-Object -Unique) -join ',') -eq 'payment,transfer')
+Check 'choice 31' (((Get-ReportIds '31') -join ',') -eq 'payment,transfer')
 Remove-Item -Recurse -Force $dir
 "failures: $fail"

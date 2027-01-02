@@ -27,66 +27,8 @@ export function hubMoney(value){
  return Number.isFinite(n)&&n<=LIMIT?(negative?-n:n):null;
 }
 
-const ROLES={
- paid:{names:['PaidAmount','TotalPaidAmount','TotalPaid','AmountPaid','PaidMoney','TotalPaidMoney','MoneyPaid','PaidTotal','Paid'],
-  pattern:/paid/i,exclude:/unpaid|remain|debt|need|must|before|percent|rate|date|time|status|^is|count|type|hour|id$/i},
- total:{names:['FinalAmount','FinalPayAmount','FinalPaymentAmount','TotalFinalAmount','FinalPrice','ContractAmount','TotalAmount','TotalMoney','AmountAfterDiscount','TotalPrice'],
-  pattern:/^(?:final|total|contract)\w*(?:amount|money|price)$/i,exclude:/paid|remain|debt|discount|before|percent|rate|hour|count|gift/i},
- remaining:{names:['RemainAmount','RemainingAmount','RemainMoney','DebtAmount','TotalDebt','Debt','UnpaidAmount','OwedAmount','TotalRemain','Remain','Remaining'],
-  pattern:/remain|debt|unpaid|owe/i,exclude:/date|time|status|^is|count|percent|rate|hour|day/i},
-};
-const STUDENT=['StudentCode','KidCode','StudentNo','KidNo','LearnerCode'],STUDENT_NAME=['StudentName','KidName','FullName','KidFullName','StudentFullName','LearnerName'];
 const studentCode=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(v.trim())?v.trim():typeof v==='number'&&Number.isSafeInteger(v)&&v>0?String(v):'';
 const name=v=>typeof v==='string'?v.trim().replace(/\s+/g,' ').slice(0,200):'';
-
-function records(value){
- for(let depth=0;depth<4;depth++){
-  if(Array.isArray(value))return value.length<=AMOUNT_ROWS_LIMIT?value:null;
-  if(!plain(value))return null;
-  value=value.Data??value.data??value.Result??value.result??value.ListData??value.Items??value.items;
- }
- return null;
-}
-function pick(keys,role){
- const lower=new Map(keys.map(k=>[k.toLowerCase(),k]));
- for(const n of role.names){const k=lower.get(n.toLowerCase());if(k)return k;}
- const found=keys.filter(k=>role.pattern.test(k)&&!role.exclude.test(k));
- return found.length===1?found[0]:null;
-}
-
-// The amounts of every CT in one GetAllContracts response.
-export function projectContractAmounts(value){
- const list=records(value);if(!list)return null;
- const numeric=new Set(),strings=new Set();
- for(const r of list.slice(0,200)){
-  if(!plain(r))continue;
-  for(const [k,v]of Object.entries(r)){if(!safeKey(k))continue;if(hubMoney(v)!==null&&typeof v!=='boolean')numeric.add(k);else if(typeof v==='string')strings.add(k);}
- }
- const keys=[...numeric];
- const fields={paid:pick(keys,ROLES.paid),total:pick(keys,ROLES.total),remaining:pick(keys,ROLES.remaining)};
- for(const role of ['paid','total','remaining'])if(fields[role]&&Object.entries(fields).some(([other,k])=>other!==role&&k===fields[role]))fields[role]=null;
- const all=[...new Set([...numeric,...strings])],lower=new Map(all.map(k=>[k.toLowerCase(),k]));
- fields.student=STUDENT.map(n=>lower.get(n.toLowerCase())).find(Boolean)??null;
- fields.studentName=STUDENT_NAME.map(n=>lower.get(n.toLowerCase())).find(Boolean)??null;
- // Without a paid field, total − remaining is the paid amount Hub shows.
- const derived=!fields.paid&&!!fields.total&&!!fields.remaining;
- const rows=[];
- for(const r of list){
-  if(!plain(r))continue;const ct=contractCode(r.ContractNo);if(!ct)continue;
-  const total=fields.total?hubMoney(r[fields.total]):null,remaining=fields.remaining?hubMoney(r[fields.remaining]):null;
-  const paid=fields.paid?hubMoney(r[fields.paid]):derived&&total!==null&&remaining!==null?Math.round((total-remaining)*100)/100:null;
-  rows.push({ct,paid,total,remaining,student:fields.student?studentCode(r[fields.student]):'',studentName:fields.studentName?name(r[fields.studentName]):''});
- }
- return {source:'network',fields,derived,rows,numericKeys:keys.slice(0,40),count:list.length};
-}
-
-// Several responses (pages) of the same month: later rows win.
-export function mergeContractAmounts(a,b){
- if(!a)return b??null;if(!b)return a;
- const better=b.fields.paid||b.derived?b:a;
- const rows=new Map([...a.rows,...b.rows].map(r=>[r.ct,r]));
- return {...better,rows:[...rows.values()].slice(0,AMOUNT_ROWS_LIMIT),numericKeys:[...new Set([...a.numericKeys,...b.numericKeys])].slice(0,40),count:a.count+b.count};
-}
 
 // The rendered Contract list table: headers and cell texts.
 const TABLE={

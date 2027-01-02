@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {buildModel} from '../src/local/model.mjs';import {AuditEngine} from '../src/local/calculation.mjs';import {policyData} from '../scripts/policy-data.mjs';
 import {dateSerial} from '../src/core/verification.mjs';import {resolveTransferCourseInfo} from '../src/core/course-info.mjs';
-import {fillContractInputs,coursePayload,courseReadComplete} from '../src/core/hub-course.mjs';import {projectContractDetail,parseContractDetailProjection} from '../src/core/hub-course-network.mjs';
-import {inputTargets,newInputRun,completeInputRun} from '../src/core/hub-input-progress.mjs';import {projectHubContract} from '../src/core/hub-contract.mjs';
+import {coursePayload} from '../src/core/hub-course.mjs';import {projectContractDetail,parseContractDetailProjection} from './helpers/hub-course-network.mjs';
+import {projectHubContract} from '../src/core/hub-contract.mjs';
 const old='QA2610-CT-000711',ct='QA2610-CT-000722',student='QA-CENTER-MOVE',offer='2026 October - Promotion Discount - 12 months';
 const fields={H:'ATLS - New Price 2026 - Layer 1',I:'3 hrs/week',J:'12 months',K:'0',L:offer};
 function bundle({blank=false}={}){
@@ -29,18 +29,9 @@ test('a receiving course keeps its own explicit offers, and conflicting transfer
  const conflict=resolveTransferCourseInfo([],[donor,{...donor,contract:'QA2610-CT-000733',J:'6 months'}]);assert.equal(conflict.values.J,null);assert.equal(conflict.complete,false);assert.ok(conflict.warnings.some(m=>m.startsWith('J:')));
  const incompatible=resolveTransferCourseInfo([{H:'ATLS New Price 2026 Layer 2'}],[donor]);assert.equal(incompatible.values.I,null);assert.equal(incompatible.values.J,null);
 });
-test('a verified empty ListCourseInfo finishes promptly as empty evidence, never as a zero-priced course',()=>{
+test('a verified empty ListCourseInfo is kept as empty evidence, never as a zero-priced course',()=>{
  const expected={ct,student,url:'https://hub24.apollo.vn:7777/contract/detail/722'},root={ContractId:722,ContractNo:ct,StudentCode:student,ListCourseInfo:[],ListDiscount:[],ListGiftCode:[]};
  const p=projectContractDetail(root,'https://hub24.apollo.vn:7777/qa/GetContractDetail?contractId=722',expected.url),result=parseContractDetailProjection(p,expected);
- assert.equal(result.payload.courseState,'empty');assert.equal(result.payload.courseFee,null);assert.equal(result.payload.discount,null);assert.equal(courseReadComplete(result.payload),true);
+ assert.equal(result.payload.courseState,'empty');assert.equal(result.payload.courseFee,null);assert.equal(result.payload.discount,null);
  assert.equal(coursePayload({...expected,courseState:'empty'},expected),null);
-});
-test('bulk input reads the proved source CT in the same workflow, retains both identities and checkpoints inherited fields',async()=>{
- const expected={ct,student,url:'https://hub24.apollo.vn:7777/contract/detail/722'},donor={ct:old,student,url:'https://hub24.apollo.vn:7777/contract/detail/711',courseFee:fields.H,hoursPerWeek:fields.I,package:fields.J,giftcode:'0',discount:offer};
- const facts=projectHubContract({ContractId:722,ContractNo:ct,ListDiscount:[]},{payments:[],paymentState:'read'}),empty={...expected,courseState:'empty',hubContract:facts},row={id:'CT::'+ct,ct,kind:'contract',sourceContracts:[old],cells:{F:student,G:'HỌC VIÊN GIẢ',contractTotal:ct}},reads=[];let saved;
- const result=await fillContractInputs([row],{loadLink:async code=>({url:code===ct?expected.url:donor.url}),read:async request=>{reads.push(request.ct);return request.ct===ct?empty:donor;},save:async(r,p)=>{saved=p;return {source:p};}});
- assert.equal(result[0].status,'saved');assert.deepEqual(reads,[ct,old]);assert.equal(saved.ct,ct);assert.equal(saved.inheritedCourses[0].ct,old);assert.equal(saved.inheritedCourses[0].student,student);
- const run=newInputRun(null,inputTargets([row],true,{facts:true}),true,'qa-transfer');assert.equal(completeInputRun(run,ct,student,saved).complete,true);
- assert.equal(completeInputRun(run,ct,student,{...saved,inheritedReadComplete:false}).complete,false);
- assert.equal(coursePayload({...saved,inheritedCourses:[{...donor,student:'OTHER'}]},expected),null);
 });

@@ -6,8 +6,8 @@ import {reportWorkbook} from '../src/core/table-exports.mjs';
 import {HUB_REPORTS} from '../src/core/hub-report-rules.mjs';
 import {hubReportFile} from '../src/core/source-composition.mjs';
 
-// Companies may block browser extensions. The user then copies the report
-// table from the Hub page, or saves the page, and hands it to Promotion.
+// The report program saves the Hub table; the user may also copy the table or
+// save the page and hand it to Promotion.
 const row=(cells,section='body')=>({section,cells:cells.map(c=>typeof c==='object'?c:{text:String(c)})});
 // The workbook parts are deflated: read them before looking for text.
 function workbookText(bytes){
@@ -27,7 +27,7 @@ test('a pasted PaymentList is recognised with its month and every row, without c
  assert.equal(read([table(PAY,[pay(1)])],{outside:'Showing 1 to 1 of 1 entries'}).proven,true);
 });
 
-test('Payment By Course and the two-row Transfer header use the same column rules as the bridge',()=>{
+test('Payment By Course and the two-row Transfer header use the shared column rules',()=>{
  const course=['Contract No.','Student code','Final pay amount contract','Total final payment amount invoice','Contract full date'];
  assert.equal(read([table(course,[['QA26-CT-1','QA1','100','100','2026-12-05']])]).report,'export');
  const rows=[row([{text:'Transfer type',rowSpan:2},{text:'Transfer date',rowSpan:2},{text:'From',colSpan:2},{text:'To',colSpan:2}],'head'),row(['Student ID','Contract/Deposit No','Student ID','Contract No'],'head'),row(['Deposit to contract','04/12/2026','QA1','QA26-DEP-1','QA1','QA26-CT-1'])];
@@ -78,7 +78,7 @@ test('plain tab-separated text works when the clipboard has no table',()=>{
  const r=read(tables,{outside});assert.deepEqual([r.report,r.total,r.proven,r.rows[0].length],['payment',2,true,6]);
 });
 
-test('the pasted report becomes the same workbook name as the bridge and records how it was taken',async()=>{
+test('the pasted report becomes a workbook named after its report and month, and records how it was taken',async()=>{
  const r=read([table(PAY,[pay(1)])]),file=await reportWorkbook({...r,capturedAt:'2026-12-30T08:00:00.000Z'},r.report,r.month,HUB_REPORTS[r.report]);
  assert.deepEqual(hubReportFile(file.fileName),{report:'payment',month:'2026-12'});assert.equal(file.total,1);
  const text=workbookText(file.bytes);assert.match(text,/chưa kiểm tra/);assert.match(text,/QA-PAY-1/);assert.doesNotMatch(text,/North \(1\)/);

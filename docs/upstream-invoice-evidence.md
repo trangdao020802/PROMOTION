@@ -1,5 +1,7 @@
 # Hóa đơn thu gốc qua CT và DEP trung gian
 
+> Từ 01/2027 Promotion không còn tiện ích trình duyệt (cầu nối). Phần đọc trực tiếp từ Hub dưới đây không còn chạy; dữ liệu đã đọc và lưu trước đó vẫn được dùng để tính theo các quy tắc này. Cách lấy dữ liệu hiện nay: [hub-report-program.md](hub-report-program.md).
+
 Chứng từ bổ sung trong Liên kết CT / DEP trên Hub truy ngược từ CT tổng qua Transfer trong bộ nguồn và Moving-in đã đọc trên Hub. CT hoặc DEP trung gian có thể không phát sinh hóa đơn. Người dùng thêm mã nguồn và lưu link chi tiết khi báo cáo lịch sử không có chặng cũ; mã nhập tay chỉ hướng dẫn tìm kiếm, không xác nhận tiền.
 
 Bridge 1.6.18 nhận đúng các cột `Moving-in from`, `Moving-in date`, `Moving-in amount` và tách các phần Payment, Moving-in, Moving-out trong cùng bảng. Cột E-Invoice trống tại chặng chuyển tiền không có nghĩa hóa đơn tại nguồn đã mất. Bộ đọc tiếp tục theo nguồn trước đó. CT và DEP đều có link riêng, được đọc trong phiên Hub đang đăng nhập qua API GET, HTML tĩnh hoặc khung nền. Không tạo, điều hướng, kích hoạt hoặc đóng tab Hub.

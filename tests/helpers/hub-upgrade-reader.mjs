@@ -1,6 +1,6 @@
-import {validateHubContract,mergeHubFinanceFacts} from './hub-contract.mjs';
-import {validUpgradeLinks} from './hub-upgrade.mjs';
-import {financeBundle} from './hub-finance-bundle.mjs';
+import {validateHubContract,mergeHubFinanceFacts} from '../../src/core/hub-contract.mjs';
+import {validUpgradeLinks} from '../../src/core/hub-upgrade.mjs';
+import {financeBundle} from '../../src/core/hub-finance-bundle.mjs';
 // Read only IDs observed in Upgrade from contract. The source response must
 // independently confirm that ID and any already known CT code.
 export async function readUpgradeFinance(facts,read,{signal,budgetMs=7000,maxDocuments=6,refresh=false}={}){

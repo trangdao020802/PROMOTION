@@ -21,6 +21,15 @@ export async function versioned(store,id,version,create){
   tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(error||tx.error);tx.onabort=()=>reject(error||tx.error||Error('Chưa lưu được dữ liệu.'));
  });
 }
+// One transaction for many records: create(id,old) gives the new content, or
+// null to leave the record as it is. Returns the records written.
+export async function fillEach(store,ids,create){
+ const d=await database();return new Promise((resolve,reject)=>{
+  const tx=d.transaction(store,'readwrite'),s=tx.objectStore(store),written=[],now=new Date().toISOString();let error;
+  tx.oncomplete=()=>resolve(written);tx.onerror=()=>reject(error||tx.error);tx.onabort=()=>reject(error||tx.error||Error('Chưa lưu được dữ liệu.'));
+  for(const id of ids){const r=s.get(id);r.onsuccess=()=>{try{const value=create(id,r.result);if(!value)return;const record={...value,id,version:(r.result?.version||0)+1,updatedAt:now};s.put(record);written.push(record);}catch(e){error=e;tx.abort();}};}
+ });
+}
 // Backup reads every store in one transaction, so no record changes halfway.
 async function readEach(stores,method){
  const d=await database();return new Promise((resolve,reject)=>{
