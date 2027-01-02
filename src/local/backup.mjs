@@ -28,6 +28,8 @@ export async function restoreBackup(backup){
  try{await replaceAll(backup.stores);}
  catch(e){throw Error((e?.name==='QuotaExceededError'?'Trình duyệt không đủ chỗ trống để khôi phục.':'Chưa khôi phục được.')+' Dữ liệu cũ vẫn còn nguyên.',{cause:e});}
  for(const key of paidKeys())attempt(()=>localStorage.removeItem(key));
- for(const [key,value]of Object.entries(backup.browser))attempt(()=>localStorage.setItem(key,value));
+ let paidSaved=true;
+ for(const [key,value]of Object.entries(backup.browser))try{localStorage.setItem(key,value);}catch{paidSaved=false;}
  restored()?.postMessage('restored');
+ return {paidSaved};
 }

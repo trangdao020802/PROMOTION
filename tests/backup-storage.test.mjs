@@ -37,6 +37,13 @@ test('restoring replaces what was there, including old saved calculations',async
  assert.deepEqual((await all('edits')).map(e=>e.id),['e1']);assert.deepEqual((await all('vouchers')).map(v=>v.id),['QA-GIFT']);
  assert.deepEqual(await all('recordSnapshots'),[]);assert.equal(localStorage.getItem('promotion-hub-paid:v1:later'),null);
 });
+test('amounts read from Hub that no longer fit are reported, not dropped in silence',async()=>{
+ await fill();const backup=await readBackup((await makeBackup()).blob),setItem=localStorage.setItem;
+ assert.deepEqual(await restoreBackup(backup),{paidSaved:true});
+ localStorage.setItem=()=>{throw new DOMException('full','QuotaExceededError');};
+ try{assert.deepEqual(await restoreBackup(backup),{paidSaved:false});}finally{localStorage.setItem=setItem;}
+ assert.equal((await all('edits')).length,1);
+});
 test('other open tabs are told only after the restored data is saved',async()=>{
  await fill();const backup=await readBackup((await makeBackup()).blob);messages.length=0;
  await restoreBackup(backup);assert.deepEqual(messages,[['promotion-restored','restored']]);

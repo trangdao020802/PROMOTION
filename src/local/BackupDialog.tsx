@@ -4,7 +4,7 @@ import {makeBackup,restoreBackup,storedCounts,lastBackup,rememberBackup,onRestor
 import {APP_BASE_PATH} from './paths.mjs';
 
 const OPEN='open-backup',RESTORED='promotion-restored-from';
-const LABELS:[string,string][]=[['datasets','Bộ nguồn'],['files','File nguồn gốc'],['edits','Hồ sơ đã sửa hoặc duyệt'],['vouchers','Voucher đã nhập'],['links','Link Hub'],['courseSources','Khóa học đọc từ Hub'],['evidence','File minh chứng']];
+const LABELS:[string,string][]=[['datasets','Bộ nguồn'],['files','File nguồn gốc'],['edits','Hồ sơ đã sửa hoặc duyệt'],['vouchers','Voucher đã nhập'],['links','Link Hub'],['courseSources','Khóa học đọc từ Hub'],['evidence','File minh chứng'],['settings','Chính sách và dữ liệu thu từ Hub']];
 const time=(iso:string)=>new Date(iso).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
 const amount=(n:number)=>n.toLocaleString('vi-VN');
 const size=(bytes:number)=>bytes<1e6?amount(Math.max(1,Math.round(bytes/1e3)))+' KB':(bytes/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' MB';
@@ -20,6 +20,10 @@ export function BackupMenuItem({onClick}:any){
 function Saved({file}:any){
  return <div className="backup-saved" role="status"><p>Đã tạo {file.fileName} ({size(file.blob.size)}). Xem trong thư mục Tải xuống, rồi chép thêm một bản sang nơi khác. <a href={file.url} download={file.fileName}>Tải lại file</a></p>
   {file.unreadable.length>0&&<p className="backup-warning">Không đọc được file gốc: {file.unreadable.join(', ')}. Các dữ liệu khác vẫn có trong bản sao lưu.</p>}</div>;
+}
+
+export function RestoredNotice({restored,onClose}:any){
+ return <div className="local-file-error backup-restored" role="status"><span>Đã khôi phục bản sao lưu lúc {time(restored.createdAt)}.{!restored.paidSaved&&' Riêng số đã đóng chưa lưu lại được vì trình duyệt hết chỗ. Bấm “Đọc số đã đóng từ Hub” để lấy lại.'}</span><button aria-label="Đóng thông báo" onClick={onClose}>×</button></div>;
 }
 
 export function RestorePreview({backup,current,saved=null,confirmed,blocked=false,busy=false,onConfirm,onSaveCurrent,onRestore}:any){
@@ -41,11 +45,11 @@ export function RestorePreview({backup,current,saved=null,confirmed,blocked=fals
 export default function BackupDialog(){
  const dialog=useRef<HTMLDialogElement>(null),input=useRef<HTMLInputElement>(null);
  const [current,setCurrent]=useState<any>(null),[blocked,setBlocked]=useState(false),[working,setWorking]=useState(''),[error,setError]=useState('');
- const [saved,setSaved]=useState<any>(null),[backup,setBackup]=useState<any>(null),[confirmed,setConfirmed]=useState(false),[restored,setRestored]=useState('');
+ const [saved,setSaved]=useState<any>(null),[backup,setBackup]=useState<any>(null),[confirmed,setConfirmed]=useState(false),[restored,setRestored]=useState<any>(null);
  const run=async(label:string,action:()=>Promise<void>)=>{setWorking(label);setError('');try{await action();}catch(e:any){setError(e?.message||'Chưa thực hiện được.');}finally{setWorking('');}};
  useEffect(()=>{
   onRestoredElsewhere(reload);
-  try{const from=sessionStorage.getItem(RESTORED);if(from){sessionStorage.removeItem(RESTORED);setRestored(from);}}catch{}
+  try{const note=sessionStorage.getItem(RESTORED);if(note){sessionStorage.removeItem(RESTORED);setRestored(JSON.parse(note));}}catch{}
   const open=(e:any)=>{setBlocked(!!e.detail?.blocked);setBackup(null);setConfirmed(false);setError('');setCurrent(null);dialog.current?.showModal();void run('',async()=>setCurrent(await storedCounts()));};
   window.addEventListener(OPEN,open);return()=>window.removeEventListener(OPEN,open);
  },[]);
@@ -60,9 +64,9 @@ export default function BackupDialog(){
   rememberBackup(result.createdAt);setSaved({...result,url,beforeRestore});
  });
  const choose=(file?:File)=>file&&run('Đang kiểm tra file…',async()=>{setBackup(null);setConfirmed(false);const value=await readBackup(file);setCurrent(await storedCounts());setBackup(value);});
- const restore=()=>run('Đang khôi phục…',async()=>{await restoreBackup(backup);try{sessionStorage.setItem(RESTORED,backup.createdAt);}catch{}reload();await new Promise(()=>{/* stays busy until the page reloads */});});
+ const restore=()=>run('Đang khôi phục…',async()=>{const {paidSaved}=await restoreBackup(backup);try{sessionStorage.setItem(RESTORED,JSON.stringify({createdAt:backup.createdAt,paidSaved}));}catch{}reload();await new Promise(()=>{/* stays busy until the page reloads */});});
  const busy=!!working,empty=!current||isEmpty(current);
- return <>{restored&&<div className="local-file-error backup-restored" role="status">Đã khôi phục bản sao lưu lúc {time(restored)}.<button aria-label="Đóng thông báo" onClick={()=>setRestored('')}>×</button></div>}
+ return <>{restored&&<RestoredNotice restored={restored} onClose={()=>setRestored(null)}/>}
  <dialog ref={dialog} className="upload-dialog backup-dialog" aria-labelledby="backup-title" onCancel={e=>{if(busy)e.preventDefault();}} onClick={e=>{if(e.target===dialog.current&&!busy)close();}} onClose={()=>document.querySelector<HTMLElement>('.settings-trigger')?.focus()}>
   <div className="upload-inner">
    <header className="upload-header"><div><h2 id="backup-title">Sao lưu &amp; khôi phục</h2><p>Dữ liệu Promotion chỉ nằm trong trình duyệt này. Bản sao lưu giúp bạn lấy lại khi xóa dữ liệu trình duyệt, đổi máy hoặc máy hỏng.</p></div>
